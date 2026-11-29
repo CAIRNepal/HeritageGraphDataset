@@ -82,6 +82,10 @@ AAT_STYLE_TO_HG = {
     "300004829": "Pagoda",
     "300446671": "Shikhara",
     "300001285": "Dome",
+}
+# HeritageGraph 1.1.0 deprecates the ArchitecturalStyle values Chaitya and Stupa in favour of the classes hg:Chaitya and
+# hg:Stupa: these AAT concepts type the structure instead of giving it a style value.
+AAT_CLASS_TO_HG = {
     "300007562": "Chaitya",
     "300007576": "Stupa",
 }
@@ -413,10 +417,14 @@ def build_knowledge_graph(
             g.add((code_uri, OWL.sameAs, m_uri))
 
         # Architectural styles: every AAT concept DANAM lists on crm:P2_has_type; one ontology style value (the ontology
-        # allows one) on hg:hasArchitecturalStyle, the first DANAM lists. Further styles are recorded in a note.
+        # allows one) on hg:hasArchitecturalStyle, the first DANAM lists. Further styles are recorded in a note. The AAT
+        # concepts chaitya and stupa type the structure (hg:Chaitya, hg:Stupa) and give no style value (1.1.0).
         aat_styles = clean_clean_aat(m.get("aat_style", ""))
         for aat_id in aat_styles:
             g.add((m_uri, CRM["P2_has_type"], AAT[aat_id]))
+            if aat_id in AAT_CLASS_TO_HG:
+                g.add((m_uri, RDF.type, HG[AAT_CLASS_TO_HG[aat_id]]))
+                g.add((m_uri, RDF.type, HG.ReligiousStructure))
         hg_styles = [AAT_STYLE_TO_HG[a] for a in aat_styles if a in AAT_STYLE_TO_HG]
         if hg_styles:
             g.add((m_uri, HG.hasArchitecturalStyle, HG[f"ArchitecturalStyle#{hg_styles[0]}"]))
