@@ -143,3 +143,16 @@ def test_m8_modifications_name_the_monument_unless_only_an_object_is_named(graph
         assert list(graph.objects(e, CRM["P31_has_modified"])) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
     assert not modifies_structure("Repair of the bell (LAL1050-008)")
     assert modifies_structure("Renovation of the temple and installation of new Sūrya statue")
+
+
+def test_m9_source_route_mentioned_in_source_and_the_pages_own_data(graph):
+    PROV = Namespace("http://www.w3.org/ns/prov#")
+    page = URIRef("https://danam.cats.uni-heidelberg.de/report/" + JOGESVARA)
+    danam = RES["agent/danam_heidelberg"]
+    assert not list(graph.triples((None, PROV.wasDerivedFrom, None)))  # only beliefs use it in 1.1.0; DANAM has none
+    assert (page, RDF.type, HG.DataSource) in graph
+    assert str(graph.value(page, HG.sourceUrl)) == str(page)
+    assert graph.value(page, HG.sourceCreator) == danam and (danam, RDF.type, CRM["E74_Group"]) in graph
+    assert "SKH0510" in str(graph.value(page, HG.sourceCitation))
+    cited = set(graph.objects(None, HG.mentionedInSource))
+    assert cited == set(graph.subjects(RDF.type, HG.DataSource))

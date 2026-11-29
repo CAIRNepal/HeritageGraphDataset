@@ -17,16 +17,17 @@ def test_f1_provenance_danam_source_and_pipeline_software(graph):
     danam = RES["agent/danam_heidelberg"]
     assert (danam, RDF.type, PROV.Organization) in graph
     assert str(graph.value(danam, RDFS.label)) == "Digital Archive of Nepalese Arts and Monuments (DANAM)"
-    # monument, its events and objects are derived from the DANAM page; the page is attributed to DANAM
+    # monument, its events and objects cite the DANAM page (hg:mentionedInSource, the 1.1.0 source route for
+    # descriptions; prov:wasDerivedFrom until then); the page is attributed to DANAM
     assert (PAGE, PROV.wasAttributedTo, danam) in graph
-    assert (RES["monument/" + JOGESVARA], PROV.wasDerivedFrom, PAGE) in graph
-    assert (RES[f"event/{JOGESVARA}_0"], PROV.wasDerivedFrom, PAGE) in graph
-    assert (RES["object/skh0510-002"], PROV.wasDerivedFrom, PAGE) in graph
-    # every event and object is derived from a page attributed to DANAM
+    assert (RES["monument/" + JOGESVARA], HG.mentionedInSource, PAGE) in graph
+    assert (RES[f"event/{JOGESVARA}_0"], HG.mentionedInSource, PAGE) in graph
+    assert (RES["object/skh0510-002"], HG.mentionedInSource, PAGE) in graph
+    # every event and object cites a page attributed to DANAM
     for cls in (CRM["E5_Event"],):
         for s in graph.subjects(RDF.type, cls):
             if (s, CRM["P12_occurred_in_the_presence_of"], None) in graph:
-                assert (graph.value(s, PROV.wasDerivedFrom), PROV.wasAttributedTo, danam) in graph
+                assert (graph.value(s, HG.mentionedInSource), PROV.wasAttributedTo, danam) in graph
     # the construction activity: pipeline software acting on behalf of CAIR-Nepal
     soft = graph.value(RES["activity/heritagegraph_kg_construction"], PROV.wasAssociatedWith)
     assert (soft, RDF.type, PROV.SoftwareAgent) in graph

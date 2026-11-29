@@ -71,7 +71,7 @@ def test_a10_condition_type_only_on_condition_state(graph):
 
 
 def test_a11_sources_are_prov_entities(graph):
-    sources = set(graph.objects(None, PROV.wasDerivedFrom)) | set(graph.objects(None, PROV.used))
+    sources = set(graph.objects(None, HG.mentionedInSource)) | set(graph.objects(None, PROV.used))
     assert sources and sources <= typed(graph, PROV.Entity)
 
 
