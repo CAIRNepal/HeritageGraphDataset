@@ -252,3 +252,38 @@ def test_m16_structures_participate_in_the_rituals_their_record_tells(graph):
     assert {e for _, e in links} == rituals and len(links) == len(rituals)
     for m, e in links:
         assert (e, CRM["P12_occurred_in_the_presence_of"], m) in graph
+
+
+def test_m17_filled_staging_columns_use_no_undeclared_hg_property(tmp_path):
+    """DANAM's export leaves the date, evidence and object-detail columns empty; when a staging table fills them, the
+    builder must still write no hg: property the ontology does not declare (a SHACL violation in 1.1.0)."""
+    import csv, os, rdflib, build_kg
+    from conftest import MONUMENTS
+    from rdflib import OWL, RDFS as R
+    mon = next(csv.DictReader(open(MONUMENTS, encoding="utf-8-sig")))
+    with open(tmp_path / "monuments.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(mon)); w.writeheader(); w.writerow(mon)
+    ev = {"resource_id": mon["resource_id"], "monument_name": mon["monument_name"], "event_index": "0",
+          "event_name": "Renovation of the temple", "event_description": "The temple was renovated.",
+          "date_bce_ce": "1689 CE", "period": "Malla", "year_ss_ns_vs": "NS 809", "nepali_month": "Māgha",
+          "paksha": "Śukla", "tithi": "5", "sources": "Inscription", "ontology_class": "",
+          "evidence_text": "The temple was renovated.", "extraction_method": "llm_from_description", "confidence": "high"}
+    ob = {"resource_id": mon["resource_id"], "monument_name": mon["monument_name"], "object_index": "0",
+          "object_id": "XXX0000-001", "object_name": "Stone lion", "object_type": "Stone lion", "object_material": "stone",
+          "object_location": "north of the temple", "date_bce_ce": "1689 CE", "date_vs_ns": "NS 809",
+          "ontology_class": "", "evidence_text": "", "extraction_method": "", "confidence": ""}
+    for name, row in (("events.csv", ev), ("objects.csv", ob)):
+        with open(tmp_path / name, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(row)); w.writeheader(); w.writerow(row)
+    g, _ = build_kg.build_knowledge_graph(str(tmp_path / "monuments.csv"), str(tmp_path / "events.csv"),
+                                          str(tmp_path / "objects.csv"))
+    repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    declared = set(rdflib.Graph().parse(os.path.join(repo, "ontology", "HeritageGraph.ttl")).subjects())
+    vocab = rdflib.Graph().parse(os.path.join(repo, "vocab", "hgn.ttl"))
+    used_hg = {p for p in g.predicates() if str(p).startswith(str(HG))}
+    assert used_hg and used_hg <= declared, sorted(used_hg - declared)
+    hgn = {p for p in g.predicates() if str(p).startswith(build_kg.HGN_BASE)}
+    assert {build_kg.HGN[t] for t in ("dateCE", "eraDate", "historicalPeriod", "nepaliMonth", "paksha", "tithi",
+                                      "evidenceText", "objectType", "material", "locationInStructure")} <= hgn
+    assert hgn <= set(vocab.subjects())
+    assert not list(g.triples((None, CRM["P45_consists_of"], None)))  # P45 takes a material node, not text
