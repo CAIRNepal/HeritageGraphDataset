@@ -1,9 +1,8 @@
 # Query 3: Geospatial Distribution of Heritage Monuments
-# Utilizing WGS84 Geo and GeoSPARQL POINT geometries
+# WGS84 lat/long on the monument; the WKT point on the monument's own place (crm:P168_place_is_defined_by, HeritageGraph 1.1.0)
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX hg: <https://cair-nepal.org/heritagegraph/>
 PREFIX geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
-PREFIX geosparql: <http://www.opengis.net/ont/geosparql#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 
 SELECT ?monumentName ?district ?municipality ?tola ?lat ?long ?wkt WHERE {
@@ -13,8 +12,8 @@ SELECT ?monumentName ?district ?municipality ?tola ?lat ?long ?wkt WHERE {
               geo:long ?long .
     
     OPTIONAL {
-        ?monument geosparql:hasGeometry ?geom .
-        ?geom geosparql:asWKT ?wkt .
+        ?monument crm:P53_has_former_or_current_location ?site .
+        ?site crm:P168_place_is_defined_by ?wkt .
     }
     
     OPTIONAL {
