@@ -156,3 +156,11 @@ def test_m9_source_route_mentioned_in_source_and_the_pages_own_data(graph):
     assert "SKH0510" in str(graph.value(page, HG.sourceCitation))
     cited = set(graph.objects(None, HG.mentionedInSource))
     assert cited == set(graph.subjects(RDF.type, HG.DataSource))
+
+
+def test_m10_no_code_alias_for_a_code_two_records_share(graph):
+    from rdflib import OWL
+    assert not list(graph.triples((RES["monument/NWK0410"], OWL.sameAs, None)))
+    aliases = list(graph.triples((None, OWL.sameAs, None)))
+    assert len(aliases) == 2 * 1625  # 1,626 distinct codes; NWK0410 (on two records) gets no alias
+    assert all(str(o).startswith(str(RES)) for _, _, o in aliases)  # no external owl:sameAs (1.1.0: skos:exactMatch)
