@@ -1,5 +1,6 @@
 # HeritageGraph-Nepal extension vocabulary (hgn:).
-# Terms the HeritageGraph-Nepal dataset needs that the HeritageGraph ontology 1.0.1 does not declare.
+# Terms the HeritageGraph-Nepal dataset needs that the HeritageGraph ontology 1.1.0 does not declare (checked against 1.1.0;
+# none of them was added by 1.1.0).
 # The ontology itself is not changed (see ontology/SOURCE.md). Each term links to the closest CIDOC-CRM or ontology term.
 # The namespace is temporary; it is set in one place in the builder (HGN_BASE in build_kg.py) and must match the prefix below.
 
@@ -15,8 +16,8 @@
 
 <https://w3id.org/heritagegraph-nepal/vocab> a owl:Ontology ;
     rdfs:label "HeritageGraph-Nepal extension vocabulary"@en ;
-    rdfs:comment "Terms used by the HeritageGraph-Nepal dataset that the HeritageGraph ontology (1.0.1) does not declare. Each term states the closest CIDOC-CRM or HeritageGraph term."@en ;
-    owl:versionInfo "0.1.0" ;
+    rdfs:comment "Terms used by the HeritageGraph-Nepal dataset that the HeritageGraph ontology (1.1.0) does not declare. Each term states the closest CIDOC-CRM or HeritageGraph term."@en ;
+    owl:versionInfo "0.2.0" ;
     rdfs:seeAlso <https://cair-nepal.org/heritagegraph/> .
 
 # ── Objects in a structure (B1) ──────────────────────────────────────────────
