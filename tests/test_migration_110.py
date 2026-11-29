@@ -120,3 +120,15 @@ def test_m6_places_name_the_structures_located_in_them(graph):
     m = RES["monument/" + JOGESVARA]
     assert (graph.value(m, CRM["P55_has_current_location"]), P53i, m) in graph
     assert (RES[f"monument/{JOGESVARA}/place"], P53i, m) in graph
+
+
+def test_m7_existence_status_reconstructed_or_destroyed_as_the_prose_says(graph):
+    from collections import Counter
+    st = Counter(str(o).split("#")[1] for o in graph.objects(None, HG.existenceStatus))
+    assert st == {"Reconstructed": 32, "Destroyed": 4}
+    assert max(Counter(graph.subjects(HG.existenceStatus, None)).values()) == 1  # single-valued in 1.1.0
+    # every destroyed monument has the destruction that says so; no reconstructed one has a destruction
+    for m in graph.subjects(HG.existenceStatus, HG["ExistenceStatus#Destroyed"]):
+        assert (None, CRM["P13_destroyed"], m) in graph
+    for m in graph.subjects(HG.existenceStatus, HG["ExistenceStatus#Reconstructed"]):
+        assert (None, CRM["P13_destroyed"], m) not in graph

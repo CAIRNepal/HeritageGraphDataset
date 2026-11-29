@@ -40,7 +40,7 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS, VOID, XSD
 csv.field_size_limit(10**9)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from event_typing import classify_event, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
+from event_typing import classify_event, existence_status, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
@@ -584,6 +584,7 @@ def build_knowledge_graph(
     # rebuilding is an alteration, not a destruction).
     rebuilt = {r["resource_id"] for r in event_rows
                if states_rebuilding(r.get("event_name", ""), r.get("event_description", ""))}
+    statuses = {}  # resource_id -> existence statuses its events state (event_typing.existence_status)
     for r in event_rows:
         res_id = r["resource_id"]
         idx = r.get("event_index", str(ev_count))
@@ -597,6 +598,9 @@ def build_knowledge_graph(
         given = [c.strip() for c in r.get("ontology_class", "").split("|") if c.strip()]
         ev_class_names = given or refine_damage(classify_event(ev_name, ev_desc), ev_name, ev_desc,
                                                 res_id in rebuilt)
+        status = existence_status(ev_name, ev_desc, tuple(ev_class_names), res_id in rebuilt)
+        if status:
+            statuses.setdefault(res_id, set()).add(status)
         g.add((ev_uri, RDF.type, CRM["E5_Event"]))
         for ev_class_name in ev_class_names:
             g.add((ev_uri, RDF.type, hg_class(ev_class_name)))
@@ -664,6 +668,14 @@ def build_knowledge_graph(
         g.add((ev_uri, PROV.wasGeneratedBy, activity_kg))
 
         ev_count += 1
+
+    # Existence status: single-valued in 1.1.0 (two different values are inconsistent), so it is written only where the
+    # events of a monument agree on one; a disagreement is reported and the status left out.
+    for res_id, found in sorted(statuses.items()):
+        if len(found) == 1:
+            g.add((RES[f"monument/{res_id}"], HG.existenceStatus, HG[f"ExistenceStatus#{next(iter(found))}"]))
+        else:
+            print(f"[!] existence status left out, events disagree: {res_id} {sorted(found)}")
 
     print(f"[+] Loaded {ev_count} events into graph.")
 
