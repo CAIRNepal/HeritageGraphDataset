@@ -244,3 +244,11 @@ def test_m15_release_statistics_count_point_places(graph):
     import publish_release
     st = publish_release.compute_graph_stats(graph)
     assert st["geometries"] == len(set(graph.subjects(CRM["P168_place_is_defined_by"], None))) > 1500
+
+
+def test_m16_structures_participate_in_the_rituals_their_record_tells(graph):
+    rituals = set(graph.subjects(RDF.type, HG.RitualEvent))
+    links = list(graph.subject_objects(HG.participatesInRitual))
+    assert {e for _, e in links} == rituals and len(links) == len(rituals)
+    for m, e in links:
+        assert (e, CRM["P12_occurred_in_the_presence_of"], m) in graph
