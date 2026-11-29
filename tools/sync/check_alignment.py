@@ -9,6 +9,7 @@ Checks, against the ontology files vendored in ontology/ (see ontology/SOURCE.md
      listed separately, with the CRM/ontology term each maps to. For each, the ontology's own LinkML source (HeritageGraph.yaml) is searched for a class or
      slot of the same name: if it has a class_uri / slot_uri, that IRI is the term the ontology means (an exact equivalent).
   2. SHACL: pySHACL with the ontology's shapes, no inference, the whole graph; results grouped by (path, constraint).
+     --skip-shacl leaves this step out (the undeclared-terms check takes seconds, SHACL about 20 minutes on the full graph).
 Writes <out>.md (readable report) and <out>.json (numbers), and prints a one-line summary.
 """
 import argparse, gzip, json, os, re, sys, time
@@ -79,6 +80,7 @@ def main():
     ap.add_argument("--vocab", default=os.path.join(REPO, "vocab", "hgn.ttl"))
     ap.add_argument("--linkml", default=os.path.join(REPO, "ontology", "HeritageGraph.yaml"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--skip-shacl", action="store_true", help="only check undeclared and extension terms")
     a = ap.parse_args()
     out = a.out or os.path.join(REPO, "docs", "sync", "alignment_" + re.sub(r"\W+", "_", os.path.relpath(a.graph, REPO)).strip("_"))
     g, onto, shapes = load(a.graph), load(a.ontology), load(a.shapes)
@@ -131,8 +133,11 @@ def main():
 
     # 2. SHACL
     t0 = time.time()
-    conforms, results, _ = validate(g, shacl_graph=shapes, inference="none", abort_on_first=False, meta_shacl=False,
-                                    advanced=False, allow_warnings=True, allow_infos=True)
+    if a.skip_shacl:
+        conforms, results = "not run (--skip-shacl)", rdflib.Graph()
+    else:
+        conforms, results, _ = validate(g, shacl_graph=shapes, inference="none", abort_on_first=False, meta_shacl=False,
+                                        advanced=False, allow_warnings=True, allow_infos=True)
     groups = defaultdict(lambda: {"results": 0, "focus": set()})
     for r in results.subjects(RDF.type, SH.ValidationResult):
         k = (path_str(results, results.value(r, SH.resultPath)), short(results.value(r, SH.sourceConstraintComponent)).replace("sh:", ""),
