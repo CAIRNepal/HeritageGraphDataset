@@ -129,21 +129,24 @@ def test_f2_event_typing_rules_on_real_events(graph):
         r = rows[key]
         assert unicodedata.normalize("NFC", r["event_name"].strip()) == unicodedata.normalize("NFC", name)
         assert classify_event_rule(r["event_name"].strip(), r["event_description"].strip()) == (classes, rule), name
-    # in the graph: the mixed event has both classes
+    # in the graph: the mixed event has both happenings; since the 1.1.0 damage rule (M3) the collapse, rebuilt, is an
+    # alteration (crmsci:S18), not a destruction
     ev = RES["event/72fbb5ec-849f-482d-8003-7206e8ede0a6_1"]
-    assert {CRM["E6_Destruction"], CRM["E11_Modification"]} <= set(graph.objects(ev, RDF.type))
+    S18 = URIRef("http://www.cidoc-crm.org/extensions/crmsci/S18_Alteration")
+    assert {S18, CRM["E11_Modification"]} <= set(graph.objects(ev, RDF.type))
+    assert CRM["E6_Destruction"] not in set(graph.objects(ev, RDF.type))
 
 
 def test_f2_destruction_only_when_the_name_says_so(graph):
     import re
     from event_typing import DAMAGE
     destr = set(graph.subjects(RDF.type, CRM["E6_Destruction"]))
-    assert len(destr) == 265
+    assert len(destr) == 14  # 265 at F2; the 1.1.0 damage rule (M3) keeps 14
     assert all(re.search(rf"\b({DAMAGE})", str(graph.value(e, RDFS.label)).lower()) for e in destr)
     assert len(set(graph.subjects(RDF.type, CRM["E11_Modification"]))) == 1280
     assert len(set(graph.subjects(RDF.type, CRM["E12_Production"]))) == 981  # 1,074 at F2; F9 1,075; F10 981
     both = destr & set(graph.subjects(RDF.type, CRM["E11_Modification"]))
-    assert len(both) == 27
+    assert len(both) == 0  # 27 at F2: each of them reports a rebuilding, so M3 makes the collapse an alteration
 
 
 def test_release_refuses_a_dirty_working_tree(graph, tmp_path, monkeypatch):

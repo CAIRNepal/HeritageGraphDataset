@@ -39,7 +39,7 @@ def test_a4_place_is_crm_e53(graph):
 
 def test_a5_destruction_is_crm_e6(graph):
     assert not typed(graph, HG.DestructionEvent)
-    assert len(typed(graph, CRM["E6_Destruction"])) == 265  # 695 at A5; F2 types destruction by the event name
+    assert len(typed(graph, CRM["E6_Destruction"])) == 14  # 695 at A5; F2 265 (by the event name); M3 (1.1.0) 14
 
 
 def test_a6_transfer_is_crm_e10(graph):
@@ -239,7 +239,8 @@ def test_s1_release_statistics_follow_changed_terms(graph):
     import publish_release
     st = publish_release.compute_graph_stats(graph)
     flat = {k: v for d in st.values() if isinstance(d, dict) for k, v in d.items()}
-    assert flat["Production"] == 981 and flat["DestructionEvent"] == 265 and flat["TransferOfCustody"] == 245  # after F2, F9, F10
+    assert flat["Production"] == 981 and flat["DestructionEvent"] == 14 and flat["TransferOfCustody"] == 245  # after F2, F9, F10, M3
+    assert flat["Alteration"] == 222  # M3 (1.1.0): damage survived, or rebuilt after collapse, with a natural cause
     assert flat["Acquisition"] == 750 and flat["Formation"] == 34
     assert flat["Modification"] == 1280
     assert flat["HumanMadeObject"] > 3700

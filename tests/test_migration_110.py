@@ -79,3 +79,18 @@ def test_m3_rebuilding_and_its_negation():
 def test_m3_other_classes_unchanged():
     from event_typing import refine_damage
     assert refine_damage(("Modification",), "Renovation", "The temple was renovated.", False) == ("Modification",)
+
+
+def test_m3_builder_applies_the_damage_rule(graph):
+    S18 = URIRef("http://www.cidoc-crm.org/extensions/crmsci/S18_Alteration")
+    assert len(set(graph.subjects(RDF.type, CRM["E6_Destruction"]))) == 14
+    assert len(set(graph.subjects(RDF.type, S18))) == 222  # 196 alone, 26 with a modification
+    assert not set(graph.subjects(RDF.type, CRM["E6_Destruction"])) & set(graph.subjects(RDF.type, S18))
+    # 'The Temple collapsed completely … during the 2015 earthquakes'; event 2 of the same monument records the
+    # rebuilding, so the collapse is an alteration
+    ev = RES["event/017a4a8f-b183-4e57-9ff9-54ae1145378f_1"]
+    assert (ev, RDF.type, S18) in graph and (ev, RDF.type, CRM["E6_Destruction"]) not in graph
+    # 'The three-tiered temple collapsed … and was never rebuilt': a destruction
+    destroyed = [e for e in graph.subjects(RDF.type, CRM["E6_Destruction"])
+                 if "never rebuilt" in str(graph.value(e, URIRef("http://purl.org/dc/terms/description")))]
+    assert len(destroyed) == 2
