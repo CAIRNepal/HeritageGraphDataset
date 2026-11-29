@@ -238,3 +238,9 @@ def test_m14_historical_events_and_destructions_name_their_structure(graph):
     assert concerned == kinds and len(concerned) > 1000
     for e in concerned:
         assert graph.value(e, HG.architecturalStructures) == graph.value(e, CRM["P12_occurred_in_the_presence_of"])
+
+
+def test_m15_release_statistics_count_point_places(graph):
+    import publish_release
+    st = publish_release.compute_graph_stats(graph)
+    assert st["geometries"] == len(set(graph.subjects(CRM["P168_place_is_defined_by"], None))) > 1500
