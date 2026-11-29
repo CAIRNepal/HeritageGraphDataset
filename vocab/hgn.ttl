@@ -196,3 +196,69 @@ hgn:tradition-Shamanistic a hg:ReligiousTradition, skos:Concept ;
     rdfs:label "Shamanistic"@en ;
     rdfs:comment "Religious tradition recorded by DANAM as \"Shamanistic\"."@en ;
     rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> .
+
+# ── Staging columns (1.1.0) ──────────────────────────────────────────────────
+# Columns of the staging tables (AGENTS.md §4) that the ontology has no property for. DANAM's export leaves them empty;
+# a reviewed extraction may fill them. Before 1.1.0 the builder wrote them as undeclared hg: properties, which 1.1.0
+# makes a SHACL violation. Values are kept as written in the staging table: era years are never converted.
+
+hgn:dateCE a owl:DatatypeProperty ;
+    rdfs:label "date (CE/BCE) as written"@en ;
+    rdfs:comment "The date of an event or object in the Common Era, as written in the staging table (date_bce_ce, e.g. '1689 CE', '1300 BCE'). A converted time-span, where one is stated, is on crm:P4_has_time-span."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:closeMatch hg:recordedDate .
+
+hgn:eraDate a owl:DatatypeProperty ;
+    rdfs:label "era date as written"@en ;
+    rdfs:comment "A date in a Nepalese era, as written (year_ss_ns_vs / date_vs_ns, e.g. 'NS 809', 'VS 2065', 'ŚS 1422'). Never converted to the Common Era here."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:closeMatch hg:recordedDate .
+
+hgn:historicalPeriod a owl:DatatypeProperty ;
+    rdfs:label "historical period"@en ;
+    rdfs:comment "The period of an event as named in the staging table (Licchavi, Early medieval, Malla, Śāha, Rāṇā, Post-Rāṇā)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:closeMatch crm:P10_falls_within .
+
+hgn:nepaliMonth a owl:DatatypeProperty ;
+    rdfs:label "Nepali month"@en ;
+    rdfs:comment "The lunar month of an event's date, by its canonical name (Phālguna, Māgha, Āśvina …), as written."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:relatedMatch hg:recordedDate .
+
+hgn:paksha a owl:DatatypeProperty ;
+    rdfs:label "paksha"@en ;
+    rdfs:comment "The lunar fortnight of an event's date (Śukla or Kṛṣṇa), as written."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:relatedMatch hg:lunarDateTithi .
+
+hgn:tithi a owl:DatatypeProperty ;
+    rdfs:label "tithi"@en ;
+    rdfs:comment "The lunar day (1-15) of a dated event, as an integer. hg:lunarDateTithi is the free-text tithi by which a recurring practice is timed."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    rdfs:range xsd:integer ;
+    skos:closeMatch hg:lunarDateTithi .
+
+hgn:evidenceText a owl:DatatypeProperty ;
+    rdfs:label "evidence text"@en ;
+    rdfs:comment "The verbatim sentence of the DANAM description an extracted event rests on (evidence_text)."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    rdfs:subPropertyOf crm:P3_has_note .
+
+hgn:objectType a owl:DatatypeProperty ;
+    rdfs:label "object type as written"@en ;
+    rdfs:comment "The type of an object as written in the staging table (e.g. 'Toraṇa', 'Stone lion')."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:closeMatch crm:P2_has_type .
+
+hgn:material a owl:DatatypeProperty ;
+    rdfs:label "material as written"@en ;
+    rdfs:comment "The material of an object as written (e.g. 'stone', 'gilded copper'). hg:materials and crm:P45_consists_of take a crm:E57_Material node, which the dataset does not mint from free text."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:closeMatch hg:materials .
+
+hgn:locationInStructure a owl:DatatypeProperty ;
+    rdfs:label "location in structure"@en ;
+    rdfs:comment "Where an object stands in or around its structure, as written (e.g. 'sanctum', 'north of the temple')."@en ;
+    rdfs:isDefinedBy <https://w3id.org/heritagegraph-nepal/vocab> ;
+    skos:relatedMatch crm:P55_has_current_location .

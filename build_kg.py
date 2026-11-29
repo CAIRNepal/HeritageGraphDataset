@@ -226,19 +226,6 @@ def clean_clean_aat(style_str: str) -> list[str]:
     return matches
 
 
-def extract_year(date_str: str) -> int | None:
-    """Extract numerical year from strings like '1689 CE', '1300 BCE', etc."""
-    if not date_str:
-        return None
-    m = re.search(r"\b(\d{1,4})\s*(CE|AD)?\b", date_str)
-    if m:
-        try:
-            return int(m.group(1))
-        except ValueError:
-            return None
-    return None
-
-
 # ── KG Builder ────────────────────────────────────────────────────────────────
 def build_knowledge_graph(
     monuments_path: str,
@@ -672,33 +659,32 @@ def build_knowledge_graph(
             g.add((ts, HG.recordedDate, Literal(phrase)))
             g.add((ts, HG.datePrecision, HG["DatePrecision#" + ("Circa" if approximate else "Year")]))
 
-        # Dates and Timelines
+        # Staging columns (empty in DANAM's export; filled only by a reviewed extraction). HeritageGraph 1.1.0 makes an
+        # undeclared hg: property a SHACL violation, so they are written, as in the staging table, with extension
+        # properties (vocab/hgn.ttl).
         date_ce = r.get("date_bce_ce", "").strip()
         if date_ce:
-            g.add((ev_uri, HG.dateBCE_CE, Literal(date_ce)))
-            cal_year = extract_year(date_ce)
-            if cal_year:
-                g.add((ev_uri, HG.calendarYear, Literal(cal_year, datatype=XSD.integer)))
+            g.add((ev_uri, HGN.dateCE, Literal(date_ce)))
 
         period = r.get("period", "").strip()
         if period:
-            g.add((ev_uri, HG.historicalPeriod, Literal(period, lang="en")))
+            g.add((ev_uri, HGN.historicalPeriod, Literal(period, lang="en")))
 
         era_year = r.get("year_ss_ns_vs", "").strip()
         if era_year:
-            g.add((ev_uri, HG.inscriptionalDateEra, Literal(era_year)))
+            g.add((ev_uri, HGN.eraDate, Literal(era_year)))
 
         nep_month = r.get("nepali_month", "").strip()
         if nep_month:
-            g.add((ev_uri, HG.nepaliMonth, Literal(nep_month, lang="en")))
+            g.add((ev_uri, HGN.nepaliMonth, Literal(nep_month, lang="en")))
 
         paksha = r.get("paksha", "").strip()
         if paksha:
-            g.add((ev_uri, HG.paksha, Literal(paksha, lang="en")))
+            g.add((ev_uri, HGN.paksha, Literal(paksha, lang="en")))
 
         tithi = r.get("tithi", "").strip()
         if tithi and tithi.isdigit():
-            g.add((ev_uri, HG.tithi, Literal(int(tithi), datatype=XSD.integer)))
+            g.add((ev_uri, HGN.tithi, Literal(int(tithi), datatype=XSD.integer)))
 
         # Provenance
         sources = r.get("sources", "").strip()
@@ -708,7 +694,7 @@ def build_knowledge_graph(
 
         evidence = r.get("evidence_text", "").strip()
         if evidence:
-            g.add((ev_uri, HG.evidenceText, Literal(evidence, lang="en")))
+            g.add((ev_uri, HGN.evidenceText, Literal(evidence, lang="en")))
 
         if res_id in page_of:
             g.add((ev_uri, HG.mentionedInSource, page_of[res_id]))
@@ -767,24 +753,23 @@ def build_knowledge_graph(
                 add_identifier(g, obj_uri, "danam-object", obj_id, HGN.DanamObjectNumber)
 
             if obj_type:
-                g.add((obj_uri, HG.objectType, Literal(obj_type, lang="en")))
+                g.add((obj_uri, HGN.objectType, Literal(obj_type, lang="en")))
 
             material = r.get("object_material", "").strip()
             if material:
-                g.add((obj_uri, HG.material, Literal(material, lang="en")))
-                g.add((obj_uri, CRM["P45_consists_of"], Literal(material, lang="en")))
+                g.add((obj_uri, HGN.material, Literal(material, lang="en")))
 
             location = r.get("object_location", "").strip()
             if location:
-                g.add((obj_uri, HG.locationWithinMonument, Literal(location, lang="en")))
+                g.add((obj_uri, HGN.locationInStructure, Literal(location, lang="en")))
 
             date_ce = r.get("date_bce_ce", "").strip()
             if date_ce:
-                g.add((obj_uri, HG.dateBCE_CE, Literal(date_ce)))
+                g.add((obj_uri, HGN.dateCE, Literal(date_ce)))
 
             date_vs_ns = r.get("date_vs_ns", "").strip()
             if date_vs_ns:
-                g.add((obj_uri, HG.inscriptionalDateEra, Literal(date_vs_ns)))
+                g.add((obj_uri, HGN.eraDate, Literal(date_vs_ns)))
 
             # Link Object <-> Monument: P46 (composition) only for architectural parts, as the ontology's shapes require;
             # other objects are housed in the monument (extension property).
