@@ -230,3 +230,11 @@ def test_m13_production_names_the_monument_only_when_it_was_built(graph):
     assert produced <= prods and len(produced) == 281
     for e in produced:
         assert list(graph.objects(e, CRM["P108_has_produced"])) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
+
+
+def test_m14_historical_events_and_destructions_name_their_structure(graph):
+    concerned = set(graph.subjects(HG.architecturalStructures, None))
+    kinds = set(graph.subjects(RDF.type, HG.HistoricalEvent)) | set(graph.subjects(RDF.type, CRM["E6_Destruction"]))
+    assert concerned == kinds and len(concerned) > 1000
+    for e in concerned:
+        assert graph.value(e, HG.architecturalStructures) == graph.value(e, CRM["P12_occurred_in_the_presence_of"])

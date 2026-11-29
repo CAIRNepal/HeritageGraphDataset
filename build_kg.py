@@ -637,6 +637,10 @@ def build_knowledge_graph(
         # it. event_typing.refine_damage keeps the class only where the prose says the whole structure was destroyed.
         if "DestructionEvent" in ev_class_names:
             g.add((ev_uri, CRM["P13_destroyed"], m_uri))
+        # Historical events and destructions name the structure they concern with hg:architecturalStructures (a
+        # subproperty of crm:P12, whose domain is exactly these two classes; competency question CQ4 reads it).
+        if {"HistoricalEvent", "DestructionEvent"} & set(ev_class_names):
+            g.add((ev_uri, HG.architecturalStructures, m_uri))
         # Damage the structure survived (or was rebuilt after): the alteration altered the monument (crmsci:O18_altered,
         # as the ontology's demonstrator records the 2015 collapse of Kasthamandap). Damage to a part alters the whole.
         if "Alteration" in ev_class_names:
