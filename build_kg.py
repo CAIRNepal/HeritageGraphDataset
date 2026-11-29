@@ -299,6 +299,7 @@ def build_knowledge_graph(
     agent_danam = RES["agent/danam_heidelberg"]
     g.add((agent_danam, RDF.type, PROV.Organization))
     g.add((agent_danam, RDF.type, PROV.Agent))
+    g.add((agent_danam, RDF.type, CRM["E74_Group"]))  # creator of the report pages (hg:sourceCreator ranges over E39)
     g.add((agent_danam, RDFS.label, Literal(DANAM_NAME, lang="en")))
     g.add((agent_danam, RDFS.comment, Literal(DANAM_NOTE, lang="en")))
     g.add((agent_danam, SCHEMA.url, URIRef(DANAM_SITE)))
@@ -324,11 +325,18 @@ def build_knowledge_graph(
     g.add((dataset_uri, PROV.wasAttributedTo, agent_cair))
     g.add((dataset_uri, PROV.wasGeneratedBy, activity_kg))
 
-    def source_page(url: str) -> URIRef:
-        """A DANAM report page: a prov:Entity attributed to DANAM."""
+    def source_page(url: str, monument_name: str, code: str) -> URIRef:
+        """A DANAM report page: an hg:DataSource (and prov:Entity attributed to DANAM) with its own data in the 1.1.0
+        source route: hg:sourceUrl, hg:sourceCreator, hg:sourceCitation. Descriptions cite it with hg:mentionedInSource."""
         page = URIRef(url)
+        title = f"DANAM report: {monument_name}" + (f" ({code})" if code else "")
         g.add((page, RDF.type, PROV.Entity))
+        g.add((page, RDF.type, HG.DataSource))
         g.add((page, PROV.wasAttributedTo, agent_danam))
+        g.add((page, RDFS.label, Literal(title, lang="en")))  # split into plain label + prefLabel (split_labels)
+        g.add((page, HG.sourceUrl, Literal(url)))
+        g.add((page, HG.sourceCreator, agent_danam))
+        g.add((page, HG.sourceCitation, Literal(f"{DANAM_NAME}. {title}. {url}")))
         return page
 
     # ── 2. Monuments ───────────────────────────────────────────────────────────
@@ -558,8 +566,8 @@ def build_knowledge_graph(
         # Provenance: Link to original DANAM source report URL
         danam_url = m.get("url", "").strip()
         if danam_url and danam_url.startswith("http"):
-            page_of[res_id] = source_page(danam_url)
-            g.add((m_uri, PROV.wasDerivedFrom, page_of[res_id]))
+            page_of[res_id] = source_page(danam_url, m_name, danam_code)
+            g.add((m_uri, HG.mentionedInSource, page_of[res_id]))
             g.add((m_uri, SCHEMA.url, URIRef(danam_url)))
 
         scraped_at = m.get("scraped_at", "").strip()
@@ -668,7 +676,7 @@ def build_knowledge_graph(
             g.add((ev_uri, HG.evidenceText, Literal(evidence, lang="en")))
 
         if res_id in page_of:
-            g.add((ev_uri, PROV.wasDerivedFrom, page_of[res_id]))
+            g.add((ev_uri, HG.mentionedInSource, page_of[res_id]))
         g.add((ev_uri, PROV.wasGeneratedBy, activity_kg))
 
         ev_count += 1
@@ -754,7 +762,7 @@ def build_knowledge_graph(
 
             # Provenance
             if res_id in page_of:
-                g.add((obj_uri, PROV.wasDerivedFrom, page_of[res_id]))
+                g.add((obj_uri, HG.mentionedInSource, page_of[res_id]))
             g.add((obj_uri, PROV.wasGeneratedBy, activity_kg))
 
             obj_count += 1
