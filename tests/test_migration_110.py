@@ -190,3 +190,18 @@ def test_m11_stated_year_only_when_the_events_own_text_gives_one_ce_year():
     from event_dates import stated_year
     for name, desc, classes, expected in M11_CASES:
         assert stated_year(name, desc, classes) == expected, desc
+
+
+def test_m12_events_with_a_stated_ce_year_have_a_time_span(graph):
+    from rdflib import XSD
+    spans = list(graph.subject_objects(CRM["P4_has_time-span"]))
+    assert len(spans) == len({e for e, _ in spans}) == 506
+    for e, ts in spans:
+        assert (ts, RDF.type, CRM["E52_Time-Span"]) in graph
+        a, b = graph.value(ts, CRM["P82a_begin_of_the_begin"]), graph.value(ts, CRM["P82b_end_of_the_end"])
+        assert a.datatype == b.datatype == XSD.dateTime and str(a)[:4] == str(b)[:4]
+        assert str(graph.value(ts, HG.recordedDate)).endswith(("CE", "AD"))
+    # 'The plinths of the temple were renovated in 1719 CE.'
+    hit = [ts for e, ts in spans if str(graph.value(ts, HG.recordedDate)) == "1719 CE"
+           and "plinths" in str(graph.value(e, URIRef("http://purl.org/dc/terms/description")))]
+    assert hit and str(graph.value(hit[0], CRM["P82a_begin_of_the_begin"])) == "1719-01-01T00:00:00"
