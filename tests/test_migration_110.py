@@ -210,6 +210,8 @@ def test_m12_events_with_a_stated_ce_year_have_a_time_span(graph):
         a, b = graph.value(ts, CRM["P82a_begin_of_the_begin"]), graph.value(ts, CRM["P82b_end_of_the_end"])
         assert a.datatype == b.datatype == XSD.dateTime and str(a)[:4] == str(b)[:4]
         assert str(graph.value(ts, HG.recordedDate)).endswith(("CE", "AD", "C.E.", "A.D."))
+        assert graph.value(ts, HG.calendarSystem) == RES["calendar/common-era"]  # the shapes require it with a recorded date
+    assert (RES["calendar/common-era"], RDF.type, HG.CalendarSystem) in graph
     # 'The plinths of the temple were renovated in 1719 CE.'
     hit = [ts for e, ts in spans if str(graph.value(ts, HG.recordedDate)) == "1719 CE"
            and "plinths" in str(graph.value(e, URIRef("http://purl.org/dc/terms/description")))]
