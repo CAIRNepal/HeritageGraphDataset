@@ -23,3 +23,11 @@ def test_m1_point_is_p168_on_the_monuments_own_place(graph):
     points = list(graph.triples((None, CRM["P168_place_is_defined_by"], None)))
     assert len(points) == len({s for s, _, _ in points}) == len(set(graph.subjects(URIRef(
         "http://www.w3.org/2003/01/geo/wgs84_pos#lat"), None)))
+
+
+def test_m2_chaitya_and_stupa_are_classes_not_style_values(graph):
+    styles = {str(o) for o in graph.objects(None, HG.hasArchitecturalStyle)}
+    assert styles == {str(HG) + f"ArchitecturalStyle#{v}" for v in ("Pagoda", "Shikhara", "Dome")}
+    aat_chaitya = set(graph.subjects(CRM["P2_has_type"], URIRef("http://vocab.getty.edu/aat/300007562")))
+    assert len(aat_chaitya) == 71
+    assert all((m, RDF.type, HG.Chaitya) in graph and (m, RDF.type, HG.ReligiousStructure) in graph for m in aat_chaitya)
