@@ -103,3 +103,12 @@ def test_m4_every_destruction_names_the_monument_it_destroyed(graph):
         assert list(graph.objects(e, CRM["P13_destroyed"])) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
         assert (graph.value(e, CRM["P13_destroyed"]), RDF.type, HG.ArchitecturalStructure) in graph
     assert set(graph.subjects(CRM["P13_destroyed"], None)) == destr
+
+
+def test_m5_every_alteration_names_the_monument_it_altered(graph):
+    CRMSCI = Namespace("http://www.cidoc-crm.org/extensions/crmsci/")
+    alt = set(graph.subjects(RDF.type, CRMSCI.S18_Alteration))
+    assert len(alt) == 222
+    for e in alt:
+        assert list(graph.objects(e, CRMSCI.O18_altered)) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
+    assert set(graph.subjects(CRMSCI.O18_altered, None)) == alt
