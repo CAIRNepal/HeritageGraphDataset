@@ -470,7 +470,9 @@ def build_knowledge_graph(
             g.add((m_uri, CRM["P55_has_current_location"], place_uri))
             g.add((m_uri, CRM["P53_has_former_or_current_location"], place_uri))
 
-        # GeoSPARQL & WGS84 Coordinates
+        # Coordinates: WGS84 lat/long on the monument, and the monument's own place (its site), defined by a WKT point
+        # (crm:P168_place_is_defined_by, as HeritageGraph 1.1.0 requires; geo:asWKT is for geo:Geometry nodes). The site
+        # falls within the lowest administrative place the record gives.
         lat_str = m.get("coordinates_lat", "").strip()
         lon_str = m.get("coordinates_lon", "").strip()
         if lat_str and lon_str:
@@ -481,11 +483,14 @@ def build_knowledge_graph(
                     g.add((m_uri, GEO.lat, Literal(lat, datatype=XSD.decimal)))
                     g.add((m_uri, GEO.long, Literal(lon, datatype=XSD.decimal)))
 
-                    geom_uri = RES[f"geometry/{res_id}"]
-                    g.add((m_uri, GEOSPARQL.hasGeometry, geom_uri))
-                    g.add((geom_uri, RDF.type, GEOSPARQL.Geometry))
-                    wkt_literal = Literal(f"POINT({lon} {lat})", datatype=GEOSPARQL.wktLiteral)
-                    g.add((geom_uri, GEOSPARQL.asWKT, wkt_literal))
+                    site = RES[f"monument/{res_id}/place"]
+                    g.add((m_uri, CRM["P53_has_former_or_current_location"], site))
+                    g.add((site, RDF.type, hg_class("Place")))
+                    g.add((site, HG.placeType, Literal("site")))
+                    g.add((site, CRM["P168_place_is_defined_by"],
+                           Literal(f"POINT({lon} {lat})", datatype=GEOSPARQL.wktLiteral)))
+                    if place_uri is not None:
+                        g.add((site, CRM["P89_falls_within"], place_uri))
             except ValueError:
                 pass
 
