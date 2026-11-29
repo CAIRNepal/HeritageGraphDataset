@@ -112,3 +112,11 @@ def test_m5_every_alteration_names_the_monument_it_altered(graph):
     for e in alt:
         assert list(graph.objects(e, CRMSCI.O18_altered)) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
     assert set(graph.subjects(CRMSCI.O18_altered, None)) == alt
+
+
+def test_m6_places_name_the_structures_located_in_them(graph):
+    P53, P53i = CRM["P53_has_former_or_current_location"], CRM["P53i_is_former_or_current_location_of"]
+    assert {(s, o) for s, o in graph.subject_objects(P53)} == {(s, o) for o, s in graph.subject_objects(P53i)}
+    m = RES["monument/" + JOGESVARA]
+    assert (graph.value(m, CRM["P55_has_current_location"]), P53i, m) in graph
+    assert (RES[f"monument/{JOGESVARA}/place"], P53i, m) in graph
