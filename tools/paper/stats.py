@@ -113,7 +113,7 @@ def git(*args) -> str:
 
 MONUMENT_FIELDS = {
     "resource_id": "`crm:P1_is_identified_by` → `crm:E42_Identifier` of kind `hgn:DanamResourceId`; also the monument IRI",
-    "url": "`prov:wasDerivedFrom` and `schema:url` → the DANAM page (`prov:Entity`)",
+    "url": "`hg:mentionedInSource` and `schema:url` → the DANAM page (`hg:DataSource`, `prov:Entity`)",
     "scraped_at": "`prov:generatedAtTime`",
     "status": "not used",
     "monument_name": "`rdfs:label`, `skos:prefLabel @en`, `dcterms:title`",
@@ -126,7 +126,7 @@ MONUMENT_FIELDS = {
     "district": "`crm:E53_Place` with `hg:placeType` \"district\"",
     "municipality": "`crm:E53_Place` with `hg:placeType` \"municipality\"",
     "tola": "`crm:E53_Place` with `hg:placeType` \"tola\"; the lowest level present is the monument's `crm:P55_has_current_location`",
-    "coordinates_lat": "`geo:lat`; with the longitude, `geosparql:hasGeometry` → WKT point",
+    "coordinates_lat": "`geo:lat`; with the longitude, a WKT point on the monument's own place (`crm:P53` → `crm:E53_Place`, `crm:P168_place_is_defined_by`)",
     "coordinates_lon": "`geo:long`",
     "coordinates_geojson": "not used (same point as lat/lon)",
     "description_en": "`dcterms:description @en`, unchanged",
@@ -318,7 +318,7 @@ def main() -> int:
         ["Condition assessments of monuments", N("Assessments", len(set(g.objects(None, CRM.P34i_was_assessed_by))))],
         ["Places", N("Places", len(typed[CRM.E53_Place]))],
         ["Deities", N("Deities", len(typed[HG.Deity]))],
-        ["Point geometries", N("Geometries", len(set(g.objects(None, URIRef("http://www.opengis.net/ont/geosparql#hasGeometry")))))],
+        ["Point geometries", N("Geometries", len(set(g.subjects(CRM.P168_place_is_defined_by, None))))],
     ])
     L += ["", "**Instances per class (top 20)**", ""]
     top = sorted(((len(v), short(k)) for k, v in typed.items()), reverse=True)[:20]
@@ -411,6 +411,7 @@ def main() -> int:
     # event and object classes (event_typing.py / classify_object); an event with two classes counts under both
     ev_classes = [("crm:E11_Modification", CRM.E11_Modification), ("crm:E12_Production", CRM.E12_Production),
                   ("crm:E8_Acquisition", CRM.E8_Acquisition), ("crm:E6_Destruction", CRM.E6_Destruction),
+                  ("crmsci:S18_Alteration", URIRef("http://www.cidoc-crm.org/extensions/crmsci/S18_Alteration")),
                   ("crm:E10_Transfer_of_Custody", CRM.E10_Transfer_of_Custody), ("crm:E66_Formation", CRM.E66_Formation),
                   ("hg:Consecration", HG.Consecration), ("hg:Enshrinement", HG.Enshrinement),
                   ("hg:RitualEvent (all)", HG.RitualEvent), ("crm:E14_Condition_Assessment", CRM.E14_Condition_Assessment),
@@ -634,7 +635,7 @@ def main() -> int:
     software_attr = sum(1 for _, o_ in g.subject_objects(PROV.wasAttributedTo) if (o_, RDF.type, PROV.SoftwareAgent) in g)
     danam_agent = RES["agent/danam_heidelberg"]
     pages = set(g.subjects(PROV.wasAttributedTo, danam_agent))
-    derived = sum(1 for _, o_ in g.subject_objects(PROV.wasDerivedFrom) if o_ in pages)
+    derived = sum(1 for _, o_ in g.subject_objects(HG.mentionedInSource) if o_ in pages)
     desc_en = sum(1 for m_ in monuments for o_ in g.objects(m_, DCTERMS.description) if getattr(o_, "language", None) == "en")
     desc_ne = sum(1 for m_ in monuments for o_ in g.objects(m_, DCTERMS.description) if getattr(o_, "language", None) == "ne")
     import publish_release
@@ -675,10 +676,10 @@ def main() -> int:
     L += ["", "## K. Issues fixed in round 1 (`fix/round1`; measured on the current graph)", ""]
     L += md_table(["issue", "now", "measured"], [
         ["AI-agent provenance (F1)", "no statement is attributed to a software agent; DANAM report pages are attributed to DANAM "
-         "(`prov:Organization`); monuments, events and objects are `prov:wasDerivedFrom` their page; the construction activity is "
+         "(`prov:Organization`); monuments, events and objects cite their page with `hg:mentionedInSource` (1.1.0); the construction activity is "
          "associated with the pipeline software, acting on behalf of CAIR-Nepal",
          f"{N('AgentAttributions', software_attr)} attributions to software; {N('DanamPages', len(pages))} pages attributed to DANAM; "
-         f"{N('DerivedFromPage', derived)} `prov:wasDerivedFrom` statements"],
+         f"{N('DerivedFromPage', derived)} `hg:mentionedInSource` statements"],
         ["`crm:P44_has_condition` target (F3)", "points to the `crm:E3_Condition_State`",
          f"{N('ConditionTargetWrong', sum(1 for _, o_ in g.subject_objects(CRM.P44_has_condition) if o_ in typed[CRM.E14_Condition_Assessment]))} statements still point to an assessment"],
         ["Deity tradition rule (F4)", "deities get no tradition (DANAM states traditions per monument only)",
