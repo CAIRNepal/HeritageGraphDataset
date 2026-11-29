@@ -480,6 +480,7 @@ def build_knowledge_graph(
         if place_uri is not None:
             g.add((m_uri, CRM["P55_has_current_location"], place_uri))
             g.add((m_uri, CRM["P53_has_former_or_current_location"], place_uri))
+            g.add((place_uri, CRM["P53i_is_former_or_current_location_of"], m_uri))  # inverse written too, as P12/P12i
 
         # Coordinates: WGS84 lat/long on the monument, and the monument's own place (its site), defined by a WKT point
         # (crm:P168_place_is_defined_by, as HeritageGraph 1.1.0 requires; geo:asWKT is for geo:Geometry nodes). The site
@@ -496,6 +497,7 @@ def build_knowledge_graph(
 
                     site = RES[f"monument/{res_id}/place"]
                     g.add((m_uri, CRM["P53_has_former_or_current_location"], site))
+                    g.add((site, CRM["P53i_is_former_or_current_location_of"], m_uri))
                     g.add((site, RDF.type, hg_class("Place")))
                     g.add((site, HG.placeType, Literal("site")))
                     g.add((site, CRM["P168_place_is_defined_by"],
