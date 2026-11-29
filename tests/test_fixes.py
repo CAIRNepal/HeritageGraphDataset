@@ -17,16 +17,17 @@ def test_f1_provenance_danam_source_and_pipeline_software(graph):
     danam = RES["agent/danam_heidelberg"]
     assert (danam, RDF.type, PROV.Organization) in graph
     assert str(graph.value(danam, RDFS.label)) == "Digital Archive of Nepalese Arts and Monuments (DANAM)"
-    # monument, its events and objects are derived from the DANAM page; the page is attributed to DANAM
+    # monument, its events and objects cite the DANAM page (hg:mentionedInSource, the 1.1.0 source route for
+    # descriptions; prov:wasDerivedFrom until then); the page is attributed to DANAM
     assert (PAGE, PROV.wasAttributedTo, danam) in graph
-    assert (RES["monument/" + JOGESVARA], PROV.wasDerivedFrom, PAGE) in graph
-    assert (RES[f"event/{JOGESVARA}_0"], PROV.wasDerivedFrom, PAGE) in graph
-    assert (RES["object/skh0510-002"], PROV.wasDerivedFrom, PAGE) in graph
-    # every event and object is derived from a page attributed to DANAM
+    assert (RES["monument/" + JOGESVARA], HG.mentionedInSource, PAGE) in graph
+    assert (RES[f"event/{JOGESVARA}_0"], HG.mentionedInSource, PAGE) in graph
+    assert (RES["object/skh0510-002"], HG.mentionedInSource, PAGE) in graph
+    # every event and object cites a page attributed to DANAM
     for cls in (CRM["E5_Event"],):
         for s in graph.subjects(RDF.type, cls):
             if (s, CRM["P12_occurred_in_the_presence_of"], None) in graph:
-                assert (graph.value(s, PROV.wasDerivedFrom), PROV.wasAttributedTo, danam) in graph
+                assert (graph.value(s, HG.mentionedInSource), PROV.wasAttributedTo, danam) in graph
     # the construction activity: pipeline software acting on behalf of CAIR-Nepal
     soft = graph.value(RES["activity/heritagegraph_kg_construction"], PROV.wasAssociatedWith)
     assert (soft, RDF.type, PROV.SoftwareAgent) in graph
@@ -129,21 +130,24 @@ def test_f2_event_typing_rules_on_real_events(graph):
         r = rows[key]
         assert unicodedata.normalize("NFC", r["event_name"].strip()) == unicodedata.normalize("NFC", name)
         assert classify_event_rule(r["event_name"].strip(), r["event_description"].strip()) == (classes, rule), name
-    # in the graph: the mixed event has both classes
+    # in the graph: the mixed event has both happenings; since the 1.1.0 damage rule (M3) the collapse, rebuilt, is an
+    # alteration (crmsci:S18), not a destruction
     ev = RES["event/72fbb5ec-849f-482d-8003-7206e8ede0a6_1"]
-    assert {CRM["E6_Destruction"], CRM["E11_Modification"]} <= set(graph.objects(ev, RDF.type))
+    S18 = URIRef("http://www.cidoc-crm.org/extensions/crmsci/S18_Alteration")
+    assert {S18, CRM["E11_Modification"]} <= set(graph.objects(ev, RDF.type))
+    assert CRM["E6_Destruction"] not in set(graph.objects(ev, RDF.type))
 
 
 def test_f2_destruction_only_when_the_name_says_so(graph):
     import re
     from event_typing import DAMAGE
     destr = set(graph.subjects(RDF.type, CRM["E6_Destruction"]))
-    assert len(destr) == 265
+    assert len(destr) == 7  # 265 at F2; the 1.1.0 damage rule (M3) keeps 7
     assert all(re.search(rf"\b({DAMAGE})", str(graph.value(e, RDFS.label)).lower()) for e in destr)
     assert len(set(graph.subjects(RDF.type, CRM["E11_Modification"]))) == 1280
     assert len(set(graph.subjects(RDF.type, CRM["E12_Production"]))) == 981  # 1,074 at F2; F9 1,075; F10 981
     both = destr & set(graph.subjects(RDF.type, CRM["E11_Modification"]))
-    assert len(both) == 27
+    assert len(both) == 0  # 27 at F2: each of them reports a rebuilding, so M3 makes the collapse an alteration
 
 
 def test_release_refuses_a_dirty_working_tree(graph, tmp_path, monkeypatch):

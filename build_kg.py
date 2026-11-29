@@ -40,11 +40,15 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS, VOID, XSD
 csv.field_size_limit(10**9)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from event_typing import classify_event  # noqa: E402  all event-typing rules live in event_typing.py
+from event_dates import stated_year  # noqa: E402  dates from the prose: a CE year the event's own text states
+# all event-typing rules live in event_typing.py
+from event_typing import (classify_event, existence_status, modifies_structure, produces_monument,  # noqa: E402
+                          rebuilt_monuments, refine_damage)
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
+CRMSCI = Namespace("http://www.cidoc-crm.org/extensions/crmsci/")
 PROV = Namespace("http://www.w3.org/ns/prov#")
 GEO = Namespace("http://www.w3.org/2003/01/geo/wgs84_pos#")
 GEOSPARQL = Namespace("http://www.opengis.net/ont/geosparql#")
@@ -82,6 +86,10 @@ AAT_STYLE_TO_HG = {
     "300004829": "Pagoda",
     "300446671": "Shikhara",
     "300001285": "Dome",
+}
+# HeritageGraph 1.1.0 deprecates the ArchitecturalStyle values Chaitya and Stupa in favour of the classes hg:Chaitya and
+# hg:Stupa: these AAT concepts type the structure instead of giving it a style value.
+AAT_CLASS_TO_HG = {
     "300007562": "Chaitya",
     "300007576": "Stupa",
 }
@@ -95,6 +103,7 @@ CRM_CLASS_FOR = {
     "ConditionAssessment": CRM["E14_Condition_Assessment"],
     "Place": CRM["E53_Place"],
     "DestructionEvent": CRM["E6_Destruction"],
+    "Alteration": CRMSCI["S18_Alteration"],  # damage a structure survived, natural cause stated (event_typing.py, 1.1.0)
     "Modification": CRM["E11_Modification"],  # renovation, restoration, rebuilding, repair (event_typing.py)
     "Acquisition": CRM["E8_Acquisition"],  # donation (event_typing.py)
     "Formation": CRM["E66_Formation"],  # formation of a guṭhī (event_typing.py)
@@ -217,19 +226,6 @@ def clean_clean_aat(style_str: str) -> list[str]:
     return matches
 
 
-def extract_year(date_str: str) -> int | None:
-    """Extract numerical year from strings like '1689 CE', '1300 BCE', etc."""
-    if not date_str:
-        return None
-    m = re.search(r"\b(\d{1,4})\s*(CE|AD)?\b", date_str)
-    if m:
-        try:
-            return int(m.group(1))
-        except ValueError:
-            return None
-    return None
-
-
 # ── KG Builder ────────────────────────────────────────────────────────────────
 def build_knowledge_graph(
     monuments_path: str,
@@ -243,6 +239,7 @@ def build_knowledge_graph(
     # Bind namespaces
     g.bind("hg", HG)
     g.bind("crm", CRM)
+    g.bind("crmsci", CRMSCI)
     g.bind("prov", PROV)
     g.bind("geo", GEO)
     g.bind("geosparql", GEOSPARQL)
@@ -292,6 +289,7 @@ def build_knowledge_graph(
     agent_danam = RES["agent/danam_heidelberg"]
     g.add((agent_danam, RDF.type, PROV.Organization))
     g.add((agent_danam, RDF.type, PROV.Agent))
+    g.add((agent_danam, RDF.type, CRM["E74_Group"]))  # creator of the report pages (hg:sourceCreator ranges over E39)
     g.add((agent_danam, RDFS.label, Literal(DANAM_NAME, lang="en")))
     g.add((agent_danam, RDFS.comment, Literal(DANAM_NOTE, lang="en")))
     g.add((agent_danam, SCHEMA.url, URIRef(DANAM_SITE)))
@@ -317,11 +315,18 @@ def build_knowledge_graph(
     g.add((dataset_uri, PROV.wasAttributedTo, agent_cair))
     g.add((dataset_uri, PROV.wasGeneratedBy, activity_kg))
 
-    def source_page(url: str) -> URIRef:
-        """A DANAM report page: a prov:Entity attributed to DANAM."""
+    def source_page(url: str, monument_name: str, code: str) -> URIRef:
+        """A DANAM report page: an hg:DataSource (and prov:Entity attributed to DANAM) with its own data in the 1.1.0
+        source route: hg:sourceUrl, hg:sourceCreator, hg:sourceCitation. Descriptions cite it with hg:mentionedInSource."""
         page = URIRef(url)
+        title = f"DANAM report: {monument_name}" + (f" ({code})" if code else "")
         g.add((page, RDF.type, PROV.Entity))
+        g.add((page, RDF.type, HG.DataSource))
         g.add((page, PROV.wasAttributedTo, agent_danam))
+        g.add((page, RDFS.label, Literal(title, lang="en")))  # split into plain label + prefLabel (split_labels)
+        g.add((page, HG.sourceUrl, Literal(url)))
+        g.add((page, HG.sourceCreator, agent_danam))
+        g.add((page, HG.sourceCitation, Literal(f"{DANAM_NAME}. {title}. {url}")))
         return page
 
     # ── 2. Monuments ───────────────────────────────────────────────────────────
@@ -338,6 +343,9 @@ def build_knowledge_graph(
     deities_cache = {}
     page_of = {}  # resource_id -> its DANAM report page
 
+    # DANAM codes given to more than one record (NWK0410): no code alias, which would make the records one individual.
+    code_rows = Counter(m.get("danam_code", "").strip() for m in monuments.values() if m.get("danam_code", "").strip())
+    monument_classes = {}  # resource_id -> its ontology class names (event_typing.produces_monument reads them)
     for res_id, m in monuments.items():
         if limit and mon_count >= limit:
             break
@@ -373,6 +381,7 @@ def build_knowledge_graph(
             elif "sattal" in mtype:
                 classes_to_add.add("Sattal")
 
+        monument_classes[res_id] = set(classes_to_add)
         for c_name in classes_to_add:
             g.add((m_uri, RDF.type, hg_class(c_name)))
             if c_name in ["Temple", "Chaitya", "Stupa", "KumariHouse"]:
@@ -408,15 +417,22 @@ def build_knowledge_graph(
         danam_code = m.get("danam_code", "").strip()
         if danam_code:
             add_identifier(g, m_uri, "danam-code", danam_code, HGN.DanamCode)
-            code_uri = RES[f"monument/{danam_code}"]
-            g.add((m_uri, OWL.sameAs, code_uri))
-            g.add((code_uri, OWL.sameAs, m_uri))
+            if code_rows[danam_code] == 1:  # an alias IRI by code, only for a code that names one record
+                code_uri = RES[f"monument/{danam_code}"]
+                g.add((m_uri, OWL.sameAs, code_uri))
+                g.add((code_uri, OWL.sameAs, m_uri))
+            else:
+                print(f"[!] DANAM code {danam_code} names {code_rows[danam_code]} records: no alias IRI for {res_id}")
 
         # Architectural styles: every AAT concept DANAM lists on crm:P2_has_type; one ontology style value (the ontology
-        # allows one) on hg:hasArchitecturalStyle, the first DANAM lists. Further styles are recorded in a note.
+        # allows one) on hg:hasArchitecturalStyle, the first DANAM lists. Further styles are recorded in a note. The AAT
+        # concepts chaitya and stupa type the structure (hg:Chaitya, hg:Stupa) and give no style value (1.1.0).
         aat_styles = clean_clean_aat(m.get("aat_style", ""))
         for aat_id in aat_styles:
             g.add((m_uri, CRM["P2_has_type"], AAT[aat_id]))
+            if aat_id in AAT_CLASS_TO_HG:
+                g.add((m_uri, RDF.type, HG[AAT_CLASS_TO_HG[aat_id]]))
+                g.add((m_uri, RDF.type, HG.ReligiousStructure))
         hg_styles = [AAT_STYLE_TO_HG[a] for a in aat_styles if a in AAT_STYLE_TO_HG]
         if hg_styles:
             g.add((m_uri, HG.hasArchitecturalStyle, HG[f"ArchitecturalStyle#{hg_styles[0]}"]))
@@ -469,8 +485,11 @@ def build_knowledge_graph(
         if place_uri is not None:
             g.add((m_uri, CRM["P55_has_current_location"], place_uri))
             g.add((m_uri, CRM["P53_has_former_or_current_location"], place_uri))
+            g.add((place_uri, CRM["P53i_is_former_or_current_location_of"], m_uri))  # inverse written too, as P12/P12i
 
-        # GeoSPARQL & WGS84 Coordinates
+        # Coordinates: WGS84 lat/long on the monument, and the monument's own place (its site), defined by a WKT point
+        # (crm:P168_place_is_defined_by, as HeritageGraph 1.1.0 requires; geo:asWKT is for geo:Geometry nodes). The site
+        # falls within the lowest administrative place the record gives.
         lat_str = m.get("coordinates_lat", "").strip()
         lon_str = m.get("coordinates_lon", "").strip()
         if lat_str and lon_str:
@@ -481,11 +500,15 @@ def build_knowledge_graph(
                     g.add((m_uri, GEO.lat, Literal(lat, datatype=XSD.decimal)))
                     g.add((m_uri, GEO.long, Literal(lon, datatype=XSD.decimal)))
 
-                    geom_uri = RES[f"geometry/{res_id}"]
-                    g.add((m_uri, GEOSPARQL.hasGeometry, geom_uri))
-                    g.add((geom_uri, RDF.type, GEOSPARQL.Geometry))
-                    wkt_literal = Literal(f"POINT({lon} {lat})", datatype=GEOSPARQL.wktLiteral)
-                    g.add((geom_uri, GEOSPARQL.asWKT, wkt_literal))
+                    site = RES[f"monument/{res_id}/place"]
+                    g.add((m_uri, CRM["P53_has_former_or_current_location"], site))
+                    g.add((site, CRM["P53i_is_former_or_current_location_of"], m_uri))
+                    g.add((site, RDF.type, hg_class("Place")))
+                    g.add((site, HG.placeType, Literal("site")))
+                    g.add((site, CRM["P168_place_is_defined_by"],
+                           Literal(f"POINT({lon} {lat})", datatype=GEOSPARQL.wktLiteral)))
+                    if place_uri is not None:
+                        g.add((site, CRM["P89_falls_within"], place_uri))
             except ValueError:
                 pass
 
@@ -540,8 +563,8 @@ def build_knowledge_graph(
         # Provenance: Link to original DANAM source report URL
         danam_url = m.get("url", "").strip()
         if danam_url and danam_url.startswith("http"):
-            page_of[res_id] = source_page(danam_url)
-            g.add((m_uri, PROV.wasDerivedFrom, page_of[res_id]))
+            page_of[res_id] = source_page(danam_url, m_name, danam_code)
+            g.add((m_uri, HG.mentionedInSource, page_of[res_id]))
             g.add((m_uri, SCHEMA.url, URIRef(danam_url)))
 
         scraped_at = m.get("scraped_at", "").strip()
@@ -561,81 +584,142 @@ def build_knowledge_graph(
     print(f"[*] Reading events from {events_path}...")
     ev_count = 0
     with open(events_path, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
-            res_id = r["resource_id"]
-            if res_id not in active_mon_ids:
-                continue
+        event_rows = [r for r in csv.DictReader(f) if r["resource_id"] in active_mon_ids]
+    # Monuments whose record says they were rebuilt (event_typing.rebuilt_monuments; refine_damage: a collapse followed
+    # by rebuilding is an alteration, not a destruction).
+    rebuilt = rebuilt_monuments({rid: monuments[rid] for rid in active_mon_ids}, event_rows)
+    # The calendar of the dates as written (hg:recordedDate): the Common Era, as DANAM writes it ('1719 CE'). The ontology
+    # declares hg:CalendarSystem but no Gregorian value; this instance follows its demonstrator's Bikram Sambat and
+    # Nepal Sambat (offset from the Gregorian year, epoch; an epoch ending in -01-01 marks a 1 January new year).
+    common_era = RES["calendar/common-era"]
+    g.add((common_era, RDF.type, HG.CalendarSystem))
+    g.add((common_era, RDFS.label, Literal("Common Era (Gregorian calendar), as DANAM writes dates", lang="en")))
+    g.add((common_era, HG.yearOffsetFromGregorian, Literal(0, datatype=XSD.integer)))
+    g.add((common_era, HG.epochDateGregorian, Literal("0001-01-01", datatype=XSD.string)))
+    g.add((common_era, CRM["P3_has_note"], Literal(
+        "Years written CE or AD in DANAM's English descriptions; DANAM does not say whether a year before 1582 is "
+        "Julian or proleptic Gregorian, and the dataset does not convert it.", lang="en")))
+    statuses = {}  # resource_id -> existence statuses its events state (event_typing.existence_status)
+    for r in event_rows:
+        res_id = r["resource_id"]
+        idx = r.get("event_index", str(ev_count))
+        ev_uri = RES[f"event/{res_id}_{idx}"]
+        m_uri = RES[f"monument/{res_id}"]
 
-            idx = r.get("event_index", str(ev_count))
-            ev_uri = RES[f"event/{res_id}_{idx}"]
-            m_uri = RES[f"monument/{res_id}"]
+        ev_name = r.get("event_name", "").strip() or "Historical event"
+        ev_desc = r.get("event_description", "").strip()
 
-            ev_name = r.get("event_name", "").strip() or "Historical event"
-            ev_desc = r.get("event_description", "").strip()
+        # Classify event: a class given in the row, else the rules in event_typing.py (one or two classes)
+        given = [c.strip() for c in r.get("ontology_class", "").split("|") if c.strip()]
+        ev_class_names = given or refine_damage(classify_event(ev_name, ev_desc), ev_name, ev_desc,
+                                                res_id in rebuilt)
+        status = existence_status(ev_name, ev_desc, tuple(ev_class_names), res_id in rebuilt)
+        if status:
+            statuses.setdefault(res_id, set()).add(status)
+        g.add((ev_uri, RDF.type, CRM["E5_Event"]))
+        for ev_class_name in ev_class_names:
+            g.add((ev_uri, RDF.type, hg_class(ev_class_name)))
+            if ev_class_name in ["RitualEvent", "Consecration", "Enshrinement"]:
+                g.add((ev_uri, RDF.type, HG.RitualEvent))
 
-            # Classify event: a class given in the row, else the rules in event_typing.py (one or two classes)
-            given = [c.strip() for c in r.get("ontology_class", "").split("|") if c.strip()]
-            ev_class_names = given or classify_event(ev_name, ev_desc)
-            g.add((ev_uri, RDF.type, CRM["E5_Event"]))
-            for ev_class_name in ev_class_names:
-                g.add((ev_uri, RDF.type, hg_class(ev_class_name)))
-                if ev_class_name in ["RitualEvent", "Consecration", "Enshrinement"]:
-                    g.add((ev_uri, RDF.type, HG.RitualEvent))
+        g.add((ev_uri, RDFS.label, Literal(ev_name, lang="en")))
+        if ev_desc:
+            g.add((ev_uri, DCTERMS.description, Literal(ev_desc, lang="en")))
+            g.add((ev_uri, RDFS.comment, Literal(ev_desc, lang="en")))
 
-            g.add((ev_uri, RDFS.label, Literal(ev_name, lang="en")))
-            if ev_desc:
-                g.add((ev_uri, DCTERMS.description, Literal(ev_desc, lang="en")))
-                g.add((ev_uri, RDFS.comment, Literal(ev_desc, lang="en")))
+        # Link Event <-> Monument
+        g.add((ev_uri, CRM["P12_occurred_in_the_presence_of"], m_uri))
+        g.add((m_uri, CRM["P12i_was_present_at"], ev_uri))
+        # A destruction names what it destroyed (crm:P13_destroyed, required by 1.1.0): the monument whose record tells
+        # it. event_typing.refine_damage keeps the class only where the prose says the whole structure was destroyed.
+        if "DestructionEvent" in ev_class_names:
+            g.add((ev_uri, CRM["P13_destroyed"], m_uri))
+        # Historical events and destructions name the structure they concern with hg:architecturalStructures (a
+        # subproperty of crm:P12, whose domain is exactly these two classes; competency question CQ4 reads it).
+        if {"HistoricalEvent", "DestructionEvent"} & set(ev_class_names):
+            g.add((ev_uri, HG.architecturalStructures, m_uri))
+        # A ritual told in a structure's record took place in its presence (crm:P12): the structure participates in it
+        # (hg:participatesInRitual, domain crm:E22, range hg:RitualEvent; competency question CQ2 reads it).
+        if {"RitualEvent", "Consecration", "Enshrinement"} & set(ev_class_names):
+            g.add((m_uri, HG.participatesInRitual, ev_uri))
+        # Damage the structure survived (or was rebuilt after): the alteration altered the monument (crmsci:O18_altered,
+        # as the ontology's demonstrator records the 2015 collapse of Kasthamandap). Damage to a part alters the whole.
+        if "Alteration" in ev_class_names:
+            g.add((ev_uri, CRMSCI["O18_altered"], m_uri))
+        # A renovation, repair or rebuilding modified the monument (crm:P31_has_modified), unless its name names only a
+        # movable object (event_typing.modifies_structure). The ontology's demonstrator records a rebuilding this way.
+        if "Modification" in ev_class_names and modifies_structure(ev_name):
+            g.add((ev_uri, CRM["P31_has_modified"], m_uri))
+        # A production produced the monument (crm:P108_has_produced) only when its name says the monument itself was
+        # built (event_typing.produces_monument); otherwise what it produced is not identified.
+        if "Production" in ev_class_names and produces_monument(ev_name, monument_classes.get(res_id, ())):
+            g.add((ev_uri, CRM["P108_has_produced"], m_uri))
 
-            # Link Event <-> Monument
-            g.add((ev_uri, CRM["P12_occurred_in_the_presence_of"], m_uri))
-            g.add((m_uri, CRM["P12i_was_present_at"], ev_uri))
 
+        # Time-span: DANAM's event tables carry no dates, so only a CE year the event's own text states, as a calendar
+        # year, with the phrase as written (event_dates.stated_year). Era years are never converted.
+        year = stated_year(ev_name, ev_desc, ev_class_names)
+        if year:
+            y, phrase, approximate = year
+            ts = RES[f"event/{res_id}_{idx}/time-span"]
+            g.add((ev_uri, CRM["P4_has_time-span"], ts))
+            g.add((ts, RDF.type, CRM["E52_Time-Span"]))
+            g.add((ts, CRM["P82a_begin_of_the_begin"], Literal(f"{y:04d}-01-01T00:00:00", datatype=XSD.dateTime)))
+            g.add((ts, CRM["P82b_end_of_the_end"], Literal(f"{y:04d}-12-31T23:59:59", datatype=XSD.dateTime)))
+            g.add((ts, HG.recordedDate, Literal(phrase)))
+            g.add((ts, HG.calendarSystem, common_era))  # the shapes require the calendar of a recorded date
+            g.add((ts, HG.datePrecision, HG["DatePrecision#" + ("Circa" if approximate else "Year")]))
 
-            # Dates and Timelines
-            date_ce = r.get("date_bce_ce", "").strip()
-            if date_ce:
-                g.add((ev_uri, HG.dateBCE_CE, Literal(date_ce)))
-                cal_year = extract_year(date_ce)
-                if cal_year:
-                    g.add((ev_uri, HG.calendarYear, Literal(cal_year, datatype=XSD.integer)))
+        # Staging columns (empty in DANAM's export; filled only by a reviewed extraction). HeritageGraph 1.1.0 makes an
+        # undeclared hg: property a SHACL violation, so they are written, as in the staging table, with extension
+        # properties (vocab/hgn.ttl).
+        date_ce = r.get("date_bce_ce", "").strip()
+        if date_ce:
+            g.add((ev_uri, HGN.dateCE, Literal(date_ce)))
 
-            period = r.get("period", "").strip()
-            if period:
-                g.add((ev_uri, HG.historicalPeriod, Literal(period, lang="en")))
+        period = r.get("period", "").strip()
+        if period:
+            g.add((ev_uri, HGN.historicalPeriod, Literal(period, lang="en")))
 
-            era_year = r.get("year_ss_ns_vs", "").strip()
-            if era_year:
-                g.add((ev_uri, HG.inscriptionalDateEra, Literal(era_year)))
+        era_year = r.get("year_ss_ns_vs", "").strip()
+        if era_year:
+            g.add((ev_uri, HGN.eraDate, Literal(era_year)))
 
-            nep_month = r.get("nepali_month", "").strip()
-            if nep_month:
-                g.add((ev_uri, HG.nepaliMonth, Literal(nep_month, lang="en")))
+        nep_month = r.get("nepali_month", "").strip()
+        if nep_month:
+            g.add((ev_uri, HGN.nepaliMonth, Literal(nep_month, lang="en")))
 
-            paksha = r.get("paksha", "").strip()
-            if paksha:
-                g.add((ev_uri, HG.paksha, Literal(paksha, lang="en")))
+        paksha = r.get("paksha", "").strip()
+        if paksha:
+            g.add((ev_uri, HGN.paksha, Literal(paksha, lang="en")))
 
-            tithi = r.get("tithi", "").strip()
-            if tithi and tithi.isdigit():
-                g.add((ev_uri, HG.tithi, Literal(int(tithi), datatype=XSD.integer)))
+        tithi = r.get("tithi", "").strip()
+        if tithi and tithi.isdigit():
+            g.add((ev_uri, HGN.tithi, Literal(int(tithi), datatype=XSD.integer)))
 
-            # Provenance
-            sources = r.get("sources", "").strip()
-            if sources:
-                g.add((ev_uri, DCTERMS.source, Literal(sources)))
-                g.add((ev_uri, PROV.hadPrimarySource, Literal(sources)))
+        # Provenance
+        sources = r.get("sources", "").strip()
+        if sources:
+            g.add((ev_uri, DCTERMS.source, Literal(sources)))
+            g.add((ev_uri, PROV.hadPrimarySource, Literal(sources)))
 
-            evidence = r.get("evidence_text", "").strip()
-            if evidence:
-                g.add((ev_uri, HG.evidenceText, Literal(evidence, lang="en")))
+        evidence = r.get("evidence_text", "").strip()
+        if evidence:
+            g.add((ev_uri, HGN.evidenceText, Literal(evidence, lang="en")))
 
-            if res_id in page_of:
-                g.add((ev_uri, PROV.wasDerivedFrom, page_of[res_id]))
-            g.add((ev_uri, PROV.wasGeneratedBy, activity_kg))
+        if res_id in page_of:
+            g.add((ev_uri, HG.mentionedInSource, page_of[res_id]))
+        g.add((ev_uri, PROV.wasGeneratedBy, activity_kg))
 
-            ev_count += 1
+        ev_count += 1
+
+    # Existence status: single-valued in 1.1.0 (two different values are inconsistent), so it is written only where the
+    # events of a monument agree on one; a disagreement is reported and the status left out.
+    for res_id, found in sorted(statuses.items()):
+        if len(found) == 1:
+            g.add((RES[f"monument/{res_id}"], HG.existenceStatus, HG[f"ExistenceStatus#{next(iter(found))}"]))
+        else:
+            print(f"[!] existence status left out, events disagree: {res_id} {sorted(found)}")
 
     print(f"[+] Loaded {ev_count} events into graph.")
 
@@ -680,24 +764,23 @@ def build_knowledge_graph(
                 add_identifier(g, obj_uri, "danam-object", obj_id, HGN.DanamObjectNumber)
 
             if obj_type:
-                g.add((obj_uri, HG.objectType, Literal(obj_type, lang="en")))
+                g.add((obj_uri, HGN.objectType, Literal(obj_type, lang="en")))
 
             material = r.get("object_material", "").strip()
             if material:
-                g.add((obj_uri, HG.material, Literal(material, lang="en")))
-                g.add((obj_uri, CRM["P45_consists_of"], Literal(material, lang="en")))
+                g.add((obj_uri, HGN.material, Literal(material, lang="en")))
 
             location = r.get("object_location", "").strip()
             if location:
-                g.add((obj_uri, HG.locationWithinMonument, Literal(location, lang="en")))
+                g.add((obj_uri, HGN.locationInStructure, Literal(location, lang="en")))
 
             date_ce = r.get("date_bce_ce", "").strip()
             if date_ce:
-                g.add((obj_uri, HG.dateBCE_CE, Literal(date_ce)))
+                g.add((obj_uri, HGN.dateCE, Literal(date_ce)))
 
             date_vs_ns = r.get("date_vs_ns", "").strip()
             if date_vs_ns:
-                g.add((obj_uri, HG.inscriptionalDateEra, Literal(date_vs_ns)))
+                g.add((obj_uri, HGN.eraDate, Literal(date_vs_ns)))
 
             # Link Object <-> Monument: P46 (composition) only for architectural parts, as the ontology's shapes require;
             # other objects are housed in the monument (extension property).
@@ -710,7 +793,7 @@ def build_knowledge_graph(
 
             # Provenance
             if res_id in page_of:
-                g.add((obj_uri, PROV.wasDerivedFrom, page_of[res_id]))
+                g.add((obj_uri, HG.mentionedInSource, page_of[res_id]))
             g.add((obj_uri, PROV.wasGeneratedBy, activity_kg))
 
             obj_count += 1

@@ -39,7 +39,7 @@ def test_a4_place_is_crm_e53(graph):
 
 def test_a5_destruction_is_crm_e6(graph):
     assert not typed(graph, HG.DestructionEvent)
-    assert len(typed(graph, CRM["E6_Destruction"])) == 265  # 695 at A5; F2 types destruction by the event name
+    assert len(typed(graph, CRM["E6_Destruction"])) == 7  # 695 at A5; F2 265 (by the event name); M3 (1.1.0) 7
 
 
 def test_a6_transfer_is_crm_e10(graph):
@@ -71,7 +71,7 @@ def test_a10_condition_type_only_on_condition_state(graph):
 
 
 def test_a11_sources_are_prov_entities(graph):
-    sources = set(graph.objects(None, PROV.wasDerivedFrom)) | set(graph.objects(None, PROV.used))
+    sources = set(graph.objects(None, HG.mentionedInSource)) | set(graph.objects(None, PROV.used))
     assert sources and sources <= typed(graph, PROV.Entity)
 
 
@@ -113,8 +113,9 @@ def test_b2_one_ontology_style_aat_on_p2(graph):
     assert "Shikhara" in str(graph.value(m, CRM["P3_has_note"]))
 
 
-def test_b3_no_existence_status(graph):
-    assert uses(graph, HG.existenceStatus) == 0
+def test_b3_existence_status_only_where_the_prose_states_it(graph):
+    # 0 until the 1.1.0 migration (M7): Reconstructed / Destroyed only where an event says so (event_typing.py)
+    assert uses(graph, HG.existenceStatus) == 42
 
 
 def test_b4_one_condition_type_per_state_rest_in_note(graph):
@@ -239,7 +240,8 @@ def test_s1_release_statistics_follow_changed_terms(graph):
     import publish_release
     st = publish_release.compute_graph_stats(graph)
     flat = {k: v for d in st.values() if isinstance(d, dict) for k, v in d.items()}
-    assert flat["Production"] == 981 and flat["DestructionEvent"] == 265 and flat["TransferOfCustody"] == 245  # after F2, F9, F10
+    assert flat["Production"] == 981 and flat["DestructionEvent"] == 7 and flat["TransferOfCustody"] == 245  # after F2, F9, F10, M3
+    assert flat["Alteration"] == 229  # M3 (1.1.0): damage survived, or rebuilt after collapse, with a natural cause
     assert flat["Acquisition"] == 750 and flat["Formation"] == 34
     assert flat["Modification"] == 1280
     assert flat["HumanMadeObject"] > 3700

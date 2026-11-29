@@ -1,19 +1,20 @@
 # Query 5: Provenance audit via W3C PROV-O
-# For each event: the DANAM report page it is derived from, the organisation that page is attributed to (DANAM), and the
-# software that built the graph (with its repository and commit), acting on behalf of CAIR-Nepal.
+# For each event: the DANAM report page that mentions it (hg:mentionedInSource, the HeritageGraph 1.1.0 source route for
+# descriptions) with its citation, the organisation that page is attributed to (DANAM), and the software that built the
+# graph (with its repository and commit), acting on behalf of CAIR-Nepal.
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX hg: <https://cair-nepal.org/heritagegraph/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX schema: <https://schema.org/>
 
-SELECT ?monumentName ?eventName ?sourcePage ?sourceName ?softwareName ?softwareRepository ?softwareCommit ?responsibleOrganization WHERE {
+SELECT ?monumentName ?eventName ?sourcePage ?citation ?sourceName ?softwareName ?softwareRepository ?softwareCommit ?responsibleOrganization WHERE {
     ?monument a hg:ArchitecturalStructure ;
               rdfs:label ?monumentName ;
               crm:P12i_was_present_at ?event .
 
     ?event rdfs:label ?eventName ;
-           prov:wasDerivedFrom ?sourcePage ;
+           hg:mentionedInSource ?sourcePage ;
            prov:wasGeneratedBy ?activity .
 
     ?sourcePage prov:wasAttributedTo ?source .
@@ -27,6 +28,7 @@ SELECT ?monumentName ?eventName ?sourcePage ?sourceName ?softwareName ?softwareR
               prov:actedOnBehalfOf ?org .
     ?org rdfs:label ?responsibleOrganization .
     OPTIONAL { ?software schema:softwareVersion ?softwareCommit }
+    OPTIONAL { ?sourcePage hg:sourceCitation ?citation }   # the page's own data (hg:DataSource)
 }
 ORDER BY ?monumentName ?eventName
 LIMIT 25

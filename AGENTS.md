@@ -6,7 +6,7 @@ This document provides system instructions, architectural context, and operation
 
 ## 1. Project Overview & Mission
 
-`HeritageGraphDataset` is an initiative under **CAIR-Nepal** to create a structured, provenance-preserving cultural heritage dataset for Nepal. The repository ingests monument reports scraped from the **Digital Archive of Nepalese Arts and Monuments (DANAM)** (hosted at `danam.cats.uni-heidelberg.de`) and transforms them into high-quality, event-centric staging datasets aligned with the **CAIR-Nepal HeritageGraph Ontology (v1.0.0)** (CIDOC-CRM and PROV-O aligned).
+`HeritageGraphDataset` is an initiative under **CAIR-Nepal** to create a structured, provenance-preserving cultural heritage dataset for Nepal. The repository ingests monument reports scraped from the **Digital Archive of Nepalese Arts and Monuments (DANAM)** (hosted at `danam.cats.uni-heidelberg.de`) and transforms them into high-quality, event-centric staging datasets aligned with the **CAIR-Nepal HeritageGraph Ontology (v1.1.0)** (CIDOC-CRM and PROV-O aligned).
 
 ---
 
@@ -15,7 +15,7 @@ This document provides system instructions, architectural context, and operation
 ```text
 HeritageGraphDataset/
 ├── ontology/                            # Official CAIR-Nepal HeritageGraph Ontology
-│   └── HeritageGraph.ttl                # Authoritative LinkML/OWL RDF definition (v1.0.0)
+│   └── HeritageGraph.ttl                # Authoritative LinkML/OWL RDF definition (v1.1.0)
 ├── latest/                              # Rolling mirror of latest stable release
 │   ├── heritagegraph-nepal.ttl          # Human-readable Turtle serialization (221,364 triples)
 │   ├── heritagegraph-nepal.jsonld       # JSON-LD serialization
