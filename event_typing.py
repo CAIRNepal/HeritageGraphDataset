@@ -171,3 +171,23 @@ def refine_damage(classes: tuple[str, ...], name: str, desc: str, rebuilt: bool)
     if _has(NATURAL_CAUSE, f"{name} {desc}".lower()):
         return ("Alteration",) + rest
     return rest or ("HistoricalEvent",)
+
+
+# Existence status (1.1.0), set by the builder per monument and never guessed:
+#   Reconstructed  an event says the whole structure was destroyed (states_whole_destruction) and a rebuilding is
+#                  recorded (the same test refine_damage uses), so the collapse is an alteration;
+#   Destroyed      a destruction that stays crm:E6_Destruction and whose text says the structure was never rebuilt or
+#                  restored, or that nothing of it survived.
+# Otherwise the status is left out: a collapse with no word on what followed says nothing about the present.
+NEVER_REBUILT = r"never (?:been )?(?:rebuilt|restored|reconstructed)|no historic materials"
+
+
+def existence_status(name: str, desc: str, classes: tuple[str, ...], rebuilt: bool) -> str | None:
+    """'Reconstructed', 'Destroyed' or None for a monument, from one of its events (classes after refine_damage)."""
+    if not states_whole_destruction(name, desc):
+        return None
+    if "DestructionEvent" in classes:
+        return "Destroyed" if re.search(NEVER_REBUILT, desc.lower()) else None
+    if rebuilt or re.search(REPAIRED, f"{name} {desc}".lower()):
+        return "Reconstructed"
+    return None

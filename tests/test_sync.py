@@ -113,8 +113,9 @@ def test_b2_one_ontology_style_aat_on_p2(graph):
     assert "Shikhara" in str(graph.value(m, CRM["P3_has_note"]))
 
 
-def test_b3_no_existence_status(graph):
-    assert uses(graph, HG.existenceStatus) == 0
+def test_b3_existence_status_only_where_the_prose_states_it(graph):
+    # 0 until the 1.1.0 migration (M7): Reconstructed / Destroyed only where an event says so (event_typing.py)
+    assert uses(graph, HG.existenceStatus) == 36
 
 
 def test_b4_one_condition_type_per_state_rest_in_note(graph):
