@@ -1,20 +1,25 @@
-# Query 2: Historical Timeline of Events (Production, Consecration, Destruction)
-# Chronologically ordered timeline linked to monuments
+# Query 2: Historical Timeline of Events (Production, Consecration, Destruction, Alteration …)
+# Events with a time-span, in date order: the year span (crm:P4_has_time-span, crm:P82a / P82b) and the date as written
+# in the source (hg:recordedDate). DANAM's event tables carry no dates; a time-span exists only where the event's own
+# text states one CE year (event_dates.py). Era dates and periods from a staging table are on hgn: properties.
 PREFIX hg: <https://cair-nepal.org/heritagegraph/>
+PREFIX hgn: <https://w3id.org/heritagegraph-nepal/vocab#>
 PREFIX crm: <http://www.cidoc-crm.org/cidoc-crm/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
-SELECT ?monumentName ?eventName ?eventType ?dateCE ?period ?eraYear ?description WHERE {
-    ?event crm:P12_occurred_in_the_presence_of ?monument ;
+SELECT ?monumentName ?eventName ?eventType ?begin ?dateAsWritten ?period ?eraYear ?description WHERE {
+    ?event crm:P4_has_time-span ?ts ;
+           crm:P12_occurred_in_the_presence_of ?monument ;
            a ?eventType ;
            rdfs:label ?eventName .
-    
+    ?ts crm:P82a_begin_of_the_begin ?begin .
+    OPTIONAL { ?ts hg:recordedDate ?dateAsWritten }
+
     ?monument rdfs:label ?monumentName .
 
-    OPTIONAL { ?event hg:dateBCE_CE ?dateCE }
-    OPTIONAL { ?event hg:historicalPeriod ?period }
-    OPTIONAL { ?event hg:inscriptionalDateEra ?eraYear }
+    OPTIONAL { ?event hgn:historicalPeriod ?period }
+    OPTIONAL { ?event hgn:eraDate ?eraYear }
     OPTIONAL { ?event dcterms:description ?description }
 
     # Show the non-CRM classes; for an event that has none, show its specific CRM class (e.g. crm:E12_Production)
@@ -22,5 +27,5 @@ SELECT ?monumentName ?eventName ?eventType ?dateCE ?period ?eraYear ?description
            || (?eventType != crm:E5_Event
                && NOT EXISTS { ?event a ?other FILTER(!STRSTARTS(STR(?other), STR(crm:))) }))
 }
-ORDER BY ?dateCE ?period
+ORDER BY ?begin ?monumentName
 LIMIT 25
