@@ -40,6 +40,7 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS, VOID, XSD
 csv.field_size_limit(10**9)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from event_dates import stated_year  # noqa: E402  dates from the prose: a CE year the event's own text states
 from event_typing import classify_event, existence_status, modifies_structure, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
@@ -641,6 +642,19 @@ def build_knowledge_graph(
         if "Modification" in ev_class_names and modifies_structure(ev_name):
             g.add((ev_uri, CRM["P31_has_modified"], m_uri))
 
+
+        # Time-span: DANAM's event tables carry no dates, so only a CE year the event's own text states, as a calendar
+        # year, with the phrase as written (event_dates.stated_year). Era years are never converted.
+        year = stated_year(ev_name, ev_desc, ev_class_names)
+        if year:
+            y, phrase, approximate = year
+            ts = RES[f"event/{res_id}_{idx}/time-span"]
+            g.add((ev_uri, CRM["P4_has_time-span"], ts))
+            g.add((ts, RDF.type, CRM["E52_Time-Span"]))
+            g.add((ts, CRM["P82a_begin_of_the_begin"], Literal(f"{y:04d}-01-01T00:00:00", datatype=XSD.dateTime)))
+            g.add((ts, CRM["P82b_end_of_the_end"], Literal(f"{y:04d}-12-31T23:59:59", datatype=XSD.dateTime)))
+            g.add((ts, HG.recordedDate, Literal(phrase)))
+            g.add((ts, HG.datePrecision, HG["DatePrecision#" + ("Circa" if approximate else "Year")]))
 
         # Dates and Timelines
         date_ce = r.get("date_bce_ce", "").strip()
