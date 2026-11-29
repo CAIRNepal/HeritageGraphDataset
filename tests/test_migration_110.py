@@ -164,3 +164,29 @@ def test_m10_no_code_alias_for_a_code_two_records_share(graph):
     aliases = list(graph.triples((None, OWL.sameAs, None)))
     assert len(aliases) == 2 * 1625  # 1,626 distinct codes; NWK0410 (on two records) gets no alias
     assert all(str(o).startswith(str(RES)) for _, _, o in aliases)  # no external owl:sameAs (1.1.0: skos:exactMatch)
+
+
+# ── M11: event dates from the prose (event_dates.stated_year), on DANAM sentences ────────────────────────────────────
+M11_CASES = [  # (name, description, classes, expected)
+    ("Renovation of the Plinths", "The plinths of the temple were renovated in 1719 CE.", ("Modification",),
+     (1719, "1719 CE", False)),
+    ("Theft of toraṇas", "Two toraṇas were stolen sometime around 2006 CE (VS 2063).", ("HistoricalEvent",),
+     (2006, "around 2006 CE", True)),
+    # the year is the earthquake's, in a sentence without the renovation
+    ("Renovation", "This pīṭha also sustained damage during the earthquake of 2015 CE (VS 2072). The reconstruction of "
+     "the pīṭha was completed by the locals.", ("Modification",), None),
+    # an era year is never converted; a range or a bound is not the event's year
+    ("Reconstruction as a temple", "In NS 801, King Śrīnivāsa Malla reconstructed the shrine.", ("Modification",), None),
+    ("Installation of the statue", "This statue was established by Amara Malla during his reign from 1529 to 1560 CE.",
+     ("Production",), None),
+    ("Construction", "The temple was built before 1403 CE.", ("Production",), None),
+    ("Renovation", "The phalcā was renovated in 1957–58 CE.", ("Modification",), None),
+    # two different years in the action's sentences: blank
+    ("Renovation", "The temple was renovated in 1934 CE and renovated again in 1990 CE.", ("Modification",), None),
+]
+
+
+def test_m11_stated_year_only_when_the_events_own_text_gives_one_ce_year():
+    from event_dates import stated_year
+    for name, desc, classes, expected in M11_CASES:
+        assert stated_year(name, desc, classes) == expected, desc
