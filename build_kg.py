@@ -40,7 +40,7 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS, VOID, XSD
 csv.field_size_limit(10**9)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from event_typing import classify_event, existence_status, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
+from event_typing import classify_event, existence_status, modifies_structure, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
@@ -623,6 +623,10 @@ def build_knowledge_graph(
         # as the ontology's demonstrator records the 2015 collapse of Kasthamandap). Damage to a part alters the whole.
         if "Alteration" in ev_class_names:
             g.add((ev_uri, CRMSCI["O18_altered"], m_uri))
+        # A renovation, repair or rebuilding modified the monument (crm:P31_has_modified), unless its name names only a
+        # movable object (event_typing.modifies_structure). The ontology's demonstrator records a rebuilding this way.
+        if "Modification" in ev_class_names and modifies_structure(ev_name):
+            g.add((ev_uri, CRM["P31_has_modified"], m_uri))
 
 
         # Dates and Timelines

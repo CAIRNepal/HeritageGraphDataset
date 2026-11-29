@@ -191,3 +191,18 @@ def existence_status(name: str, desc: str, classes: tuple[str, ...], rebuilt: bo
     if rebuilt or re.search(REPAIRED, f"{name} {desc}".lower()):
         return "Reconstructed"
     return None
+
+
+# What a modification modified (crm:P31_has_modified). Events are told in a monument's record, so a renovation, repair
+# or rebuilding modifies that monument, unless its name names only a movable object ('Repair of the bell', 'Repair of the
+# statue of Maitreya'): then the modified thing is the object, which the event does not identify, and P31 is left out.
+MOVABLE = (r"images?|statues?|idols?|mūrti|murti|inscriptions?|stele|bells?|paintings?|chariot|masks?|lamps?|liṅga|"
+           r"linga|lingam|sculptures?|icon|flag|vessel|jewel|ornaments?|throne|palanquin|khaḍga|khadga")
+BUILT_PART = (rf"{STRUCTURE}|{PART}|hiti|hiṭi|dhārā|dhara|pokhari|pond|courtyard|stupa|stūpa|caitya|chaitya|sataḥ|"
+              r"plinth|platform|gate|door|doors|window|windows|toraṇa|torana|complex|site")
+
+
+def modifies_structure(name: str) -> bool:
+    """True unless the modification's name names a movable object and no structure or part of one."""
+    n = name.lower()
+    return not (re.search(rf"\b({MOVABLE})\b", n) and not re.search(rf"\b({BUILT_PART})", n))
