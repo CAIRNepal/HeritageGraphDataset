@@ -353,6 +353,8 @@ def build_knowledge_graph(
     deities_cache = {}
     page_of = {}  # resource_id -> its DANAM report page
 
+    # DANAM codes given to more than one record (NWK0410): no code alias, which would make the records one individual.
+    code_rows = Counter(m.get("danam_code", "").strip() for m in monuments.values() if m.get("danam_code", "").strip())
     for res_id, m in monuments.items():
         if limit and mon_count >= limit:
             break
@@ -423,9 +425,12 @@ def build_knowledge_graph(
         danam_code = m.get("danam_code", "").strip()
         if danam_code:
             add_identifier(g, m_uri, "danam-code", danam_code, HGN.DanamCode)
-            code_uri = RES[f"monument/{danam_code}"]
-            g.add((m_uri, OWL.sameAs, code_uri))
-            g.add((code_uri, OWL.sameAs, m_uri))
+            if code_rows[danam_code] == 1:  # an alias IRI by code, only for a code that names one record
+                code_uri = RES[f"monument/{danam_code}"]
+                g.add((m_uri, OWL.sameAs, code_uri))
+                g.add((code_uri, OWL.sameAs, m_uri))
+            else:
+                print(f"[!] DANAM code {danam_code} names {code_rows[danam_code]} records: no alias IRI for {res_id}")
 
         # Architectural styles: every AAT concept DANAM lists on crm:P2_has_type; one ontology style value (the ontology
         # allows one) on hg:hasArchitecturalStyle, the first DANAM lists. Further styles are recorded in a note. The AAT
