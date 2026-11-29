@@ -86,13 +86,13 @@ and the before/after numbers are in [`docs/migration-1.1.0.md`](docs/migration-1
 | | v1.0.0 (published) | v1.1.0 candidate |
 | :--- | ---: | ---: |
 | Ontology | HeritageGraph 1.0.0 | HeritageGraph 1.1.0 |
-| Triples | 221,364 | 251,935 |
+| Triples | 221,364 | 251,319 |
 | Monuments / events / objects | 1,652 / 5,098 / 7,160 | 1,652 / 5,098 / 7,160 |
-| Destructions (`crm:E6_Destruction`) | 695 (no `crm:P13_destroyed`) | 14 (each with `crm:P13_destroyed`) |
-| Natural damage survived or rebuilt (`crmsci:S18_Alteration`) | 0 | 222 |
-| Events with a time-span (a CE year stated in the event's own text) | 0 | 506 |
+| Destructions (`crm:E6_Destruction`) | 695 (no `crm:P13_destroyed`) | 7 (each with `crm:P13_destroyed`) |
+| Natural damage survived or rebuilt (`crmsci:S18_Alteration`) | 0 | 229 |
+| Events with a time-span (a CE year stated in the event's own text) | 0 | 345 |
 | Constructions naming the monument (`crm:P108_has_produced`) | 0 | 281 |
-| Existence status | 1,546 (Extant 1,003, PartiallyExtant 367, Ruined 176; derived from the condition field; removed before this migration, sync step B3) | 36, only where the prose states it: Reconstructed 32, Destroyed 4 |
+| Existence status | 1,546 (Extant 1,003, PartiallyExtant 367, Ruined 176; derived from the condition field; removed before this migration, sync step B3) | 42, only where the prose states it: Reconstructed 38, Destroyed 4 |
 | Point locations | 1,626 `geo:asWKT` geometries | 1,626 places with `crm:P168_place_is_defined_by` |
 
 What a consumer of v1.0.0 must change in queries is listed in the migration report (geometry, source links, Chaitya
