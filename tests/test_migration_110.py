@@ -83,8 +83,8 @@ def test_m3_other_classes_unchanged():
 
 def test_m3_builder_applies_the_damage_rule(graph):
     S18 = URIRef("http://www.cidoc-crm.org/extensions/crmsci/S18_Alteration")
-    assert len(set(graph.subjects(RDF.type, CRM["E6_Destruction"]))) == 14
-    assert len(set(graph.subjects(RDF.type, S18))) == 222  # 196 alone, 26 with a modification
+    assert len(set(graph.subjects(RDF.type, CRM["E6_Destruction"]))) == 7
+    assert len(set(graph.subjects(RDF.type, S18))) == 229
     assert not set(graph.subjects(RDF.type, CRM["E6_Destruction"])) & set(graph.subjects(RDF.type, S18))
     # 'The Temple collapsed completely … during the 2015 earthquakes'; event 2 of the same monument records the
     # rebuilding, so the collapse is an alteration
@@ -108,7 +108,7 @@ def test_m4_every_destruction_names_the_monument_it_destroyed(graph):
 def test_m5_every_alteration_names_the_monument_it_altered(graph):
     CRMSCI = Namespace("http://www.cidoc-crm.org/extensions/crmsci/")
     alt = set(graph.subjects(RDF.type, CRMSCI.S18_Alteration))
-    assert len(alt) == 222
+    assert len(alt) == 229
     for e in alt:
         assert list(graph.objects(e, CRMSCI.O18_altered)) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
     assert set(graph.subjects(CRMSCI.O18_altered, None)) == alt
@@ -125,7 +125,7 @@ def test_m6_places_name_the_structures_located_in_them(graph):
 def test_m7_existence_status_reconstructed_or_destroyed_as_the_prose_says(graph):
     from collections import Counter
     st = Counter(str(o).split("#")[1] for o in graph.objects(None, HG.existenceStatus))
-    assert st == {"Reconstructed": 32, "Destroyed": 4}
+    assert st == {"Reconstructed": 38, "Destroyed": 4}
     assert max(Counter(graph.subjects(HG.existenceStatus, None)).values()) == 1  # single-valued in 1.1.0
     # every destroyed monument has the destruction that says so; no reconstructed one has a destruction
     for m in graph.subjects(HG.existenceStatus, HG["ExistenceStatus#Destroyed"]):
@@ -296,3 +296,17 @@ def test_m17_filled_staging_columns_use_no_undeclared_hg_property(tmp_path):
                                       "evidenceText", "objectType", "material", "locationInStructure")} <= hgn
     assert hgn <= set(vocab.subjects())
     assert not list(g.triples((None, CRM["P45_consists_of"], None)))  # P45 takes a material node, not text
+
+
+def test_m18_rebuilding_read_from_the_record_and_from_two_losses():
+    from event_typing import rebuilt_monuments, states_rebuilding
+    monuments = {"a": {"monument_name": "Jāvalākhela Phalcā 2 (ca. 19th cent., rebuilt in 2020 CE)", "description_en": ""},
+                 "b": {"monument_name": "Sālkha Phalcā", "description_en": "The Shankhapur Municipality has already decided "
+                       "to reconstruct the Phalcā but the works are yet to be started."},
+                 "c": {"monument_name": "Mūchẽ Āgama", "description_en": ""}}
+    events = [{"resource_id": "c", "event_name": "Destruction in earthquake",
+               "event_description": "The building collapsed in the 1934 CE earthquake."},
+              {"resource_id": "c", "event_name": "Destruction in earthquake",
+               "event_description": "The building collapsed in the 2015 CE earthquake."}]
+    assert rebuilt_monuments(monuments, events) == {"a", "c"}
+    assert not states_rebuilding("", "The municipality decided to reconstruct the phalcā.")

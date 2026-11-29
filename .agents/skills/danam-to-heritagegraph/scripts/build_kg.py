@@ -43,7 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from event_dates import stated_year  # noqa: E402  dates from the prose: a CE year the event's own text states
 # all event-typing rules live in event_typing.py
 from event_typing import (classify_event, existence_status, modifies_structure, produces_monument,  # noqa: E402
-                          refine_damage, states_rebuilding)
+                          rebuilt_monuments, refine_damage)
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
@@ -585,10 +585,9 @@ def build_knowledge_graph(
     ev_count = 0
     with open(events_path, encoding="utf-8-sig") as f:
         event_rows = [r for r in csv.DictReader(f) if r["resource_id"] in active_mon_ids]
-    # Monuments with a rebuilding recorded in any of their events (event_typing.refine_damage: a collapse followed by
-    # rebuilding is an alteration, not a destruction).
-    rebuilt = {r["resource_id"] for r in event_rows
-               if states_rebuilding(r.get("event_name", ""), r.get("event_description", ""))}
+    # Monuments whose record says they were rebuilt (event_typing.rebuilt_monuments; refine_damage: a collapse followed
+    # by rebuilding is an alteration, not a destruction).
+    rebuilt = rebuilt_monuments({rid: monuments[rid] for rid in active_mon_ids}, event_rows)
     statuses = {}  # resource_id -> existence statuses its events state (event_typing.existence_status)
     for r in event_rows:
         res_id = r["resource_id"]

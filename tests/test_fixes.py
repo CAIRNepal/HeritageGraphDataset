@@ -142,7 +142,7 @@ def test_f2_destruction_only_when_the_name_says_so(graph):
     import re
     from event_typing import DAMAGE
     destr = set(graph.subjects(RDF.type, CRM["E6_Destruction"]))
-    assert len(destr) == 14  # 265 at F2; the 1.1.0 damage rule (M3) keeps 14
+    assert len(destr) == 7  # 265 at F2; the 1.1.0 damage rule (M3) keeps 7
     assert all(re.search(rf"\b({DAMAGE})", str(graph.value(e, RDFS.label)).lower()) for e in destr)
     assert len(set(graph.subjects(RDF.type, CRM["E11_Modification"]))) == 1280
     assert len(set(graph.subjects(RDF.type, CRM["E12_Production"]))) == 981  # 1,074 at F2; F9 1,075; F10 981
