@@ -588,6 +588,17 @@ def build_knowledge_graph(
     # Monuments whose record says they were rebuilt (event_typing.rebuilt_monuments; refine_damage: a collapse followed
     # by rebuilding is an alteration, not a destruction).
     rebuilt = rebuilt_monuments({rid: monuments[rid] for rid in active_mon_ids}, event_rows)
+    # The calendar of the dates as written (hg:recordedDate): the Common Era, as DANAM writes it ('1719 CE'). The ontology
+    # declares hg:CalendarSystem but no Gregorian value; this instance follows its demonstrator's Bikram Sambat and
+    # Nepal Sambat (offset from the Gregorian year, epoch; an epoch ending in -01-01 marks a 1 January new year).
+    common_era = RES["calendar/common-era"]
+    g.add((common_era, RDF.type, HG.CalendarSystem))
+    g.add((common_era, RDFS.label, Literal("Common Era (Gregorian calendar), as DANAM writes dates", lang="en")))
+    g.add((common_era, HG.yearOffsetFromGregorian, Literal(0, datatype=XSD.integer)))
+    g.add((common_era, HG.epochDateGregorian, Literal("0001-01-01", datatype=XSD.string)))
+    g.add((common_era, CRM["P3_has_note"], Literal(
+        "Years written CE or AD in DANAM's English descriptions; DANAM does not say whether a year before 1582 is "
+        "Julian or proleptic Gregorian, and the dataset does not convert it.", lang="en")))
     statuses = {}  # resource_id -> existence statuses its events state (event_typing.existence_status)
     for r in event_rows:
         res_id = r["resource_id"]
@@ -656,6 +667,7 @@ def build_knowledge_graph(
             g.add((ts, CRM["P82a_begin_of_the_begin"], Literal(f"{y:04d}-01-01T00:00:00", datatype=XSD.dateTime)))
             g.add((ts, CRM["P82b_end_of_the_end"], Literal(f"{y:04d}-12-31T23:59:59", datatype=XSD.dateTime)))
             g.add((ts, HG.recordedDate, Literal(phrase)))
+            g.add((ts, HG.calendarSystem, common_era))  # the shapes require the calendar of a recorded date
             g.add((ts, HG.datePrecision, HG["DatePrecision#" + ("Circa" if approximate else "Year")]))
 
         # Staging columns (empty in DANAM's export; filled only by a reviewed extraction). HeritageGraph 1.1.0 makes an
