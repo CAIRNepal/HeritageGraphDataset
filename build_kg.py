@@ -641,6 +641,10 @@ def build_knowledge_graph(
         # subproperty of crm:P12, whose domain is exactly these two classes; competency question CQ4 reads it).
         if {"HistoricalEvent", "DestructionEvent"} & set(ev_class_names):
             g.add((ev_uri, HG.architecturalStructures, m_uri))
+        # A ritual told in a structure's record took place in its presence (crm:P12): the structure participates in it
+        # (hg:participatesInRitual, domain crm:E22, range hg:RitualEvent; competency question CQ2 reads it).
+        if {"RitualEvent", "Consecration", "Enshrinement"} & set(ev_class_names):
+            g.add((m_uri, HG.participatesInRitual, ev_uri))
         # Damage the structure survived (or was rebuilt after): the alteration altered the monument (crmsci:O18_altered,
         # as the ontology's demonstrator records the 2015 collapse of Kasthamandap). Damage to a part alters the whole.
         if "Alteration" in ev_class_names:
