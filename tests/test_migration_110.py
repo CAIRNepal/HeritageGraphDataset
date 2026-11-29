@@ -94,3 +94,12 @@ def test_m3_builder_applies_the_damage_rule(graph):
     destroyed = [e for e in graph.subjects(RDF.type, CRM["E6_Destruction"])
                  if "never rebuilt" in str(graph.value(e, URIRef("http://purl.org/dc/terms/description")))]
     assert len(destroyed) == 2
+
+
+def test_m4_every_destruction_names_the_monument_it_destroyed(graph):
+    destr = set(graph.subjects(RDF.type, CRM["E6_Destruction"]))
+    assert destr
+    for e in destr:
+        assert list(graph.objects(e, CRM["P13_destroyed"])) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
+        assert (graph.value(e, CRM["P13_destroyed"]), RDF.type, HG.ArchitecturalStructure) in graph
+    assert set(graph.subjects(CRM["P13_destroyed"], None)) == destr
