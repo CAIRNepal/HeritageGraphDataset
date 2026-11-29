@@ -132,3 +132,14 @@ def test_m7_existence_status_reconstructed_or_destroyed_as_the_prose_says(graph)
         assert (None, CRM["P13_destroyed"], m) in graph
     for m in graph.subjects(HG.existenceStatus, HG["ExistenceStatus#Reconstructed"]):
         assert (None, CRM["P13_destroyed"], m) not in graph
+
+
+def test_m8_modifications_name_the_monument_unless_only_an_object_is_named(graph):
+    from event_typing import modifies_structure
+    mods = set(graph.subjects(RDF.type, CRM["E11_Modification"]))
+    with_p31 = set(graph.subjects(CRM["P31_has_modified"], None))
+    assert with_p31 <= mods and len(mods) == 1280 and len(mods - with_p31) == 38
+    for e in with_p31:
+        assert list(graph.objects(e, CRM["P31_has_modified"])) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]
+    assert not modifies_structure("Repair of the bell (LAL1050-008)")
+    assert modifies_structure("Renovation of the temple and installation of new Sūrya statue")
