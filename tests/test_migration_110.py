@@ -183,6 +183,15 @@ M11_CASES = [  # (name, description, classes, expected)
     ("Renovation", "The phalcā was renovated in 1957–58 CE.", ("Modification",), None),
     # two different years in the action's sentences: blank
     ("Renovation", "The temple was renovated in 1934 CE and renovated again in 1990 CE.", ("Modification",), None),
+    # a year in a clause about another time, or in a sentence reporting a belief, or not about the named thing
+    ("Renovation", "Following the earthquakes of 1934 CE, the Temple was renovated.", ("Modification",), None),
+    ("Damaged in the 2015 earthquakes", "The temple was badly damaged by the 2015 earthquake and has not been renovated "
+     "as of April 2022 CE.", ("Alteration",), None),
+    ("Fixing protection iron grill", "To ensure the temple’s security, iron railings were installed around the precinct "
+     "through public donations. A copperplate affixed during this work records the popular belief that … his son "
+     "Varadeva established Padmanātha Lokeśvara there in Kaliyuga 500 CE (3601).", ("HistoricalEvent",), None),
+    ("Reconstruction of the temple", "Following the 2015 earthquake, which damaged the temple, it was reconstructed in "
+     "its original form in 2018 CE (VS 2075).", ("Modification",), (2018, "2018 CE", False)),
 ]
 
 
@@ -195,12 +204,12 @@ def test_m11_stated_year_only_when_the_events_own_text_gives_one_ce_year():
 def test_m12_events_with_a_stated_ce_year_have_a_time_span(graph):
     from rdflib import XSD
     spans = list(graph.subject_objects(CRM["P4_has_time-span"]))
-    assert len(spans) == len({e for e, _ in spans}) == 506
+    assert len(spans) == len({e for e, _ in spans}) == 345
     for e, ts in spans:
         assert (ts, RDF.type, CRM["E52_Time-Span"]) in graph
         a, b = graph.value(ts, CRM["P82a_begin_of_the_begin"]), graph.value(ts, CRM["P82b_end_of_the_end"])
         assert a.datatype == b.datatype == XSD.dateTime and str(a)[:4] == str(b)[:4]
-        assert str(graph.value(ts, HG.recordedDate)).endswith(("CE", "AD"))
+        assert str(graph.value(ts, HG.recordedDate)).endswith(("CE", "AD", "C.E.", "A.D."))
     # 'The plinths of the temple were renovated in 1719 CE.'
     hit = [ts for e, ts in spans if str(graph.value(ts, HG.recordedDate)) == "1719 CE"
            and "plinths" in str(graph.value(e, URIRef("http://purl.org/dc/terms/description")))]
