@@ -41,7 +41,9 @@ csv.field_size_limit(10**9)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from event_dates import stated_year  # noqa: E402  dates from the prose: a CE year the event's own text states
-from event_typing import classify_event, existence_status, modifies_structure, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
+# all event-typing rules live in event_typing.py
+from event_typing import (classify_event, existence_status, modifies_structure, produces_monument,  # noqa: E402
+                          refine_damage, states_rebuilding)
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
@@ -356,6 +358,7 @@ def build_knowledge_graph(
 
     # DANAM codes given to more than one record (NWK0410): no code alias, which would make the records one individual.
     code_rows = Counter(m.get("danam_code", "").strip() for m in monuments.values() if m.get("danam_code", "").strip())
+    monument_classes = {}  # resource_id -> its ontology class names (event_typing.produces_monument reads them)
     for res_id, m in monuments.items():
         if limit and mon_count >= limit:
             break
@@ -391,6 +394,7 @@ def build_knowledge_graph(
             elif "sattal" in mtype:
                 classes_to_add.add("Sattal")
 
+        monument_classes[res_id] = set(classes_to_add)
         for c_name in classes_to_add:
             g.add((m_uri, RDF.type, hg_class(c_name)))
             if c_name in ["Temple", "Chaitya", "Stupa", "KumariHouse"]:
@@ -641,6 +645,10 @@ def build_knowledge_graph(
         # movable object (event_typing.modifies_structure). The ontology's demonstrator records a rebuilding this way.
         if "Modification" in ev_class_names and modifies_structure(ev_name):
             g.add((ev_uri, CRM["P31_has_modified"], m_uri))
+        # A production produced the monument (crm:P108_has_produced) only when its name says the monument itself was
+        # built (event_typing.produces_monument); otherwise what it produced is not identified.
+        if "Production" in ev_class_names and produces_monument(ev_name, monument_classes.get(res_id, ())):
+            g.add((ev_uri, CRM["P108_has_produced"], m_uri))
 
 
         # Time-span: DANAM's event tables carry no dates, so only a CE year the event's own text states, as a calendar
