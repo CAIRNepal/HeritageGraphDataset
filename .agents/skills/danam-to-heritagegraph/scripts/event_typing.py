@@ -111,8 +111,9 @@ def classify_event(name: str, desc: str) -> tuple[str, ...]:
 #                (roof, tier, floor …) or an earlier building ('previous temple'), AND the description says the structure
 #                as a whole was destroyed ('the temple collapsed', 'completely destroyed', 'the phalcā was dismantled')
 #                with no hedge ('did not collapse', 'verge of collapse', 'partially', a plan not yet carried out), AND no
-#                rebuilding is recorded for the monument ('rebuilt', 'reconstructed' in any of its events; 'renovated',
-#                'restored', 'repaired' in the same event; not 'never rebuilt').
+#                rebuilding is recorded for the monument ('rebuilt', 'reconstructed' in any of its events or in the
+#                record's name or description, or two whole-structure losses; 'renovated', 'restored', 'repaired' in
+#                the same event; not 'never rebuilt' or 'decided to reconstruct'; rebuilt_monuments()).
 #   alteration   any other damage event whose name or description names a natural cause (earthquake, flood, monsoon,
 #                rain, landslide, lightning, storm) -> crmsci:S18_Alteration.
 #   historical   the rest (damage with no natural cause stated, e.g. a fire, a road widening) -> hg:HistoricalEvent.
@@ -135,7 +136,8 @@ _SUBJECT = (rf"\b(?:the|this|that|both)\s*(?:{_WORD}\s+){{0,3}}?(?:{STRUCTURE})\
 _COMPLETE = (rf"\b(?:completely|totally|entirely)\s+(?:been\s+)?(?:{WHOLE_LOSS})|\bsuffered (?:a |complete )?collapse|"
              rf"\b(?:{WHOLE_LOSS})\w*\s+completely")
 # No word boundary before the verb: DANAM runs words together ('ofsaṅghareconstructed it').
-REBUILT = r"(?<!never )(?<!not )(?:rebuil|reconstruct)"
+# 'never rebuilt', 'not reconstructed' and an intention ('decided to reconstruct', 'proposed to rebuild') do not count
+REBUILT = r"(?<!never )(?<!not )(?<!to )(?:rebuil|reconstruct)"
 REPAIRED = r"(?<!never )(?<!not )(?:renovat|restor|repair)"
 NATURAL_CAUSE = r"earthquake|flood|monsoon|rain|landslide|lightning|storm"
 
@@ -154,8 +156,26 @@ def states_whole_destruction(name: str, desc: str) -> bool:
 
 
 def states_rebuilding(name: str, desc: str) -> bool:
-    """True when the event says the structure was rebuilt or reconstructed ('never rebuilt' does not count)."""
+    """True when the event (or the record: its name and description) says the structure was rebuilt or reconstructed
+    ('never rebuilt' and 'decided to reconstruct' do not count)."""
     return re.search(REBUILT, f"{name} {desc}".lower()) is not None
+
+
+def rebuilt_monuments(monuments: dict, event_rows) -> set:
+    """Resource IDs of the monuments whose record says they were rebuilt: an event says so, the record's name or English
+    description says so ('Jāvalākhela Phalcā 2 (ca. 19th cent., rebuilt in 2020 CE)', 'Juddha Śamśera reconstructed
+    the temple from the foundation up'), or two events each say the whole structure was destroyed (it stood again in
+    between: Mūchẽ Āgama 'collapsed in the 1934 CE earthquake' and 'in the 2015 CE earthquake')."""
+    out = {rid for rid, m in monuments.items()
+           if states_rebuilding(m.get("monument_name", ""), m.get("description_en", "") or "")}
+    losses = {}
+    for r in event_rows:
+        name, desc = r.get("event_name", ""), r.get("event_description", "")
+        if states_rebuilding(name, desc):
+            out.add(r["resource_id"])
+        if "DestructionEvent" in classify_event(name.strip(), desc.strip()) and states_whole_destruction(name, desc):
+            losses[r["resource_id"]] = losses.get(r["resource_id"], 0) + 1
+    return out | {rid for rid, n in losses.items() if n > 1}
 
 
 def refine_damage(classes: tuple[str, ...], name: str, desc: str, rebuilt: bool) -> tuple[str, ...]:
