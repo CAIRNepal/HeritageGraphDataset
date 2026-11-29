@@ -609,6 +609,10 @@ def build_knowledge_graph(
         # Link Event <-> Monument
         g.add((ev_uri, CRM["P12_occurred_in_the_presence_of"], m_uri))
         g.add((m_uri, CRM["P12i_was_present_at"], ev_uri))
+        # A destruction names what it destroyed (crm:P13_destroyed, required by 1.1.0): the monument whose record tells
+        # it. event_typing.refine_damage keeps the class only where the prose says the whole structure was destroyed.
+        if "DestructionEvent" in ev_class_names:
+            g.add((ev_uri, CRM["P13_destroyed"], m_uri))
 
 
         # Dates and Timelines
