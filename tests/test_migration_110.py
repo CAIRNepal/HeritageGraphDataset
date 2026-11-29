@@ -31,3 +31,51 @@ def test_m2_chaitya_and_stupa_are_classes_not_style_values(graph):
     aat_chaitya = set(graph.subjects(CRM["P2_has_type"], URIRef("http://vocab.getty.edu/aat/300007562")))
     assert len(aat_chaitya) == 71
     assert all((m, RDF.type, HG.Chaitya) in graph and (m, RDF.type, HG.ReligiousStructure) in graph for m in aat_chaitya)
+
+
+# ── M3: damage and destruction (event_typing.refine_damage), on sentences from DANAM event tables ─────────────────
+M3_CASES = [  # (name, description, rebuilding recorded for the monument, classes after the rule)
+    ("Collapse of the temple", "The three-tiered temple collapsed due to the lack of timely maintenance and was never "
+     "rebuilt.", False, ("DestructionEvent",)),
+    ("Destruction of the  pāṭī", "In the course of the widening of the road thepāṭīwas demolished. No historic materials "
+     "are known to have survived.", False, ("DestructionEvent",)),
+    # damage the structure survived
+    ("Damage by earthquake", "The temple suffered severe cracks in the 2015 earthquake but did not collapse.", False,
+     ("Alteration",)),
+    ("Roof collapse", "The roof collapsed during the 2015 earthquakes.", False, ("Alteration",)),
+    ("Destruction", "The upper floor of the building was destroyed in the 2015 earthquakes.", False, ("Alteration",)),
+    ("Destruction by 1934 earthquakes", "The uppermost tier collapsed in the 1934 earthquakes while also damaging other "
+     "parts of the temple.", False, ("Alteration",)),
+    # a whole collapse, then rebuilt: alteration (plus the modification the name reports)
+    ("Collapse During the Earthquakes and Reconstruction", "The temple collapsed during the earthquakes and it was "
+     "reconstructed in the following year by Prime Minister Juddha Śamśera Rāṇā.", True, ("Alteration", "Modification")),
+    ("Destruction", "The Vihāra completely collapsed in the 1934 earthquake. The Saṅgha members and the surrounding Jyāpu "
+     "community renovated it.", False, ("Alteration",)),
+    ("Collapse of the Phalcā", "The Phalcā collapsed in the 2015 earthquakes.", True, ("Alteration",)),
+    # an earlier building, a plan, no natural cause
+    ("Demolishing of previous temple", "The temple named “Ṅātāpula” was demolished to build a new “Ṅātāpola” temple.",
+     False, ("HistoricalEvent",)),
+    ("Dismantling of phalcā", "The Government of Nepal has proposed a plan to expand the main road in Bāḍegāũ, which will "
+     "require the demolition of properties.", False, ("HistoricalEvent",)),
+    ("Damage by Fire", "The temple caught on fire in 2009 CE (VS 2065) due to an electric short-circuit.", False,
+     ("HistoricalEvent",)),
+]
+
+
+def test_m3_destruction_only_for_a_whole_structure_not_rebuilt():
+    from event_typing import classify_event, refine_damage
+    for name, desc, rebuilt, expected in M3_CASES:
+        assert refine_damage(classify_event(name, desc), name, desc, rebuilt) == expected, name
+
+
+def test_m3_rebuilding_and_its_negation():
+    from event_typing import states_rebuilding
+    assert states_rebuilding("Destruction by earthquake", "Thebahīcollapsed in the 1934 earthquake. Members ofsaṅgha"
+                             "reconstructed it about four to five years later.")
+    assert not states_rebuilding("Collapsed by the 1934 earthquakes", "The Temple collapsed in the 1934 earthquakes and "
+                                 "was never rebuilt thereafter.")
+
+
+def test_m3_other_classes_unchanged():
+    from event_typing import refine_damage
+    assert refine_damage(("Modification",), "Renovation", "The temple was renovated.", False) == ("Modification",)

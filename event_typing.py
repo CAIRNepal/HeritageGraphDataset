@@ -44,6 +44,10 @@ Keyword groups:
 Rules 3, 4 and 14-18 are the builder's earlier rules, unchanged: a repair word only in the description still gives
 production (rule 16), as before. The other rules come from fix round 1 (F2, F9, F10 in docs/sync/SYNC_LOG.md); they
 replace the earlier destruction rule, which read the description too and typed renovations as destruction.
+
+HeritageGraph 1.1.0: rules 5 and 6 find damage events; refine_damage() (below) keeps crm:E6_Destruction only where the
+prose says the whole structure was destroyed and no rebuilding is recorded, and types the other damage events as
+crmsci:S18_Alteration (natural cause stated) or hg:HistoricalEvent.
 """
 import re
 
@@ -94,3 +98,76 @@ def classify_event_rule(name: str, desc: str) -> tuple[tuple[str, ...], int]:
 def classify_event(name: str, desc: str) -> tuple[str, ...]:
     """Ontology class name(s) of an event (see the module docstring)."""
     return classify_event_rule(name, desc)[0]
+
+
+# ── Damage and destruction under HeritageGraph 1.1.0 ─────────────────────────
+# In 1.1.0 a destruction (crm:E6_Destruction) ends the structure's existence and must say what it destroyed
+# (crm:P13_destroyed). Damage a structure survives is not a destruction: the ontology records natural damage as a
+# crmsci:S18_Alteration, and a collapse followed by rebuilding on the same record is an alteration plus a modification,
+# not a destruction (the ontology's demonstrator, note M10, Kasthamandap). The rules above still find the damage events
+# (rules 5 and 6, by the event name); refine_damage() then decides, from the prose, which of them stay destructions:
+#
+#   destruction  the name says destroyed / collapsed / demolished / dismantled / washed away … without naming a part
+#                (roof, tier, floor …) or an earlier building ('previous temple'), AND the description says the structure
+#                as a whole was destroyed ('the temple collapsed', 'completely destroyed', 'the phalcā was dismantled')
+#                with no hedge ('did not collapse', 'verge of collapse', 'partially', a plan not yet carried out), AND no
+#                rebuilding is recorded for the monument ('rebuilt', 'reconstructed' in any of its events; 'renovated',
+#                'restored', 'repaired' in the same event; not 'never rebuilt').
+#   alteration   any other damage event whose name or description names a natural cause (earthquake, flood, monsoon,
+#                rain, landslide, lightning, storm) -> crmsci:S18_Alteration.
+#   historical   the rest (damage with no natural cause stated, e.g. a fire, a road widening) -> hg:HistoricalEvent.
+# A modification typed with the damage (rule 5, 'Collapse and reconstruction') is kept.
+
+WHOLE_LOSS = r"destr|collaps|demolish|washed away|dismantl|raze|pulled down|levell?ed|reduced to rubble"
+PART = (r"roofs?|tiers?|floors?|storey|storeys|śikhara|sikhara|shikhara|portion|section|walls?|pinnacle|gajūra|porch|"
+        r"parts?|upper|uppermost|top|spire|finial|dome|harmikā|veranda|wing|corner|façade|facade|struts?|pillars?|"
+        r"āgaṃchẽ|agamche|dyaḥchẽ|dyahche")
+PREDECESSOR = r"previous|preceding|predecessor|former|old|older|existing"
+HEDGE = (r"did not collapse|verge of collapse|risk of collapse|danger of collapse|almost|nearly|partial|partly|"
+         r"reduced to a|require the demolition|will require|proposed|plan to")
+STRUCTURE = (r"temple|building|monument|structure|phalcā|phalca|phlacā|pāṭī|pati|sattal|bahī|bāhāḥ|vihāra|house|"
+             r"palace|tower|complex|shrine|maṇḍapa|mandapa")
+# '<the> [up to three words, none a part or 'of'] <structure> [was/had been …] [completely] <destroyed/collapsed …>'.
+# DANAM runs italic words into their neighbours ('thepāṭīwas demolished'), so the spaces around the structure are optional.
+_WORD = rf"(?!(?:{PART}|of)\b)[\w’'-]+"
+_SUBJECT = (rf"\b(?:the|this|that|both)\s*(?:{_WORD}\s+){{0,3}}?(?:{STRUCTURE})\w*?\s*"
+            rf"(?:(?:was|were|had|has|been|then)\s+)*(?:(?:completely|totally|entirely|also)\s+)?(?:{WHOLE_LOSS})")
+_COMPLETE = (rf"\b(?:completely|totally|entirely)\s+(?:been\s+)?(?:{WHOLE_LOSS})|\bsuffered (?:a |complete )?collapse|"
+             rf"\b(?:{WHOLE_LOSS})\w*\s+completely")
+# No word boundary before the verb: DANAM runs words together ('ofsaṅghareconstructed it').
+REBUILT = r"(?<!never )(?<!not )(?:rebuil|reconstruct)"
+REPAIRED = r"(?<!never )(?<!not )(?:renovat|restor|repair)"
+NATURAL_CAUSE = r"earthquake|flood|monsoon|rain|landslide|lightning|storm"
+
+
+def states_whole_destruction(name: str, desc: str) -> bool:
+    """True when the event's name and description say the structure as a whole was destroyed (see above)."""
+    n, d = name.lower(), desc.lower()
+    if not _has(WHOLE_LOSS, n) or re.search(rf"\b({PART})\b", n) or re.search(rf"\b({PREDECESSOR})\b", n):
+        return False
+    if re.search(HEDGE, d):
+        return False
+    # 'the upper floor of the building was destroyed': a structure word right after 'of' is not the subject
+    if any(d[max(0, m.start() - 3):m.start()] != "of " for m in re.finditer(_SUBJECT, d)):
+        return True
+    return re.search(_COMPLETE, d) is not None
+
+
+def states_rebuilding(name: str, desc: str) -> bool:
+    """True when the event says the structure was rebuilt or reconstructed ('never rebuilt' does not count)."""
+    return re.search(REBUILT, f"{name} {desc}".lower()) is not None
+
+
+def refine_damage(classes: tuple[str, ...], name: str, desc: str, rebuilt: bool) -> tuple[str, ...]:
+    """Classes of an event after the 1.1.0 damage rule. `rebuilt`: a rebuilding is recorded for the event's monument.
+    A renovation or repair told in the same event as a complete collapse also counts as rebuilding ('The Vihāra
+    completely collapsed in the 1934 earthquake. The Saṅgha members … renovated it')."""
+    if "DestructionEvent" not in classes:
+        return classes
+    rest = tuple(c for c in classes if c != "DestructionEvent")
+    rebuilt = rebuilt or re.search(REPAIRED, f"{name} {desc}".lower()) is not None
+    if states_whole_destruction(name, desc) and not rebuilt:
+        return ("DestructionEvent",) + rest
+    if _has(NATURAL_CAUSE, f"{name} {desc}".lower()):
+        return ("Alteration",) + rest
+    return rest or ("HistoricalEvent",)
