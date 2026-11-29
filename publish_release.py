@@ -116,6 +116,7 @@ def compute_graph_stats(g: rdflib.Graph) -> dict:
         "HistoricalEvent": count_class(f"{hg_ns}HistoricalEvent"),
         "ConditionAssessment": count_class(f"{hg_ns}ConditionAssessment"),
         "DestructionEvent": count_class(f"{hg_ns}DestructionEvent"),
+        "Alteration": count_class(f"{hg_ns}Alteration"),  # crmsci:S18_Alteration (damage survived, natural cause)
         "Modification": count_class(f"{hg_ns}Modification"),  # crm:E11_Modification (renovation, repair …)
         "Acquisition": count_class(f"{hg_ns}Acquisition"),  # crm:E8_Acquisition (donation)
         "Formation": count_class(f"{hg_ns}Formation"),  # crm:E66_Formation (guṭhī formation)

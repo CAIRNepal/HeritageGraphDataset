@@ -40,11 +40,12 @@ from rdflib.namespace import DCAT, DCTERMS, OWL, RDF, RDFS, SKOS, VOID, XSD
 csv.field_size_limit(10**9)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from event_typing import classify_event  # noqa: E402  all event-typing rules live in event_typing.py
+from event_typing import classify_event, refine_damage, states_rebuilding  # noqa: E402  all event-typing rules live in event_typing.py
 
 # ── Namespaces ────────────────────────────────────────────────────────────────
 HG = Namespace("https://cair-nepal.org/heritagegraph/")
 CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
+CRMSCI = Namespace("http://www.cidoc-crm.org/extensions/crmsci/")
 PROV = Namespace("http://www.w3.org/ns/prov#")
 GEO = Namespace("http://www.w3.org/2003/01/geo/wgs84_pos#")
 GEOSPARQL = Namespace("http://www.opengis.net/ont/geosparql#")
@@ -99,6 +100,7 @@ CRM_CLASS_FOR = {
     "ConditionAssessment": CRM["E14_Condition_Assessment"],
     "Place": CRM["E53_Place"],
     "DestructionEvent": CRM["E6_Destruction"],
+    "Alteration": CRMSCI["S18_Alteration"],  # damage a structure survived, natural cause stated (event_typing.py, 1.1.0)
     "Modification": CRM["E11_Modification"],  # renovation, restoration, rebuilding, repair (event_typing.py)
     "Acquisition": CRM["E8_Acquisition"],  # donation (event_typing.py)
     "Formation": CRM["E66_Formation"],  # formation of a guṭhī (event_typing.py)
@@ -247,6 +249,7 @@ def build_knowledge_graph(
     # Bind namespaces
     g.bind("hg", HG)
     g.bind("crm", CRM)
+    g.bind("crmsci", CRMSCI)
     g.bind("prov", PROV)
     g.bind("geo", GEO)
     g.bind("geosparql", GEOSPARQL)
@@ -574,81 +577,83 @@ def build_knowledge_graph(
     print(f"[*] Reading events from {events_path}...")
     ev_count = 0
     with open(events_path, encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
-            res_id = r["resource_id"]
-            if res_id not in active_mon_ids:
-                continue
+        event_rows = [r for r in csv.DictReader(f) if r["resource_id"] in active_mon_ids]
+    # Monuments with a rebuilding recorded in any of their events (event_typing.refine_damage: a collapse followed by
+    # rebuilding is an alteration, not a destruction).
+    rebuilt = {r["resource_id"] for r in event_rows
+               if states_rebuilding(r.get("event_name", ""), r.get("event_description", ""))}
+    for r in event_rows:
+        res_id = r["resource_id"]
+        idx = r.get("event_index", str(ev_count))
+        ev_uri = RES[f"event/{res_id}_{idx}"]
+        m_uri = RES[f"monument/{res_id}"]
 
-            idx = r.get("event_index", str(ev_count))
-            ev_uri = RES[f"event/{res_id}_{idx}"]
-            m_uri = RES[f"monument/{res_id}"]
+        ev_name = r.get("event_name", "").strip() or "Historical event"
+        ev_desc = r.get("event_description", "").strip()
 
-            ev_name = r.get("event_name", "").strip() or "Historical event"
-            ev_desc = r.get("event_description", "").strip()
+        # Classify event: a class given in the row, else the rules in event_typing.py (one or two classes)
+        given = [c.strip() for c in r.get("ontology_class", "").split("|") if c.strip()]
+        ev_class_names = given or refine_damage(classify_event(ev_name, ev_desc), ev_name, ev_desc,
+                                                res_id in rebuilt)
+        g.add((ev_uri, RDF.type, CRM["E5_Event"]))
+        for ev_class_name in ev_class_names:
+            g.add((ev_uri, RDF.type, hg_class(ev_class_name)))
+            if ev_class_name in ["RitualEvent", "Consecration", "Enshrinement"]:
+                g.add((ev_uri, RDF.type, HG.RitualEvent))
 
-            # Classify event: a class given in the row, else the rules in event_typing.py (one or two classes)
-            given = [c.strip() for c in r.get("ontology_class", "").split("|") if c.strip()]
-            ev_class_names = given or classify_event(ev_name, ev_desc)
-            g.add((ev_uri, RDF.type, CRM["E5_Event"]))
-            for ev_class_name in ev_class_names:
-                g.add((ev_uri, RDF.type, hg_class(ev_class_name)))
-                if ev_class_name in ["RitualEvent", "Consecration", "Enshrinement"]:
-                    g.add((ev_uri, RDF.type, HG.RitualEvent))
+        g.add((ev_uri, RDFS.label, Literal(ev_name, lang="en")))
+        if ev_desc:
+            g.add((ev_uri, DCTERMS.description, Literal(ev_desc, lang="en")))
+            g.add((ev_uri, RDFS.comment, Literal(ev_desc, lang="en")))
 
-            g.add((ev_uri, RDFS.label, Literal(ev_name, lang="en")))
-            if ev_desc:
-                g.add((ev_uri, DCTERMS.description, Literal(ev_desc, lang="en")))
-                g.add((ev_uri, RDFS.comment, Literal(ev_desc, lang="en")))
-
-            # Link Event <-> Monument
-            g.add((ev_uri, CRM["P12_occurred_in_the_presence_of"], m_uri))
-            g.add((m_uri, CRM["P12i_was_present_at"], ev_uri))
+        # Link Event <-> Monument
+        g.add((ev_uri, CRM["P12_occurred_in_the_presence_of"], m_uri))
+        g.add((m_uri, CRM["P12i_was_present_at"], ev_uri))
 
 
-            # Dates and Timelines
-            date_ce = r.get("date_bce_ce", "").strip()
-            if date_ce:
-                g.add((ev_uri, HG.dateBCE_CE, Literal(date_ce)))
-                cal_year = extract_year(date_ce)
-                if cal_year:
-                    g.add((ev_uri, HG.calendarYear, Literal(cal_year, datatype=XSD.integer)))
+        # Dates and Timelines
+        date_ce = r.get("date_bce_ce", "").strip()
+        if date_ce:
+            g.add((ev_uri, HG.dateBCE_CE, Literal(date_ce)))
+            cal_year = extract_year(date_ce)
+            if cal_year:
+                g.add((ev_uri, HG.calendarYear, Literal(cal_year, datatype=XSD.integer)))
 
-            period = r.get("period", "").strip()
-            if period:
-                g.add((ev_uri, HG.historicalPeriod, Literal(period, lang="en")))
+        period = r.get("period", "").strip()
+        if period:
+            g.add((ev_uri, HG.historicalPeriod, Literal(period, lang="en")))
 
-            era_year = r.get("year_ss_ns_vs", "").strip()
-            if era_year:
-                g.add((ev_uri, HG.inscriptionalDateEra, Literal(era_year)))
+        era_year = r.get("year_ss_ns_vs", "").strip()
+        if era_year:
+            g.add((ev_uri, HG.inscriptionalDateEra, Literal(era_year)))
 
-            nep_month = r.get("nepali_month", "").strip()
-            if nep_month:
-                g.add((ev_uri, HG.nepaliMonth, Literal(nep_month, lang="en")))
+        nep_month = r.get("nepali_month", "").strip()
+        if nep_month:
+            g.add((ev_uri, HG.nepaliMonth, Literal(nep_month, lang="en")))
 
-            paksha = r.get("paksha", "").strip()
-            if paksha:
-                g.add((ev_uri, HG.paksha, Literal(paksha, lang="en")))
+        paksha = r.get("paksha", "").strip()
+        if paksha:
+            g.add((ev_uri, HG.paksha, Literal(paksha, lang="en")))
 
-            tithi = r.get("tithi", "").strip()
-            if tithi and tithi.isdigit():
-                g.add((ev_uri, HG.tithi, Literal(int(tithi), datatype=XSD.integer)))
+        tithi = r.get("tithi", "").strip()
+        if tithi and tithi.isdigit():
+            g.add((ev_uri, HG.tithi, Literal(int(tithi), datatype=XSD.integer)))
 
-            # Provenance
-            sources = r.get("sources", "").strip()
-            if sources:
-                g.add((ev_uri, DCTERMS.source, Literal(sources)))
-                g.add((ev_uri, PROV.hadPrimarySource, Literal(sources)))
+        # Provenance
+        sources = r.get("sources", "").strip()
+        if sources:
+            g.add((ev_uri, DCTERMS.source, Literal(sources)))
+            g.add((ev_uri, PROV.hadPrimarySource, Literal(sources)))
 
-            evidence = r.get("evidence_text", "").strip()
-            if evidence:
-                g.add((ev_uri, HG.evidenceText, Literal(evidence, lang="en")))
+        evidence = r.get("evidence_text", "").strip()
+        if evidence:
+            g.add((ev_uri, HG.evidenceText, Literal(evidence, lang="en")))
 
-            if res_id in page_of:
-                g.add((ev_uri, PROV.wasDerivedFrom, page_of[res_id]))
-            g.add((ev_uri, PROV.wasGeneratedBy, activity_kg))
+        if res_id in page_of:
+            g.add((ev_uri, PROV.wasDerivedFrom, page_of[res_id]))
+        g.add((ev_uri, PROV.wasGeneratedBy, activity_kg))
 
-            ev_count += 1
+        ev_count += 1
 
     print(f"[+] Loaded {ev_count} events into graph.")
 
