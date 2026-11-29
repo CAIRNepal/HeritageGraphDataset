@@ -205,3 +205,28 @@ def test_m12_events_with_a_stated_ce_year_have_a_time_span(graph):
     hit = [ts for e, ts in spans if str(graph.value(ts, HG.recordedDate)) == "1719 CE"
            and "plinths" in str(graph.value(e, URIRef("http://purl.org/dc/terms/description")))]
     assert hit and str(graph.value(hit[0], CRM["P82a_begin_of_the_begin"])) == "1719-01-01T00:00:00"
+
+
+M13_CASES = [  # (event name, monument classes, produced the monument)
+    ("Initial construction", [], True),
+    ("Construction of a new phalcā", ["Pati"], True),
+    ("Temple and rest house construction", ["Temple"], True),
+    ("Construction of the phalcā?", ["Pati"], False),
+    ("Demolition of the phalcā and construction of a commercial building", ["Pati"], False),
+    ("Construction of capāḥ in temple premises", ["Temple"], False),
+    ("Construction of plinth of the temple", ["Temple"], False),
+    ("Construction of a dharmadhātujinālaya caitya (object number KAT0430-005)", ["BuddhistMonument"], False),
+    ("Construction of a temple", ["Pati"], False),
+    ("Selection of stone for construction", [], False),
+]
+
+
+def test_m13_production_names_the_monument_only_when_it_was_built(graph):
+    from event_typing import produces_monument
+    for name, classes, expected in M13_CASES:
+        assert produces_monument(name, classes) is expected, name
+    prods = set(graph.subjects(RDF.type, CRM["E12_Production"]))
+    produced = set(graph.subjects(CRM["P108_has_produced"], None))
+    assert produced <= prods and len(produced) == 281
+    for e in produced:
+        assert list(graph.objects(e, CRM["P108_has_produced"])) == [graph.value(e, CRM["P12_occurred_in_the_presence_of"])]

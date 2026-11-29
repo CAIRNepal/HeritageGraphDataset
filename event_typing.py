@@ -206,3 +206,45 @@ def modifies_structure(name: str) -> bool:
     """True unless the modification's name names a movable object and no structure or part of one."""
     n = name.lower()
     return not (re.search(rf"\b({MOVABLE})\b", n) and not re.search(rf"\b({BUILT_PART})", n))
+
+
+# What a production produced (crm:P108_has_produced). Only the construction of the monument itself: a name that says the
+# structure was built ('Initial construction', 'Built', 'Construction') or names the monument's own kind ('Construction
+# of the temple' in a temple's record, 'Construction of a new phalcā' in a pāṭī's). A part ('Construction of wall',
+# 'Construction of the Entrance'), an object ('… (object number KAT0430-005)', 'Construction of a śivaliṅga'), a
+# preparatory step ('Selection of stone for construction', 'Laying the foundations') or a hedged name ('Unknown event
+# (probably the construction …)') gives no P108: the event is kept, but what it produced is not this monument.
+KIND_WORDS = {  # monument class -> words naming that kind of structure in an event name
+    "Temple": r"temple|mandira|mandir|śivālaya|sivalaya|devala|degaḥ|degah|dyaḥchẽ|dyahche",
+    "Pati": r"pāṭī|pati|phalcā|phalca|phalchā|phalcha|maṇḍapa|mandapa",
+    "Sattal": r"sataḥ|satah|sattal|sattala",
+    "Dharmashala": r"dharmaśālā|dharmasala|dharmashala",
+    "Chaitya": r"caitya|chaitya|cibhāḥ|cibhah",
+    "Stupa": r"stūpa|stupa",
+    "BuddhistMonument": r"bāhāḥ|bahah|bahī|bahi|vihāra|vihara|monastery|monastic building",
+    "DhungeDhara": r"hiti|hiṭi|dhārā|dhara|waterspout|fountain",
+    "Pokhari": r"pokhari|pond|tank",
+}
+GENERIC_CONSTRUCTION = (r"^(?:the\s+)?(?:initial\s+|original\s+|first\s+)?(?:construction|building|erection|built|"
+                        r"establishment)(?:\s+of\s+the\s+(?:monument|structure|building|complex))?[.\s]*$")
+NOT_THE_MONUMENT = (rf"\b(?:{PART}|plinths?|platform|doors?|entrance|gate|probably|possibly|unknown|unclear|selection|"
+                    rf"foundations?|object number|[a-z]{{3}}\d{{4}}-\d{{3}})\b|\b(?:{MOVABLE})|liṅga|linga")
+
+
+def produces_monument(name: str, monument_classes) -> bool:
+    """True when a production's name says the monument itself was built (see above). The kind word must belong to the
+    construction ('construction of a new phalcā', 'temple and rest house construction'), not to another clause
+    ('Demolition of the phalcā and construction of a commercial building')."""
+    n = name.lower().strip()
+    if re.search(GENERIC_CONSTRUCTION, n):
+        return True
+    if re.search(NOT_THE_MONUMENT, n) or re.search(rf"\b({REPAIR})", n) or "?" in n:
+        return False
+    kinds = "|".join(KIND_WORDS[c] for c in monument_classes if c in KIND_WORDS)
+    if not kinds:
+        return False
+    build = rf"(?:{CONSTRUCTION})\w*"
+    gap = r"(?!(?:in|at|on|near|behind|beside|inside|within|for|of|to|and)\b)[\w’'-]+\s+"  # 'capāḥ in temple premises'
+    after = rf"\b{build}\s+(?:of\s+)?(?:(?:the|a|an|new|original|this|its)\s+)*(?:{gap}){{0,2}}?(?:{kinds})"
+    before = rf"\b(?:{kinds})\w*\s+(?:(?:and|&)\s+(?:[\w’'-]+\s+){{1,2}})?{build}"
+    return re.search(after, n) is not None or re.search(before, n) is not None
