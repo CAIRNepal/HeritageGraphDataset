@@ -1,0 +1,57 @@
+{
+  "source": {
+    "id": "kahvetabela",
+    "title": "Türkiye Cultural Heritage Atlas (Kahve Tabela)",
+    "publisher": "Kahve Tabela (Zenodo record 21532565)",
+    "kind": "zenodo",
+    "record": "21532565",
+    "landing": "https://doi.org/10.5281/zenodo.21532565",
+    "license": {
+      "name": "ODbL 1.0 (share-alike for derived databases)",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:17:08+00:00",
+  "files": [
+    {
+      "file": "record.json",
+      "url": "https://zenodo.org/api/records/21532565",
+      "retrieved_at": "2026-12-15T09:15:32+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 5719,
+      "sha256": "ba34dd43045e92a3a7fd41a29908251a053df803973ca4a340517de9a860b1f3"
+    },
+    {
+      "file": "files/yore-sofrasi-gi-1679-719689a1.json",
+      "url": "https://zenodo.org/api/records/21532565/files/yore-sofrasi-gi-1679-719689a1.json/content",
+      "retrieved_at": "2026-12-15T09:15:43+00:00",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8, text/plain; charset=utf-8",
+      "bytes": 630034,
+      "sha256": "719689a10f6ad30c02518d229f6e0583b127db9221777f5ef6e2384f3bda3713",
+      "note": "checksum on Zenodo: md5:ba23ed0788b0962fb963fa7db6f275a3"
+    },
+    {
+      "file": "files/heritage-lite-32483-ae184b49.csv",
+      "url": "https://zenodo.org/api/records/21532565/files/heritage-lite-32483-ae184b49.csv/content",
+      "retrieved_at": "2026-12-15T09:15:56+00:00",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8, text/plain; charset=utf-8",
+      "bytes": 2861624,
+      "sha256": "ae184b4984b63a9b85e42ca24e3876eafdedf01df2a8fad6257b54d614aaa47d",
+      "note": "checksum on Zenodo: md5:cdfd983ffb7812661a9f399e85c94ace"
+    },
+    {
+      "file": "files/yore-sofrasi-gi-1679-a82d0c43.csv",
+      "url": "https://zenodo.org/api/records/21532565/files/yore-sofrasi-gi-1679-a82d0c43.csv/content",
+      "retrieved_at": "2026-12-15T09:17:08+00:00",
+      "http_status": 200,
+      "content_type": "text/plain; charset=utf-8, text/plain; charset=utf-8",
+      "bytes": 253811,
+      "sha256": "a82d0c437cbeeaec47c58ba4d16c1342b21f242c496987e1dc95f80bb28f1903",
+      "note": "checksum on Zenodo: md5:58cdd947b69d71db3e0b37bef7c04c97"
+    }
+  ]
+}

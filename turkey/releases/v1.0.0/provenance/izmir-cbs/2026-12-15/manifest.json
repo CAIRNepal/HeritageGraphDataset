@@ -1,0 +1,79 @@
+{
+  "source": {
+    "id": "izmir-cbs",
+    "title": "İzmir tarihi yapılar, su yapıları, çarşı ve hanlar, antik kent yapıları, anıtlar, müzeler",
+    "publisher": "İzmir Büyükşehir Belediyesi",
+    "kind": "json_api",
+    "landing": "https://acikveri.bizizmir.com/dataset/tarihi-yapilar-konum-verisi",
+    "endpoints": {
+      "tarihiyapilar": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihiyapilar",
+      "tarihisuyapilari": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihisuyapilari",
+      "tarihicarsivehanlar": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihicarsivehanlar",
+      "antikkentyapilari": "https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentyapilari",
+      "kuleanitveheykeller": "https://openapi.izmir.bel.tr/api/ibb/cbs/kuleanitveheykeller",
+      "muzeler": "https://openapi.izmir.bel.tr/api/ibb/cbs/muzeler"
+    },
+    "license": {
+      "name": "İzmir Büyükşehir Belediyesi Açık Veri Lisansı",
+      "url": "http://acikveri.bizizmir.com/tr/license"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:14:10+00:00",
+  "files": [
+    {
+      "file": "tarihiyapilar.json",
+      "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihiyapilar",
+      "retrieved_at": "2026-12-15T09:13:58+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 271759,
+      "sha256": "3284d12869b5cdefce7c36821dc8f0d7285f073e8caf2d58513bd36ab8b24dec"
+    },
+    {
+      "file": "tarihisuyapilari.json",
+      "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihisuyapilari",
+      "retrieved_at": "2026-12-15T09:14:00+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 56918,
+      "sha256": "b509a76878d82f2679ec5a134735298f16352dac16e404ccf04321bd85b5d1ec"
+    },
+    {
+      "file": "tarihicarsivehanlar.json",
+      "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/tarihicarsivehanlar",
+      "retrieved_at": "2026-12-15T09:14:02+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 55025,
+      "sha256": "0f2cf3431bb1b35eef3f2a78c9300572983ec9a2c3057051ed57fe242723c10b"
+    },
+    {
+      "file": "antikkentyapilari.json",
+      "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentyapilari",
+      "retrieved_at": "2026-12-15T09:14:05+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 78865,
+      "sha256": "f2e6c40dbe7e42dcd7cd944c5dd0c90be167961c67ad83ed6d7767e2619b8484"
+    },
+    {
+      "file": "kuleanitveheykeller.json",
+      "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/kuleanitveheykeller",
+      "retrieved_at": "2026-12-15T09:14:07+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 24096,
+      "sha256": "fa4ff4248b41db5f9838638f97c79f86d48b354ec86b1ac52898d5e1294d272b"
+    },
+    {
+      "file": "muzeler.json",
+      "url": "https://openapi.izmir.bel.tr/api/ibb/cbs/muzeler",
+      "retrieved_at": "2026-12-15T09:14:09+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 75617,
+      "sha256": "c6e145180a000ebc3b42598c7787955537dc39352b3be1598560bf24d6a1df90"
+    }
+  ]
+}

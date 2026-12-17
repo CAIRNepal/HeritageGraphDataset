@@ -1,0 +1,39 @@
+{
+  "source": {
+    "id": "gaziantep",
+    "title": "Gaziantep sit alanları, tarihi ve turistik noktalar",
+    "publisher": "Gaziantep Büyükşehir Belediyesi",
+    "kind": "json_api",
+    "landing": "https://acikveri.gaziantep.bel.tr/dataset/sit-alanlari",
+    "endpoints": {
+      "sitalanlari": "https://acikveriapi.gaziantep.bel.tr/api/KorumaUygulama/SitAlanlari",
+      "tarihituristik": "https://acikveriapi.gaziantep.bel.tr/api/OnemliYerler/TarihiTuristikNoktalari"
+    },
+    "license": {
+      "name": "Açık Veri Lisansı (ULAŞAV model license; commercial use and adaptation allowed, attribution required)",
+      "url": "https://acikveri.gaziantep.bel.tr/license"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:14:43+00:00",
+  "files": [
+    {
+      "file": "sitalanlari.json",
+      "url": "https://acikveriapi.gaziantep.bel.tr/api/KorumaUygulama/SitAlanlari",
+      "retrieved_at": "2026-12-15T09:14:41+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 66723,
+      "sha256": "a82e0f8186ee18585c9b6108d63ae6d7fedeae7d939d2781aef6da7362c228bd"
+    },
+    {
+      "file": "tarihituristik.json",
+      "url": "https://acikveriapi.gaziantep.bel.tr/api/OnemliYerler/TarihiTuristikNoktalari",
+      "retrieved_at": "2026-12-15T09:14:42+00:00",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 75431,
+      "sha256": "3ad7b28cba08188b76c3a427c2a231097e9336ca91b26d67780ceab64523d2c7"
+    }
+  ]
+}
