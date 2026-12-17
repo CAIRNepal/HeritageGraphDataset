@@ -1,0 +1,349 @@
+{
+  "source": {
+    "id": "konya",
+    "title": "Konya Büyükşehir Belediyesi miras veri setleri",
+    "publisher": "Konya Büyükşehir Belediyesi",
+    "kind": "ckan",
+    "portal": "https://acikveri.konya.bel.tr",
+    "packages": [
+      "tarihi-yapilar",
+      "tarihi-camiler",
+      "tarihi-mescitler",
+      "tarihi-turbeler",
+      "tarihi-hamamlar",
+      "tarihi-kiliseler",
+      "hanlar",
+      "muzeler",
+      "selcuklu-belediyesi-muzeler",
+      "arkeolojik-kazi-alanlari",
+      "ilce-mahalle-bazli-arkeolojik-alan",
+      "tatli-su-cesmeleri",
+      "magaralar"
+    ],
+    "license": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:14:41+00:00",
+  "files": [
+    {
+      "file": "tarihi-yapilar/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tarihi-yapilar",
+      "retrieved_at": "2026-12-15T09:14:11+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4712,
+      "sha256": "b580f4fc071fc81227e10bb978785e69fa0607b98255b222215f02c7c2514978"
+    },
+    {
+      "file": "tarihi-yapilar/42a4bd46_tarihi_yapilar.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/c97d45c7-8624-4ab8-afc5-416f02049b97/resource/42a4bd46-53fb-4952-959e-9fdca82e85ca/download/tarihi_yapilar.csv",
+      "retrieved_at": "2026-12-15T09:14:11+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 33281,
+      "sha256": "877e5d48c9ac496e8b4f7113cbc05060b89117050415ef5e64ebd8c59b25edca",
+      "note": "resource 42a4bd46-53fb-4952-959e-9fdca82e85ca: tarihi_yapilar.csv"
+    },
+    {
+      "file": "tarihi-yapilar/c033b05e_tarihi_yapilar.json",
+      "url": "https://acikveri.konya.bel.tr/dataset/c97d45c7-8624-4ab8-afc5-416f02049b97/resource/c033b05e-393a-4627-87d4-3d37fee598a6/download/tarihi_yapilar.json",
+      "retrieved_at": "2026-12-15T09:14:13+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 36918,
+      "sha256": "88cb9967f9d62774e68de35d42e2529d155cb5bb8117ca736f457cc1c5f9b065",
+      "note": "resource c033b05e-393a-4627-87d4-3d37fee598a6: tarihi_yapilar.json"
+    },
+    {
+      "file": "tarihi-camiler/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tarihi-camiler",
+      "retrieved_at": "2026-12-15T09:14:14+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4247,
+      "sha256": "759a340eee51e783cb01cfb309e278afd6a092f319b9fc291bed468251674d56"
+    },
+    {
+      "file": "tarihi-camiler/0203e286_tarihi_camiler.xlsx",
+      "url": "https://acikveri.konya.bel.tr/dataset/bee46fd0-6972-45ef-84c2-6491748f6dc5/resource/0203e286-4c38-4ec2-ad11-bfabe8b12908/download/tarihi_camiler.xlsx",
+      "retrieved_at": "2026-12-15T09:14:14+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 17301,
+      "sha256": "32806bf438a9d3361d7aedf7c0d378d2201ff8ab7ae1c77081197df40bb0f315",
+      "note": "resource 0203e286-4c38-4ec2-ad11-bfabe8b12908: tarihi_camiler.xlsx"
+    },
+    {
+      "file": "tarihi-mescitler/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tarihi-mescitler",
+      "retrieved_at": "2026-12-15T09:14:16+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4730,
+      "sha256": "4d72ef5fd824394e0c2dddfd209724e36fe3417ab01602fbe9d6a2ac6beb2f40"
+    },
+    {
+      "file": "tarihi-mescitler/aae3bd99_tarihi_mescitler.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/7f51b168-14de-4473-a19c-73a080ab6a91/resource/aae3bd99-ad6c-4afe-866f-0c5daa476d3a/download/tarihi_mescitler.csv",
+      "retrieved_at": "2026-12-15T09:14:16+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 13468,
+      "sha256": "510288cbb2c7171324ce397d84cbbae237d3614e346fa26aa9ff3bd642b50e88",
+      "note": "resource aae3bd99-ad6c-4afe-866f-0c5daa476d3a: tarihi_mescitler.csv"
+    },
+    {
+      "file": "tarihi-mescitler/0a8ea65f_tarihi_mescitler.json",
+      "url": "https://acikveri.konya.bel.tr/dataset/7f51b168-14de-4473-a19c-73a080ab6a91/resource/0a8ea65f-bbbf-4abe-956c-9d76935eb297/download/tarihi_mescitler.json",
+      "retrieved_at": "2026-12-15T09:14:17+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 16207,
+      "sha256": "50e473ae4216301af12e5e0f97d499712c4509aca1dbef9bce6d2dbd9ef01d64",
+      "note": "resource 0a8ea65f-bbbf-4abe-956c-9d76935eb297: tarihi_mescitler.json"
+    },
+    {
+      "file": "tarihi-turbeler/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tarihi-turbeler",
+      "retrieved_at": "2026-12-15T09:14:19+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 3964,
+      "sha256": "c7efa9ea0c410723c6103f2bc03c7a24a2fe4bb496c3130a522c5dde45b5e870"
+    },
+    {
+      "file": "tarihi-turbeler/0dc23fee_turbeler.xlsx",
+      "url": "https://acikveri.konya.bel.tr/dataset/f53df485-5df1-4299-a1cb-e877ceb49671/resource/0dc23fee-6cd6-4ccf-abe4-c999bb561df3/download/turbeler.xlsx",
+      "retrieved_at": "2026-12-15T09:14:19+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 22442,
+      "sha256": "32c5ef2c2d6152370a4fc2f35dac860d6b2e6b63394b8c2fa4129ee0b34ef45a",
+      "note": "resource 0dc23fee-6cd6-4ccf-abe4-c999bb561df3: turbeler.xlsx"
+    },
+    {
+      "file": "tarihi-hamamlar/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tarihi-hamamlar",
+      "retrieved_at": "2026-12-15T09:14:20+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4677,
+      "sha256": "c8579f8df951f244deff545a69dd850c5bf91001a47dfb21e98e693fd16861a3"
+    },
+    {
+      "file": "tarihi-hamamlar/1898dcde_hamamlar.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/ecb595b9-00dc-4468-af75-1f0e86b670e2/resource/1898dcde-7330-4447-b17a-4d1f7accf98f/download/hamamlar.csv",
+      "retrieved_at": "2026-12-15T09:14:21+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 2883,
+      "sha256": "743b4ac9f11d0fc6a563d16e6b952a446f863960c536ee1db557bfd541135336",
+      "note": "resource 1898dcde-7330-4447-b17a-4d1f7accf98f: hamamlar.csv"
+    },
+    {
+      "file": "tarihi-hamamlar/75979a91_hamamlar.json",
+      "url": "https://acikveri.konya.bel.tr/dataset/ecb595b9-00dc-4468-af75-1f0e86b670e2/resource/75979a91-0d72-47ef-831b-e244313c1d55/download/hamamlar.json",
+      "retrieved_at": "2026-12-15T09:14:22+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 3829,
+      "sha256": "73801ad8b5d9f3cd6ef51b4f6a10e9b47d53a06c7a9a77f20560d9ccdbd69bfc",
+      "note": "resource 75979a91-0d72-47ef-831b-e244313c1d55: hamamlar.json"
+    },
+    {
+      "file": "tarihi-kiliseler/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tarihi-kiliseler",
+      "retrieved_at": "2026-12-15T09:14:23+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4729,
+      "sha256": "7d0e457367b88565301d46f99223b7ddd39ac01f54c72fa5266fa349b43be84f"
+    },
+    {
+      "file": "tarihi-kiliseler/41d08282_tarihi_kiliseler.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/c8ff633d-c1b6-4188-80df-1bab0816fcac/resource/41d08282-ce5a-4d7c-a881-245f1a4743a1/download/tarihi_kiliseler.csv",
+      "retrieved_at": "2026-12-15T09:14:23+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 4839,
+      "sha256": "619e39951b867f703062bc39a9f635c4c2c57f5cf8c484974ced68fb7ff54950",
+      "note": "resource 41d08282-ce5a-4d7c-a881-245f1a4743a1: tarihi_kiliseler.csv"
+    },
+    {
+      "file": "tarihi-kiliseler/9d04438f_tarihi_kiliseler.json",
+      "url": "https://acikveri.konya.bel.tr/dataset/c8ff633d-c1b6-4188-80df-1bab0816fcac/resource/9d04438f-084d-438d-b48b-6c3ff34fc7d4/download/tarihi_kiliseler.json",
+      "retrieved_at": "2026-12-15T09:14:25+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 5605,
+      "sha256": "2e09a603ef414bf202348edab66ee31729cdcfc951f4c38717f725e6a16b213d",
+      "note": "resource 9d04438f-084d-438d-b48b-6c3ff34fc7d4: tarihi_kiliseler.json"
+    },
+    {
+      "file": "hanlar/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=hanlar",
+      "retrieved_at": "2026-12-15T09:14:26+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4977,
+      "sha256": "522957275d510268d8a8af5b94cb8d361f2d9dfcc6741ea1a9681b7e24a75785"
+    },
+    {
+      "file": "hanlar/1b7665e8_tarihi_hanlar.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/d794e778-6298-42a1-85ff-e67122ad39f5/resource/1b7665e8-ea49-421a-9a70-0cce59424867/download/tarihi_hanlar.csv",
+      "retrieved_at": "2026-12-15T09:14:26+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 4104,
+      "sha256": "49cd42b79803452b64878ef10e71f790989e8a4d30ad8cceef53fe698270b56d",
+      "note": "resource 1b7665e8-ea49-421a-9a70-0cce59424867: tarihi_hanlar.csv"
+    },
+    {
+      "file": "hanlar/e1f6827f_tarihi_hanlar.json",
+      "url": "https://acikveri.konya.bel.tr/dataset/d794e778-6298-42a1-85ff-e67122ad39f5/resource/e1f6827f-8953-490b-8afa-28bb9ad109d0/download/tarihi_hanlar.json",
+      "retrieved_at": "2026-12-15T09:14:28+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 5408,
+      "sha256": "6b868b2a5f144bbaa051a76719dc0603ffd89a40c5ecc0e9b416ded65941e95d",
+      "note": "resource e1f6827f-8953-490b-8afa-28bb9ad109d0: tarihi_hanlar.json"
+    },
+    {
+      "file": "muzeler/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=muzeler",
+      "retrieved_at": "2026-12-15T09:14:29+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4207,
+      "sha256": "e1fe743dca1c265138f269fccf675d29bbf70558ff92dbb1f91e58573414d883"
+    },
+    {
+      "file": "muzeler/b608ab8b_muzeler.xlsx",
+      "url": "https://acikveri.konya.bel.tr/dataset/995685fd-901d-45d1-bbc8-616a5f8975ea/resource/b608ab8b-6205-4221-937c-30283df822cc/download/muzeler.xlsx",
+      "retrieved_at": "2026-12-15T09:14:29+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 15401,
+      "sha256": "998e5d93402617f73ad3c03b076fe613f96eb2d14cab5a0c9be6cbf5402a9da0",
+      "note": "resource b608ab8b-6205-4221-937c-30283df822cc: muzeler.xlsx"
+    },
+    {
+      "file": "selcuklu-belediyesi-muzeler/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=selcuklu-belediyesi-muzeler",
+      "retrieved_at": "2026-12-15T09:14:31+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4654,
+      "sha256": "c9608b9f4fb8115f70eeb1001009fd3a0e0b74f2e8e7a51a3cd19035d838e25c"
+    },
+    {
+      "file": "selcuklu-belediyesi-muzeler/3b9b77a3_selcuklu-muzeler.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/51fd9591-33cd-409b-83c1-e21f4be303cb/resource/3b9b77a3-c5d7-4abf-8db2-e238b0eed594/download/selcuklu-muzeler.csv",
+      "retrieved_at": "2026-12-15T09:14:31+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 942,
+      "sha256": "6a320b15bfa68864b93c5923a2c1edb5a204c33732d39bcfe74a01907b6025f6",
+      "note": "resource 3b9b77a3-c5d7-4abf-8db2-e238b0eed594: selcuklu-muzeler.csv"
+    },
+    {
+      "file": "selcuklu-belediyesi-muzeler/37753933_selcuklu-muzeler.xlsx",
+      "url": "https://acikveri.konya.bel.tr/dataset/51fd9591-33cd-409b-83c1-e21f4be303cb/resource/37753933-387b-4297-9b22-e1802fc15129/download/selcuklu-muzeler.xlsx",
+      "retrieved_at": "2026-12-15T09:14:32+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 5954,
+      "sha256": "875fcfb947a590464d9d8e0b3664672c9f193d82fde86335a68537081fe9c2c4",
+      "note": "resource 37753933-387b-4297-9b22-e1802fc15129: selcuklu-muzeler.xlsx"
+    },
+    {
+      "file": "arkeolojik-kazi-alanlari/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=arkeolojik-kazi-alanlari",
+      "retrieved_at": "2026-12-15T09:14:34+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4547,
+      "sha256": "0d88f65cdd0adc8037dce53bc694a7b37f6e67a10cfb68ed7ddfbf8811a33549"
+    },
+    {
+      "file": "arkeolojik-kazi-alanlari/e99621d5_2025-aktif-arkeolojik-kaz-alanlar.geojson",
+      "url": "https://acikveri.konya.bel.tr/dataset/78a8a04e-55f3-45f3-ba9c-dbb132023ef0/resource/e99621d5-6c5a-4d34-b699-0942cb9a4c7b/download/2025-aktif-arkeolojik-kaz-alanlar.geojson",
+      "retrieved_at": "2026-12-15T09:14:34+00:00",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 1721,
+      "sha256": "0c258799a5f68177e1cd1af8efa61ee5c376a20780ec5a77c3d34709a60a4a67",
+      "note": "resource e99621d5-6c5a-4d34-b699-0942cb9a4c7b: 2025 Aktif Arkeolojik Kazı Alanları"
+    },
+    {
+      "file": "arkeolojik-kazi-alanlari/54f55fbf_arkeolojik-kazi-alanlari.geojson",
+      "url": "https://acikveri.konya.bel.tr/dataset/78a8a04e-55f3-45f3-ba9c-dbb132023ef0/resource/54f55fbf-e1d6-4e00-b07e-e2f1eabdb109/download/arkeolojik-kazi-alanlari.geojson",
+      "retrieved_at": "2026-12-15T09:14:35+00:00",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 2881,
+      "sha256": "dd64ebe53b698cdd904c8abbf33574edeb2ec55be08a5460fd260a05c27ba0f4",
+      "note": "resource 54f55fbf-e1d6-4e00-b07e-e2f1eabdb109: Arkeolojik Kazı Alanları"
+    },
+    {
+      "file": "ilce-mahalle-bazli-arkeolojik-alan/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=ilce-mahalle-bazli-arkeolojik-alan",
+      "retrieved_at": "2026-12-15T09:14:36+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4043,
+      "sha256": "64cde8080c2a5afca0c46dcc30890ed22cc96bc195b8d10bc004ed681b311616"
+    },
+    {
+      "file": "ilce-mahalle-bazli-arkeolojik-alan/6a9f2100_99_202106_arkeolojikalan.csv",
+      "url": "https://acikveri.konya.bel.tr/dataset/70162553-a3f4-4aff-b11d-3dcca24a515f/resource/6a9f2100-7bb6-484d-92b8-e6eb84cb9721/download/99_202106_arkeolojikalan.csv",
+      "retrieved_at": "2026-12-15T09:14:37+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 18359,
+      "sha256": "011af53aa0163e03eb559555dbeb6f15ab2f4a08b322d4992c977e5a2eb55cef",
+      "note": "resource 6a9f2100-7bb6-484d-92b8-e6eb84cb9721: İlçe/Mahalle Bazlı Arkeolojik Alan"
+    },
+    {
+      "file": "tatli-su-cesmeleri/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=tatli-su-cesmeleri",
+      "retrieved_at": "2026-12-15T09:14:38+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 3475,
+      "sha256": "cc975cc73b30c6db2ef8ae95459bc4e34e93123023d5b21f5300806e67070815"
+    },
+    {
+      "file": "tatli-su-cesmeleri/34778868_tatli-su-cesmeleri.geojson",
+      "url": "https://acikveri.konya.bel.tr/dataset/48131bb6-76ff-4b56-863e-cbdf445176b2/resource/34778868-db56-4ec7-bd30-4bae5a25cd34/download/tatli-su-cesmeleri.geojson",
+      "retrieved_at": "2026-12-15T09:14:38+00:00",
+      "http_status": 200,
+      "content_type": "application/geo+json",
+      "bytes": 189106,
+      "sha256": "a6e12f4e9328cdb05f0e46499c5ce29de85bddad754279506c96cf96052a8477",
+      "note": "resource 34778868-db56-4ec7-bd30-4bae5a25cd34: Tatlı Su Çeşmeleri"
+    },
+    {
+      "file": "magaralar/package.json",
+      "url": "https://acikveri.konya.bel.tr/api/3/action/package_show?id=magaralar",
+      "retrieved_at": "2026-12-15T09:14:40+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4084,
+      "sha256": "c28bc5a129a6de5363f58a2e5c1096c226c3c6f72caceb451b2150bb8b3e1538"
+    },
+    {
+      "file": "magaralar/44acddc6_magaralar.xlsx",
+      "url": "https://acikveri.konya.bel.tr/dataset/e0b4b820-9016-49ff-a3d9-7629faad2367/resource/44acddc6-e375-47f2-98cc-83beaef3a01f/download/magaralar.xlsx",
+      "retrieved_at": "2026-12-15T09:14:40+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 12280,
+      "sha256": "3d386740ac2816735ac83e9b66b2277e9a8abdf27793139966a60f082ec73874",
+      "note": "resource 44acddc6-e375-47f2-98cc-83beaef3a01f: magaralar.xlsx"
+    }
+  ]
+}

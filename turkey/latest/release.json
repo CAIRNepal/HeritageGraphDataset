@@ -1,0 +1,99 @@
+{
+ "version": "v1.0.0",
+ "datePublished": "2026-12-19",
+ "release": "../releases/v1.0.0/",
+ "metadata": "../releases/v1.0.0/metadata.json",
+ "checksums": "../releases/v1.0.0/checksums.sha256",
+ "graphs": {
+  "europeana": {
+   "n-quads": "../releases/v1.0.0/graphs/europeana.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/europeana.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/europeana",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "gaziantep": {
+   "n-quads": "../releases/v1.0.0/graphs/gaziantep.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/gaziantep.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/gaziantep",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "ibb-envanter": {
+   "n-quads": "../releases/v1.0.0/graphs/ibb-envanter.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/ibb-envanter.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/ibb-envanter",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "ibb-koruma-projeler": {
+   "n-quads": "../releases/v1.0.0/graphs/ibb-koruma-projeler.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/ibb-koruma-projeler.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/ibb-koruma-projeler",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "ibb-muzeler": {
+   "n-quads": "../releases/v1.0.0/graphs/ibb-muzeler.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/ibb-muzeler.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/ibb-muzeler",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "izmir-cbs": {
+   "n-quads": "../releases/v1.0.0/graphs/izmir-cbs.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/izmir-cbs.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/izmir-cbs",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "kahvetabela-gi": {
+   "n-quads": "../releases/v1.0.0/graphs/kahvetabela-gi.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/kahvetabela-gi.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/kahvetabela-gi",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "kahvetabela": {
+   "n-quads": "../releases/v1.0.0/graphs/kahvetabela.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/kahvetabela.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/kahvetabela",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "konya": {
+   "n-quads": "../releases/v1.0.0/graphs/konya.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/konya.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/konya",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "links-kahvetabela": {
+   "n-quads": "../releases/v1.0.0/graphs/links-kahvetabela.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/links-kahvetabela.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/links-kahvetabela",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "links": {
+   "n-quads": "../releases/v1.0.0/graphs/links.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/links.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/links",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "places": {
+   "n-quads": "../releases/v1.0.0/graphs/places.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/places.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/places",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "trabzon": {
+   "n-quads": "../releases/v1.0.0/graphs/trabzon.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/trabzon.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/trabzon",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "wikidata-places": {
+   "n-quads": "../releases/v1.0.0/graphs/wikidata-places.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/wikidata-places.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/wikidata-places",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "wikidata": {
+   "n-quads": "../releases/v1.0.0/graphs/wikidata.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/wikidata.ttl.gz",
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/wikidata",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ }
+}

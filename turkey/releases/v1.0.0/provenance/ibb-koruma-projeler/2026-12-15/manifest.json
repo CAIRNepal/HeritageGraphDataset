@@ -1,0 +1,119 @@
+{
+  "source": {
+    "id": "ibb-koruma-projeler",
+    "title": "Kültür Varlıklarının Korunmasına Yönelik Proje Çalışmaları (dört veri seti)",
+    "publisher": "İstanbul Büyükşehir Belediyesi",
+    "kind": "ckan",
+    "portal": "https://data.ibb.gov.tr",
+    "packages": [
+      "kultur-varliklarini-korumaya-yonelik-devam-eden-proje-calismalari",
+      "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-anitlar",
+      "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-cesmeler",
+      "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-turbe-ve-hazireler",
+      "kultur-varliklarini-korumaya-yonelik-tamamlanan-projelendirme-calismalari"
+    ],
+    "license": {
+      "name": "İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)",
+      "url": "https://data.ibb.gov.tr/license"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:13:53+00:00",
+  "files": [
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-devam-eden-proje-calismalari/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=kultur-varliklarini-korumaya-yonelik-devam-eden-proje-calismalari",
+      "retrieved_at": "2026-12-15T09:13:47+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4906,
+      "sha256": "ac6d2fa338a3fe0e098cdb70cd8908a61304289e7cf7ddd5c36bab076482b76f"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-devam-eden-proje-calismalari/8d0ce998_kultur-varlklarn-korumaya-yonelik-devam-eden-proje-calmalar.xlsx",
+      "url": "https://data.ibb.gov.tr/dataset/7f8aaf1b-9c20-4772-8bfd-019981d800cf/resource/8d0ce998-6bac-4b42-addd-9bef66044923/download/kultur-varlklarn-korumaya-yonelik-devam-eden-proje-calmalar.xlsx",
+      "retrieved_at": "2026-12-15T09:13:47+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 10581,
+      "sha256": "09975ee7e9f1cab806929c6bba4eee0b4c16d41e34ccddade199e22aa0b09cff",
+      "note": "resource 8d0ce998-6bac-4b42-addd-9bef66044923: Kültür Varlıklarının Korunmasına Yönelik Devam Eden Proje Çalışmaları"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-anitlar/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-anitlar",
+      "retrieved_at": "2026-12-15T09:13:48+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4954,
+      "sha256": "7857e4caf6057b3ab8fec50dc436e0beef09406f1397508c9ae026634cb10bf8"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-anitlar/c4f60f50_kultur-varlklarn-korumaya-yonelik-proje-calmalar-devam-eden-ant-dier.xlsx",
+      "url": "https://data.ibb.gov.tr/dataset/a564606f-8eb6-4aff-9a63-26193cc8e80d/resource/c4f60f50-30fc-4428-bb03-8c9584d75788/download/kultur-varlklarn-korumaya-yonelik-proje-calmalar-devam-eden-ant-dier.xlsx",
+      "retrieved_at": "2026-12-15T09:13:48+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 10521,
+      "sha256": "b32afb6aa2cb2ca489e1c0e91a1a2451fc650483dcbabef1a2e133da9d741fa0",
+      "note": "resource c4f60f50-30fc-4428-bb03-8c9584d75788: Kültür Varlıklarını Korumaya Yönelik Proje  Çalışmaları Devam Eden Anıtlar"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-cesmeler/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-cesmeler",
+      "retrieved_at": "2026-12-15T09:13:49+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 5017,
+      "sha256": "24248865b42a95bb736b63839720728818c33fa753122e8b17327b736d94da6d"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-cesmeler/bb524c75_kultur-varlklarn-korumaya-yonelik-proje-calmalar-devam-eden-cemeler.xlsx",
+      "url": "https://data.ibb.gov.tr/dataset/79224cbf-47f9-448c-9d93-15ca5bae3c9f/resource/bb524c75-55a3-4057-af27-1e0ec57bf308/download/kultur-varlklarn-korumaya-yonelik-proje-calmalar-devam-eden-cemeler.xlsx",
+      "retrieved_at": "2026-12-15T09:13:49+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 11069,
+      "sha256": "182edd692de3d5b9a5a8f1767dc7aad86aeff1005bb8514a00bfb59c483115d9",
+      "note": "resource bb524c75-55a3-4057-af27-1e0ec57bf308: Kültür Varlıklarını Korumaya Yönelik Proje Çalışmaları Devam Eden Çeşmeler"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-turbe-ve-hazireler/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-turbe-ve-hazireler",
+      "retrieved_at": "2026-12-15T09:13:50+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 5136,
+      "sha256": "2e765c8aa51eeebc101dba347f9d4d472f587304f08ba4e76e8b4fe4aec3ebaa"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-turbe-ve-hazireler/16938038_kultur-varlklarn-korumaya-yonelik-proje-calmalar-devam-eden-turbe-ve-hazireler.xlsx",
+      "url": "https://data.ibb.gov.tr/dataset/4477bddd-754d-4c82-aac4-e7a33f0fb07c/resource/16938038-4162-4fa6-9f33-f015965c35fe/download/kultur-varlklarn-korumaya-yonelik-proje-calmalar-devam-eden-turbe-ve-hazireler.xlsx",
+      "retrieved_at": "2026-12-15T09:13:50+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 10350,
+      "sha256": "546650495f31037eaa50835b6ed71d3c3521a0e8c45c212c046794d43418f25b",
+      "note": "resource 16938038-4162-4fa6-9f33-f015965c35fe: Kültür Varlıklarını Korumaya Yönelik Proje  Çalışmaları Devam Eden Türbe ve Hazireler"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-tamamlanan-projelendirme-calismalari/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=kultur-varliklarini-korumaya-yonelik-tamamlanan-projelendirme-calismalari",
+      "retrieved_at": "2026-12-15T09:13:51+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 4862,
+      "sha256": "010ec748e67c854f50114ff381ca4fe5a0011acaa1c791db863ce48741e08ac1"
+    },
+    {
+      "file": "kultur-varliklarini-korumaya-yonelik-tamamlanan-projelendirme-calismalari/82633281_kultur-varlklarn-korumaya-yonelik-tamamlanan-projelendirme-calmalar.xlsx",
+      "url": "https://data.ibb.gov.tr/dataset/4a456f79-97b2-4bdf-955f-aae8f3a0269c/resource/82633281-b9a8-4419-b705-7f7ce12dfb92/download/kultur-varlklarn-korumaya-yonelik-tamamlanan-projelendirme-calmalar.xlsx",
+      "retrieved_at": "2026-12-15T09:13:52+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 13442,
+      "sha256": "01fccfa4e3383e2db017ef771d221807cd670ffd2282c6d9fc319fbf7cf67731",
+      "note": "resource 82633281-b9a8-4419-b705-7f7ce12dfb92: Kültür Varlıklarını Korumaya Yönelik Tamamlanan Projelendirme Çalışmaları"
+    }
+  ]
+}
