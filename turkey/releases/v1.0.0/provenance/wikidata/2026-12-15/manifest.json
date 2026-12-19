@@ -1,0 +1,454 @@
+{
+  "source": {
+    "id": "wikidata",
+    "title": "Wikidata items of cultural heritage in Türkiye",
+    "publisher": "Wikimedia Foundation (Wikidata community)",
+    "kind": "wikidata",
+    "landing": "https://www.wikidata.org/",
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:47:21+00:00",
+  "files": [
+    {
+      "file": "selection/kulturenvanteri_id.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP11729%20%3Fx%20%3B%20wdt%3AP17%20wd%3AQ43%20%7D",
+      "retrieved_at": "2026-12-15T09:17:23+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 4419754,
+      "sha256": "29deca895fdb89ab0fd152695102499036c518e0e034f71752c65434ee21825f",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/heritage_designation.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP1435%20%3Fd%20%3B%20wdt%3AP17%20wd%3AQ43%20%7D",
+      "retrieved_at": "2026-12-15T09:17:37+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 92083,
+      "sha256": "6e21d55207d8e639de506a0c672d0e15719cbeef25a45be4f67acd9a0cb99060",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/in_turkish_collection.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP195%20%3Fc%20.%20%3Fc%20wdt%3AP17%20wd%3AQ43%20%7D",
+      "retrieved_at": "2026-12-15T09:17:46+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 146205,
+      "sha256": "d94fd6aaa5ef17486eea42fdc32824e0e06b0c8d745877cb30b6a1f6d8f088a8",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/intangible_heritage.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP3259%20%3Fs%20.%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%7D%20UNION%20%7B%20%3Fi%20wdt%3AP495%20wd%3AQ43%20%7D%20%7D",
+      "retrieved_at": "2026-12-15T09:17:49+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 3885,
+      "sha256": "680c194be647d209c8c8c6702b1d9d72dd49bf819d6c22fc24ae42b872843d2f",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q839954_archaeological_site.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ839954%20%7D",
+      "retrieved_at": "2026-12-15T09:18:24+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 624669,
+      "sha256": "d9e24d7c6f894d403897f1256441a198812d8596c28b6a49af044c9f60b3b496",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q33506_museum.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ33506%20%7D",
+      "retrieved_at": "2026-12-15T09:18:32+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 118033,
+      "sha256": "67962940e8096ec26f84fb00fd12c73e95fc4d7f6c27717e6cc9e9a2d16c37b8",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q24398318_religious_building.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ24398318%20%7D",
+      "retrieved_at": "2026-12-15T09:19:50+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 897390,
+      "sha256": "2b03ba84217bc661adc3412b12861f968578d8e722637ea587c2beadbe00ee31",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q23413_castle.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ23413%20%7D",
+      "retrieved_at": "2026-12-15T09:19:59+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 74079,
+      "sha256": "0d99d24902ca542eefca239b3554324570da1e8dcac200285471cfc0bdccbffc",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q57821_fortification.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ57821%20%7D",
+      "retrieved_at": "2026-12-15T09:20:16+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 356521,
+      "sha256": "0e26e72260eb896fc82e1fe33eabd13542bf08754eab2cea381e3e0e24a76350",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q838159_t_rbe.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ838159%20%7D",
+      "retrieved_at": "2026-12-15T09:20:19+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 198903,
+      "sha256": "cced0744c8343dee904f99645abbd6fa3baa46eb6b3440f78a9945765d71705f",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q381885_tomb.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ381885%20%7D",
+      "retrieved_at": "2026-12-15T09:20:23+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 375993,
+      "sha256": "2053ac3a1ab22458b9dfa1f0838d03f35d04ddb3230ed48bdf968a12bae407b6",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q162875_mausoleum.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ162875%20%7D",
+      "retrieved_at": "2026-12-15T09:20:26+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 243684,
+      "sha256": "ff5fb2c847160b4a25d388b7320be826fe9d16526c73b956a55494ecc0154f1f",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q483453_fountain.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ483453%20%7D",
+      "retrieved_at": "2026-12-15T09:20:30+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 529895,
+      "sha256": "6f7c1cc36d686e5144c4b1b3bc28a95a37c9b3232f5f6697973115ff5a5bc7c9",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q474_aqueduct.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ474%20%7D",
+      "retrieved_at": "2026-12-15T09:20:33+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 23584,
+      "sha256": "4dba8f9df7065634f9630c9a1f6950e885b40806682069472d31b7c5e76c2382",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q186347_caravanserai.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ186347%20%7D",
+      "retrieved_at": "2026-12-15T09:20:36+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 47032,
+      "sha256": "3b1b3fcf23e045534238acd4ed31d5c6bc26801d19b527f8d676981fe1ae9fb6",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q132834_madrasa.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ132834%20%7D",
+      "retrieved_at": "2026-12-15T09:21:03+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 51498,
+      "sha256": "41b5686f44bb853fee2937e42849be4fae32a6b7783a3767c4f8862f4ea6bc78",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q28077_hammam.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ28077%20%7D",
+      "retrieved_at": "2026-12-15T09:21:05+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 126050,
+      "sha256": "b83486fa80a0422ce452dc30234fe53f34b8a44fbf60a44861f2c25ec1110074",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q838858_cistern.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ838858%20%7D",
+      "retrieved_at": "2026-12-15T09:21:13+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 116946,
+      "sha256": "0aca575f5a065202a7a236f15abbf2c916cad28e34c0fcd3ddb9601d889d5841",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q219760_bazaar.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ219760%20%7D",
+      "retrieved_at": "2026-12-15T09:21:15+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 1816,
+      "sha256": "2b4e872b02cb93aeeebc94b29a2f8055829680fa600711b43ad5f52d60ab1d6b",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q829896_bedesten.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ829896%20%7D",
+      "retrieved_at": "2026-12-15T09:21:18+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 6975,
+      "sha256": "375d1dc9526e1c43726eb15c313e1db897998028fe908775f9711f8589ccdc5a",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q71974_k_lliye.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ71974%20%7D",
+      "retrieved_at": "2026-12-15T09:21:20+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 17892,
+      "sha256": "bb884ea94f342c00b19604af950aac144992c551d38836b59106530433a6ce92",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q1404229_rock-cut_tomb.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ1404229%20%7D",
+      "retrieved_at": "2026-12-15T09:21:26+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 21370,
+      "sha256": "d6c0871c1342050a0060ccb5b1f63022f4732eed245c02898e917271d57a9045",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q16748868_city_walls.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ16748868%20%7D",
+      "retrieved_at": "2026-12-15T09:23:39+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 894,
+      "sha256": "44c8911923329bbdf72e968de9a01fc8bfd94b96d9adf0cc4f78ae0f3c778e02",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q2302791_imaret.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ2302791%20%7D",
+      "retrieved_at": "2026-12-15T09:23:42+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 8387,
+      "sha256": "be901ef1c8425a00b94c86b9415ae7d2180afa0f5bda0f45d328d235cf3f65f7",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q833913_Sufi_lodge.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ833913%20%7D",
+      "retrieved_at": "2026-12-15T09:23:44+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 36678,
+      "sha256": "471171291f2aac0c0f40738a6a6b8f03223dab792e5e948acec90977e8d3a3d2",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q35112127_historic_building.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ35112127%20%7D",
+      "retrieved_at": "2026-12-15T09:23:50+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 440019,
+      "sha256": "6f7521370ca0aa5eff215c9bc218ee16c16a1598794fedfcd335f84607ce6bc8",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q15661340_ancient_city.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ15661340%20%7D",
+      "retrieved_at": "2026-12-15T09:23:52+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 156240,
+      "sha256": "251b1a86227aa44983f8aba4bd96eec2b12556b01376b87be7edb0602e8657e1",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q755017_tell.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ755017%20%7D",
+      "retrieved_at": "2026-12-15T09:23:55+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 163544,
+      "sha256": "beced4a0b453db4547214fde3e6465a09eb35ed6f7bb3f855c8a52bb2e08240c",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q34023_tumulus.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ34023%20%7D",
+      "retrieved_at": "2026-12-15T09:23:59+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 138944,
+      "sha256": "00dcf62c483f52ab47e6312829b6b83ce2f7fe9f8ca59d98ebcd2b4df4e080d5",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q109607_ruins.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ109607%20%7D",
+      "retrieved_at": "2026-12-15T09:24:02+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 30681,
+      "sha256": "ef4dbb14fa9f2ca7a10455f02a202d538cccb678af9f1bf7bb300c9a724ff051",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q1081138_historic_site.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ1081138%20%7D",
+      "retrieved_at": "2026-12-15T09:24:08+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 15354,
+      "sha256": "bbfc421b90b669ea201a2ee347c3cdbde39eb4d197d231b603d48bdfa6f00147",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q16560_palace.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ16560%20%7D",
+      "retrieved_at": "2026-12-15T09:24:18+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 14515,
+      "sha256": "7cd0c6d68c3bdf3676d2df6fd3e2e475fbab8820fb3f5107a8c45acf620a70b1",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/class_Q4989906_monument.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ4989906%20%7D",
+      "retrieved_at": "2026-12-15T09:24:58+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 1252241,
+      "sha256": "8d78cae3a952c2d9d917a4d285fd14bed895e5d8ab25ff6adfed01c59fa1ce51",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/dated_Q12280_bridge.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ12280%20%3B%20wdt%3AP571%20%3Fd%20FILTER%28YEAR%28%3Fd%29%20%3C%201950%29%20%7D",
+      "retrieved_at": "2026-12-15T09:25:09+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 1932,
+      "sha256": "a839eabaedeab99ef83dcc21c5c3cd02259b4daf207ca705f4588ae0ea528606",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/dated_Q12518_tower.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ12518%20%3B%20wdt%3AP571%20%3Fd%20FILTER%28YEAR%28%3Fd%29%20%3C%201950%29%20%7D",
+      "retrieved_at": "2026-12-15T09:25:13+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 2041,
+      "sha256": "2d51e5d0c1b8debb35f49c298bcc40a26cdd61aac96692b35eed508ce4d23efd",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/dated_Q1802963_mansion.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ1802963%20%3B%20wdt%3AP571%20%3Fd%20FILTER%28YEAR%28%3Fd%29%20%3C%201950%29%20%7D",
+      "retrieved_at": "2026-12-15T09:25:17+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 1011,
+      "sha256": "b844743a97839bad74c94f3dcf7111a79329eb2d96ab72b87b03256ff1fe19d0",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "selection/dated_Q3947_house.json",
+      "url": "https://query.wikidata.org/sparql?query=PREFIX%20wd%3A%20%3Chttp%3A//www.wikidata.org/entity/%3E%20PREFIX%20wdt%3A%20%3Chttp%3A//www.wikidata.org/prop/direct/%3E%20PREFIX%20rdfs%3A%20%3Chttp%3A//www.w3.org/2000/01/rdf-schema%23%3E%20SELECT%20DISTINCT%20%3Fi%20WHERE%20%7B%20%3Fi%20wdt%3AP17%20wd%3AQ43%20%3B%20wdt%3AP31/wdt%3AP279%2A%20wd%3AQ3947%20%3B%20wdt%3AP571%20%3Fd%20FILTER%28YEAR%28%3Fd%29%20%3C%201950%29%20%7D",
+      "retrieved_at": "2026-12-15T09:25:50+00:00",
+      "http_status": null,
+      "content_type": null,
+      "bytes": 6911,
+      "sha256": "c1e204266d973d988fc76cb7ad386b25b940fa3d83f828d07689351cfa5d5f26",
+      "note": "endpoint https://query.wikidata.org/sparql"
+    },
+    {
+      "file": "entities.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|aliases|claims|sitelinks",
+      "retrieved_at": "2026-12-15T09:43:01+00:00",
+      "bytes": 24162272,
+      "sha256": "43f95bc8f19fbb45af43e3bc4004f5049ca283eca8a2a7ff3d727fcc87e6add2",
+      "entities": 42161
+    },
+    {
+      "file": "refs-0.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|claims",
+      "retrieved_at": "2026-12-15T09:46:27+00:00",
+      "bytes": 34893788,
+      "sha256": "0c199561e6f184ae1e3a70349dafa99f1e553184b6fbf0c6745a48fed43926f6",
+      "entities": 5283
+    },
+    {
+      "file": "refs-1.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|claims",
+      "retrieved_at": "2026-12-15T09:47:03+00:00",
+      "bytes": 11412572,
+      "sha256": "e93c4c3d851195035ab3a3f9700f8cc885167a4909cf5643ec1beb4542cce726",
+      "entities": 404
+    },
+    {
+      "file": "refs-2.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|claims",
+      "retrieved_at": "2026-12-15T09:47:14+00:00",
+      "bytes": 2279921,
+      "sha256": "52f520310446b8dd2e928fc951256a7290c04b848e16fbafb64db31440b766c0",
+      "entities": 248
+    },
+    {
+      "file": "refs-3.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|claims",
+      "retrieved_at": "2026-12-15T09:47:19+00:00",
+      "bytes": 1121568,
+      "sha256": "2826221e9cc7ebd8d55110101533e83841dea2c17b5ed80755c741fdc547d596",
+      "entities": 96
+    },
+    {
+      "file": "refs-4.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|claims",
+      "retrieved_at": "2026-12-15T09:47:20+00:00",
+      "bytes": 83919,
+      "sha256": "605e617cb9b091236ea6a2bef85bfb6664997316290edc9ad7c57ea886e63510",
+      "entities": 13
+    },
+    {
+      "file": "refs-5.jsonl.gz",
+      "url": "https://www.wikidata.org/w/api.php?action=wbgetentities&props=labels|descriptions|claims",
+      "retrieved_at": "2026-12-15T09:47:21+00:00",
+      "bytes": 4694,
+      "sha256": "43c2cf662c1033d931ec5a3fa30ad1f0078d142213955d79ec5c166611a93515",
+      "entities": 1
+    },
+    {
+      "file": "selection/class_closure.json",
+      "url": "https://query.wikidata.org/sparql",
+      "retrieved_at": "2026-12-15T09:49:17+00:00",
+      "bytes": 126411,
+      "sha256": "5c9d196f394410393425a7a7f6e83b2bce9ad6a544aaaf87d88eb14a0c5542e6",
+      "note": "P279* closure of the P31 classes against ROOTS in harvest.py"
+    }
+  ],
+  "selected_items": 42161,
+  "fetched_items": 42161,
+  "referenced_items": 6045
+}

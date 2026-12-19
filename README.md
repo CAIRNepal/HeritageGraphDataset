@@ -12,6 +12,10 @@ the pipeline that builds it, and the checks that measure its conformance.
 > release, which has not been published (see [RELEASES.md](RELEASES.md)). Numbers in this README refer to that build
 > unless marked v1.0.0; how each was produced is in [`docs/migration-1.1.0.md`](docs/migration-1.1.0.md).
 
+> **Türkiye.** A second dataset, **HeritageGraph Türkiye v1.0.0** (118,702 records from ten open sources, mapped to
+> ontology 1.1.0), is in [`turkey/`](turkey/README.md), with its own releases, licences per graph and provenance
+> manifests. Everything else in this README is about the Nepal graph.
+
 ---
 
 ## Contents

@@ -1,0 +1,165 @@
+# Sources of the Turkish cultural heritage knowledge graph.
+#
+# Every source keeps its own raw harvest (data/raw/<id>/<date>/, with a manifest of URLs,
+# retrieval times and SHA-256 checksums) and its own named graph in the store, so a source can be
+# re-harvested, re-mapped or dropped without touching the others.
+#
+# kind: ckan       CKAN portal package: package_show JSON plus every non-PDF resource
+#       json_api   one JSON document per endpoint
+#       wikidata   SPARQL selection, then full entity JSON (see harvest.py)
+#       europeana  Europeana Search API, metadata only
+#       zenodo     files of a Zenodo record
+
+# Where the graph's own IRIs live. Every data IRI and named graph is minted from these two values and
+# from nothing else, so moving the graph to another base (for example the portal's
+# https://heritagegraph.cair-nepal.org/) is this one change, a re-run of transform.py and link.py, and a
+# reload (scripts/load.sh). The ontology's own namespace (classes, properties) is not set here and never moves.
+namespaces:
+  data: https://cair-nepal.org/heritagegraph/tr/            # records, places, sources: <data><source>/<local-id>
+  graphs: https://cair-nepal.org/heritagegraph/imported/tr/ # named graphs: <graphs><source>
+
+# The licence each published named graph states about itself (dcterms:license on the graph IRI). The
+# graphs are released under CC BY 4.0, which every source licence allows with attribution, except a graph
+# whose source sets `graph_license` (Kahve Tabela: ODbL is share-alike and cannot be relicensed).
+release:
+  license:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+
+licenses:
+  ibb: &ibb
+    name: İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)
+    url: https://data.ibb.gov.tr/license
+  izmir: &izmir
+    name: İzmir Büyükşehir Belediyesi Açık Veri Lisansı
+    url: http://acikveri.bizizmir.com/tr/license
+  konya: &konya
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+  ulasav: &ulasav
+    name: Açık Veri Lisansı (ULAŞAV model license; commercial use and adaptation allowed, attribution required)
+  wikidata: &cc0
+    name: CC0 1.0
+    url: https://creativecommons.org/publicdomain/zero/1.0/
+  odbl: &odbl
+    name: ODbL 1.0 (share-alike for derived databases)
+    url: https://opendatacommons.org/licenses/odbl/1-0/
+
+sources:
+  # ---------------------------------------------------------------- İstanbul (İBB)
+  - id: ibb-envanter
+    source_class: FieldSurveyDataset   # the registered inventory, recorded on site (tespit dates per record)
+    title: İstanbul Kültür Varlıkları Envanteri
+    publisher: İstanbul Büyükşehir Belediyesi
+    kind: ckan
+    portal: https://data.ibb.gov.tr
+    package: istanbul-kultur-varliklari-envanteri
+    license: *ibb
+  - id: ibb-koruma-denetim
+    title: Eski Eserlerde Koruma Uygulama ve Denetim Çalışmaları
+    publisher: İstanbul Büyükşehir Belediyesi
+    kind: ckan
+    portal: https://data.ibb.gov.tr
+    package: eski-eserlerde-koruma-uygulama-ve-denetim-calismalari
+    license: *ibb
+  - id: ibb-koruma-projeler
+    title: Kültür Varlıklarının Korunmasına Yönelik Proje Çalışmaları (beş veri seti)
+    publisher: İstanbul Büyükşehir Belediyesi
+    kind: ckan
+    portal: https://data.ibb.gov.tr
+    packages:
+      - kultur-varliklarini-korumaya-yonelik-devam-eden-proje-calismalari
+      - kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-anitlar
+      - kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-cesmeler
+      - kultur-varliklarini-korumaya-yonelik-proje-calismalari-devam-eden-turbe-ve-hazireler
+      - kultur-varliklarini-korumaya-yonelik-tamamlanan-projelendirme-calismalari
+    license: *ibb
+  - id: ibb-muzeler
+    title: İBB Müzeleri Lokasyon Çalışma Gün ve Saatleri
+    publisher: İstanbul Büyükşehir Belediyesi
+    kind: ckan
+    portal: https://data.ibb.gov.tr
+    package: ibb-muzeleri-lokasyon-calisma-gun-ve-saatleri
+    license: *ibb
+
+  # ---------------------------------------------------------------- İzmir
+  - id: izmir-cbs
+    title: İzmir tarihi yapılar, su yapıları, çarşı ve hanlar, antik kent yapıları, anıtlar, müzeler
+    publisher: İzmir Büyükşehir Belediyesi
+    kind: json_api
+    landing: https://acikveri.bizizmir.com/dataset/tarihi-yapilar-konum-verisi
+    endpoints:
+      tarihiyapilar: https://openapi.izmir.bel.tr/api/ibb/cbs/tarihiyapilar
+      tarihisuyapilari: https://openapi.izmir.bel.tr/api/ibb/cbs/tarihisuyapilari
+      tarihicarsivehanlar: https://openapi.izmir.bel.tr/api/ibb/cbs/tarihicarsivehanlar
+      antikkentyapilari: https://openapi.izmir.bel.tr/api/ibb/cbs/antikkentyapilari
+      kuleanitveheykeller: https://openapi.izmir.bel.tr/api/ibb/cbs/kuleanitveheykeller
+      muzeler: https://openapi.izmir.bel.tr/api/ibb/cbs/muzeler
+    license: *izmir
+
+  # ---------------------------------------------------------------- Konya
+  - id: konya
+    title: Konya Büyükşehir Belediyesi miras veri setleri
+    publisher: Konya Büyükşehir Belediyesi
+    kind: ckan
+    portal: https://acikveri.konya.bel.tr
+    packages:
+      - tarihi-yapilar
+      - tarihi-camiler
+      - tarihi-mescitler
+      - tarihi-turbeler
+      - tarihi-hamamlar
+      - tarihi-kiliseler
+      - hanlar
+      - muzeler
+      - selcuklu-belediyesi-muzeler
+      - arkeolojik-kazi-alanlari
+      - ilce-mahalle-bazli-arkeolojik-alan
+      - tatli-su-cesmeleri
+      - magaralar
+    license: *konya
+
+  # ---------------------------------------------------------------- Gaziantep, Trabzon
+  - id: gaziantep
+    title: Gaziantep sit alanları, tarihi ve turistik noktalar
+    publisher: Gaziantep Büyükşehir Belediyesi
+    kind: json_api
+    landing: https://acikveri.gaziantep.bel.tr/dataset/sit-alanlari
+    endpoints:
+      sitalanlari: https://acikveriapi.gaziantep.bel.tr/api/KorumaUygulama/SitAlanlari
+      tarihituristik: https://acikveriapi.gaziantep.bel.tr/api/OnemliYerler/TarihiTuristikNoktalari
+    license:
+      <<: *ulasav
+      url: https://acikveri.gaziantep.bel.tr/license
+  - id: trabzon
+    title: Trabzon müzeler ve hamamlar
+    publisher: Trabzon Büyükşehir Belediyesi
+    kind: ckan
+    portal: https://acikveri.trabzon.bel.tr
+    packages: [muzeler, hamamlar]
+    license:
+      <<: *ulasav
+      url: https://acikveri.trabzon.bel.tr/license
+
+  # ---------------------------------------------------------------- Country-wide
+  - id: wikidata
+    title: Wikidata items of cultural heritage in Türkiye
+    publisher: Wikimedia Foundation (Wikidata community)
+    kind: wikidata
+    landing: https://www.wikidata.org/
+    license: *cc0
+  - id: europeana
+    title: Europeana records from Türkiye (metadata)
+    publisher: Europeana Foundation
+    kind: europeana
+    landing: https://www.europeana.eu/
+    note: Metadata is CC0; each record's rights statement covers the digital object only.
+    license: *cc0
+  - id: kahvetabela
+    title: Türkiye Cultural Heritage Atlas (Kahve Tabela)
+    publisher: Kahve Tabela (Zenodo record 21532565)
+    kind: zenodo
+    record: "21532565"
+    landing: https://doi.org/10.5281/zenodo.21532565
+    license: *odbl
+    graph_license: *odbl

@@ -1,0 +1,59 @@
+{
+  "source": {
+    "id": "trabzon",
+    "title": "Trabzon müzeler ve hamamlar",
+    "publisher": "Trabzon Büyükşehir Belediyesi",
+    "kind": "ckan",
+    "portal": "https://acikveri.trabzon.bel.tr",
+    "packages": [
+      "muzeler",
+      "hamamlar"
+    ],
+    "license": {
+      "name": "Açık Veri Lisansı (ULAŞAV model license; commercial use and adaptation allowed, attribution required)",
+      "url": "https://acikveri.trabzon.bel.tr/license"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:14:46+00:00",
+  "files": [
+    {
+      "file": "muzeler/package.json",
+      "url": "https://acikveri.trabzon.bel.tr/api/3/action/package_show?id=muzeler",
+      "retrieved_at": "2026-12-15T09:14:44+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 2301,
+      "sha256": "8c4eae1d9b744360bd50cb39ac9f4e69e5643676fa83f8dddb1abde2abc5aac4"
+    },
+    {
+      "file": "muzeler/969d650d_muze.geojson",
+      "url": "https://acikveri.trabzon.bel.tr/dataset/c23d1637-ab88-4ef6-b465-f8b3346404d1/resource/969d650d-0fa9-4092-86e7-e27a3ac17238/download/muze.geojson",
+      "retrieved_at": "2026-12-15T09:14:44+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 2602,
+      "sha256": "7ad5b40847c5b6f321eaa3b5abad0dee59f16632f6ec394e4f42904ab2af5f3c",
+      "note": "resource 969d650d-0fa9-4092-86e7-e27a3ac17238: muze.geojson"
+    },
+    {
+      "file": "hamamlar/package.json",
+      "url": "https://acikveri.trabzon.bel.tr/api/3/action/package_show?id=hamamlar",
+      "retrieved_at": "2026-12-15T09:14:45+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 2292,
+      "sha256": "2ec98f64a6938c4e611697ee7008f14622ed2a731f92ccf8a581e6b3bd367758"
+    },
+    {
+      "file": "hamamlar/4f9b3235_hamam.geojson",
+      "url": "https://acikveri.trabzon.bel.tr/dataset/4eff8876-b750-4fd5-beaf-fc1a4af62785/resource/4f9b3235-28bc-4996-ad04-b1475cc146b6/download/hamam.geojson",
+      "retrieved_at": "2026-12-15T09:14:45+00:00",
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1220,
+      "sha256": "a6aaf4cf97aecf44e96a75b09bc3a72191cf916631bfa4b003162223a39d1b4d",
+      "note": "resource 4f9b3235-28bc-4996-ad04-b1475cc146b6: hamam.geojson"
+    }
+  ]
+}

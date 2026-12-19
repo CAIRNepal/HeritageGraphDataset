@@ -1,0 +1,37 @@
+{
+  "source": {
+    "id": "ibb-envanter",
+    "title": "İstanbul Kültür Varlıkları Envanteri",
+    "publisher": "İstanbul Büyükşehir Belediyesi",
+    "kind": "ckan",
+    "portal": "https://data.ibb.gov.tr",
+    "package": "istanbul-kultur-varliklari-envanteri",
+    "license": {
+      "name": "İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)",
+      "url": "https://data.ibb.gov.tr/license"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:13:45+00:00",
+  "files": [
+    {
+      "file": "istanbul-kultur-varliklari-envanteri/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=istanbul-kultur-varliklari-envanteri",
+      "retrieved_at": "2026-12-15T09:13:44+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 5726,
+      "sha256": "31193a19fcb0be57a402f471542e4ba3e03a3c55f74088967ba8f3935955a4f8"
+    },
+    {
+      "file": "istanbul-kultur-varliklari-envanteri/8be73973_istanbul_kultur_varlklar_envanteri_20261012t093000.csv",
+      "url": "https://data.ibb.gov.tr/dataset/931478af-172a-41cf-9b53-39eded5f63ba/resource/8be73973-dc72-4e61-aea9-43c8f5ca4605/download/istanbul_kultur_varlklar_envanteri_20261012t093000.csv",
+      "retrieved_at": "2026-12-15T09:13:44+00:00",
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 7514163,
+      "sha256": "eb26ad7ce16f360d1a30f75e8368bf93e75092f85ca10fa75436b125d296f692",
+      "note": "resource 8be73973-dc72-4e61-aea9-43c8f5ca4605: İstanbul Kültür Varlıkları Envanteri"
+    }
+  ]
+}

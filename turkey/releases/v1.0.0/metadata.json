@@ -1,0 +1,458 @@
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "HeritageGraph Türkiye: Cultural Heritage Knowledge Graph of Türkiye",
+ "identifier": "https://cair-nepal.org/heritagegraph/dataset/turkey/v1.0.0",
+ "version": "v1.0.0",
+ "description": "Cultural heritage of Türkiye from open municipal inventories (İstanbul, İzmir, Konya, Gaziantep, Trabzon), Wikidata, Europeana and the Kahve Tabela atlas, mapped to the CAIR-Nepal HeritageGraph ontology 1.1.0 (CIDOC-CRM). One named graph per source; every record points to the harvested file it came from (hg:mentionedInSource), with that file's URL, SHA-256, retrieval time, publisher and licence.",
+ "publisher": {
+  "@type": "Organization",
+  "name": "CAIR-Nepal (Center for Artificial Intelligence Research Nepal)",
+  "url": "https://cairnepal.org"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "licenseNote": "Each distribution states its own licence. The graphs are CC BY 4.0, except those derived from Kahve Tabela (kahvetabela, kahvetabela-gi, links-kahvetabela), which are ODbL 1.0 (share-alike) as their source is. Each named graph also states its licence about itself (dcterms:license on the graph IRI).",
+ "datePublished": "2026-12-19",
+ "dateModified": "2026-12-19T18:09:35Z",
+ "inLanguage": [
+  "tr",
+  "en"
+ ],
+ "keywords": [
+  "Cultural Heritage",
+  "Türkiye",
+  "Knowledge Graph",
+  "Linked Open Data",
+  "CIDOC-CRM",
+  "HeritageGraph",
+  "Wikidata",
+  "Europeana"
+ ],
+ "spatialCoverage": {
+  "@type": "Place",
+  "name": "Türkiye",
+  "sameAs": "http://www.wikidata.org/entity/Q43"
+ },
+ "conformsTo": "https://cair-nepal.org/heritagegraph/ (HeritageGraph ontology 1.1.0)",
+ "releaseNotes": "First release of HeritageGraph Türkiye: 118,702 records from 10 open sources (harvest of 2026-12-15), mapped to HeritageGraph 1.1.0 and SHACL-conformant on a sample of up to 1,500 records per graph. Every graph is given as gzipped N-Quads and as gzipped Turtle. CC BY 4.0, except the three graphs derived from Kahve Tabela (ODbL 1.0).",
+ "statistics": {
+  "quads": 3171406,
+  "records": 118702,
+  "graphs": {
+   "europeana": {
+    "quads": 59506,
+    "records": 2931
+   },
+   "gaziantep": {
+    "quads": 4372,
+    "records": 418
+   },
+   "ibb-envanter": {
+    "quads": 1460292,
+    "records": 35897
+   },
+   "ibb-koruma-projeler": {
+    "quads": 4866,
+    "records": 345
+   },
+   "ibb-muzeler": {
+    "quads": 406,
+    "records": 48
+   },
+   "izmir-cbs": {
+    "quads": 6005,
+    "records": 489
+   },
+   "kahvetabela-gi": {
+    "quads": 20410,
+    "records": 1679
+   },
+   "kahvetabela": {
+    "quads": 467659,
+    "records": 32483
+   },
+   "konya": {
+    "quads": 2162,
+    "records": 268
+   },
+   "links-kahvetabela": {
+    "quads": 26543,
+    "records": null
+   },
+   "links": {
+    "quads": 3682,
+    "records": null
+   },
+   "places": {
+    "quads": 10897,
+    "records": null
+   },
+   "trabzon": {
+    "quads": 238,
+    "records": 19
+   },
+   "wikidata-places": {
+    "quads": 17453,
+    "records": 1964
+   },
+   "wikidata": {
+    "quads": 1086915,
+    "records": 42161
+   }
+  }
+ },
+ "namespaces": {
+  "data": "https://cair-nepal.org/heritagegraph/tr/",
+  "graphs": "https://cair-nepal.org/heritagegraph/imported/tr/",
+  "hg": "https://cair-nepal.org/heritagegraph/",
+  "crm": "http://www.cidoc-crm.org/cidoc-crm/"
+ },
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "name": "europeana",
+   "contentUrl": "graphs/europeana.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/europeana.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/europeana",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 59506,
+   "records": 2931,
+   "description": "Europeana records from Türkiye (metadata)",
+   "isBasedOn": [
+    "https://www.europeana.eu/"
+   ],
+   "sourceLicense": "CC0 1.0"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "gaziantep",
+   "contentUrl": "graphs/gaziantep.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/gaziantep.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/gaziantep",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 4372,
+   "records": 418,
+   "description": "Gaziantep sit alanları, tarihi ve turistik noktalar",
+   "isBasedOn": [
+    "https://acikveri.gaziantep.bel.tr/dataset/sit-alanlari"
+   ],
+   "sourceLicense": "Açık Veri Lisansı (ULAŞAV model license; commercial use and adaptation allowed, attribution required)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "ibb-envanter",
+   "contentUrl": "graphs/ibb-envanter.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/ibb-envanter.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/ibb-envanter",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 1460292,
+   "records": 35897,
+   "description": "İstanbul Kültür Varlıkları Envanteri",
+   "isBasedOn": [],
+   "sourceLicense": "İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "ibb-koruma-projeler",
+   "contentUrl": "graphs/ibb-koruma-projeler.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/ibb-koruma-projeler.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/ibb-koruma-projeler",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 4866,
+   "records": 345,
+   "description": "Kültür Varlıklarının Korunmasına Yönelik Proje Çalışmaları (beş veri seti)",
+   "isBasedOn": [],
+   "sourceLicense": "İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "ibb-muzeler",
+   "contentUrl": "graphs/ibb-muzeler.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/ibb-muzeler.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/ibb-muzeler",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 406,
+   "records": 48,
+   "description": "İBB Müzeleri Lokasyon Çalışma Gün ve Saatleri",
+   "isBasedOn": [],
+   "sourceLicense": "İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "izmir-cbs",
+   "contentUrl": "graphs/izmir-cbs.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/izmir-cbs.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/izmir-cbs",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 6005,
+   "records": 489,
+   "description": "İzmir tarihi yapılar, su yapıları, çarşı ve hanlar, antik kent yapıları, anıtlar, müzeler",
+   "isBasedOn": [
+    "https://acikveri.bizizmir.com/dataset/tarihi-yapilar-konum-verisi"
+   ],
+   "sourceLicense": "İzmir Büyükşehir Belediyesi Açık Veri Lisansı"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "kahvetabela-gi",
+   "contentUrl": "graphs/kahvetabela-gi.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/kahvetabela-gi.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/kahvetabela-gi",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "licenseName": "ODbL 1.0 (share-alike for derived databases)",
+   "quads": 20410,
+   "records": 1679,
+   "description": "Türkiye Cultural Heritage Atlas (Kahve Tabela)",
+   "isBasedOn": [
+    "https://doi.org/10.5281/zenodo.21532565"
+   ],
+   "sourceLicense": "ODbL 1.0 (share-alike for derived databases)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "kahvetabela",
+   "contentUrl": "graphs/kahvetabela.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/kahvetabela.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/kahvetabela",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "licenseName": "ODbL 1.0 (share-alike for derived databases)",
+   "quads": 467659,
+   "records": 32483,
+   "description": "Türkiye Cultural Heritage Atlas (Kahve Tabela)",
+   "isBasedOn": [
+    "https://doi.org/10.5281/zenodo.21532565"
+   ],
+   "sourceLicense": "ODbL 1.0 (share-alike for derived databases)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "konya",
+   "contentUrl": "graphs/konya.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/konya.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/konya",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 2162,
+   "records": 268,
+   "description": "Konya Büyükşehir Belediyesi miras veri setleri",
+   "isBasedOn": [],
+   "sourceLicense": "CC BY 4.0"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "links-kahvetabela",
+   "contentUrl": "graphs/links-kahvetabela.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/links-kahvetabela.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/links-kahvetabela",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "licenseName": "ODbL 1.0 (share-alike for derived databases)",
+   "quads": 26543,
+   "records": null,
+   "description": "Kahve Tabela -> Wikidata skos:exactMatch, from the atlas's own Wikidata ids",
+   "isBasedOn": [
+    "https://doi.org/10.5281/zenodo.21532565"
+   ],
+   "sourceLicense": "ODbL 1.0 (share-alike for derived databases)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "links",
+   "contentUrl": "graphs/links.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/links.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/links",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 3682,
+   "records": null,
+   "description": "links between sources: skos:exactMatch and skos:closeMatch",
+   "isBasedOn": [],
+   "sourceLicense": null
+  },
+  {
+   "@type": "DataDownload",
+   "name": "places",
+   "contentUrl": "graphs/places.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/places.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/places",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 10897,
+   "records": null,
+   "description": "shared administrative places (il, ilçe, mahalle) and calendars",
+   "isBasedOn": [],
+   "sourceLicense": null
+  },
+  {
+   "@type": "DataDownload",
+   "name": "trabzon",
+   "contentUrl": "graphs/trabzon.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/trabzon.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/trabzon",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 238,
+   "records": 19,
+   "description": "Trabzon müzeler ve hamamlar",
+   "isBasedOn": [],
+   "sourceLicense": "Açık Veri Lisansı (ULAŞAV model license; commercial use and adaptation allowed, attribution required)"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "wikidata-places",
+   "contentUrl": "graphs/wikidata-places.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/wikidata-places.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/wikidata-places",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 17453,
+   "records": 1964,
+   "description": "Wikidata items of cultural heritage in Türkiye",
+   "isBasedOn": [
+    "https://www.wikidata.org/"
+   ],
+   "sourceLicense": "CC0 1.0"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "wikidata",
+   "contentUrl": "graphs/wikidata.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/wikidata.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://cair-nepal.org/heritagegraph/imported/tr/wikidata",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 1086915,
+   "records": 42161,
+   "description": "Wikidata items of cultural heritage in Türkiye",
+   "isBasedOn": [
+    "https://www.wikidata.org/"
+   ],
+   "sourceLicense": "CC0 1.0"
+  }
+ ]
+}
