@@ -1,0 +1,37 @@
+{
+  "source": {
+    "id": "ibb-muzeler",
+    "title": "İBB Müzeleri Lokasyon Çalışma Gün ve Saatleri",
+    "publisher": "İstanbul Büyükşehir Belediyesi",
+    "kind": "ckan",
+    "portal": "https://data.ibb.gov.tr",
+    "package": "ibb-muzeleri-lokasyon-calisma-gun-ve-saatleri",
+    "license": {
+      "name": "İBB Açık Veri Lisansı (compatible with CC BY 4.0 and ODC-By)",
+      "url": "https://data.ibb.gov.tr/license"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:13:54+00:00",
+  "files": [
+    {
+      "file": "ibb-muzeleri-lokasyon-calisma-gun-ve-saatleri/package.json",
+      "url": "https://data.ibb.gov.tr/api/3/action/package_show?id=ibb-muzeleri-lokasyon-calisma-gun-ve-saatleri",
+      "retrieved_at": "2026-12-15T09:13:53+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=utf-8",
+      "bytes": 5420,
+      "sha256": "764f59dcd82a5e108fc0eb47529afc4137db76566ab9f5893b6a10091fefb431"
+    },
+    {
+      "file": "ibb-muzeleri-lokasyon-calisma-gun-ve-saatleri/016346da_ibb-muzeleri-lokasyon-calma-gun-ve-saatleri_2025.xlsx",
+      "url": "https://data.ibb.gov.tr/dataset/408fb794-90e8-4672-94d1-54b9e1510c10/resource/016346da-e85d-4eda-b689-d6c4b6ad7fee/download/ibb-muzeleri-lokasyon-calma-gun-ve-saatleri_2025.xlsx",
+      "retrieved_at": "2026-12-15T09:13:53+00:00",
+      "http_status": 200,
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 12928,
+      "sha256": "f12df9447ebcd06c4d38baaeb41ae6b7955349fdc873fcaae2c1a86226bdbccf",
+      "note": "resource 016346da-e85d-4eda-b689-d6c4b6ad7fee: İBB Müzeleri Lokasyon Çalışma Gün ve Saatleri"
+    }
+  ]
+}

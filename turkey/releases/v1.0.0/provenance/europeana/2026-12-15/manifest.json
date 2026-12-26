@@ -1,0 +1,298 @@
+{
+  "source": {
+    "id": "europeana",
+    "title": "Europeana records from Türkiye (metadata)",
+    "publisher": "Europeana Foundation",
+    "kind": "europeana",
+    "landing": "https://www.europeana.eu/",
+    "note": "Metadata is CC0; each record's rights statement covers the digital object only.",
+    "license": {
+      "name": "CC0 1.0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  },
+  "harvested_by": "heritagegraph-tr-harvester/0.1 (research harvest; https://github.com/CAIRNepal/heritagegraphontology)",
+  "finished_at": "2026-12-15T09:15:30+00:00",
+  "files": [
+    {
+      "file": "search/page-0000.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=%2A",
+      "retrieved_at": "2026-12-15T09:14:47+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 421292,
+      "sha256": "cf881a95b787be7f629a6d76af0ea8d21b2cf49ff87790b4ebc90c166f660638"
+    },
+    {
+      "file": "search/page-0001.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQnHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzEwNQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:48+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 685176,
+      "sha256": "8fe037ce7bf8ffa84f64cf0dffc63dd9db9dc58f654391b398a2ce2eb282ea47"
+    },
+    {
+      "file": "search/page-0002.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQnHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzMzMw%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:50+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 617306,
+      "sha256": "94679a846ec4310e2dc3fa598547058d7cf1f924764982760265dc6e9d5a6237"
+    },
+    {
+      "file": "search/page-0003.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQnHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzU5NQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:51+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 405327,
+      "sha256": "045ba95d61ff70df89eb2a4ebe625be06dcae406b2d8ad7636a50b4e77869dd6"
+    },
+    {
+      "file": "search/page-0004.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDlfbXNfMDU2X2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:52+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 472850,
+      "sha256": "52d4fc69da1e8314e71f594495e4d57b9d3cc61f1a903c19168f92eb4ac997f3"
+    },
+    {
+      "file": "search/page-0005.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzEwMw%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:54+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 266986,
+      "sha256": "c0e30349c90f896adf09311a4bddc7f4b4a8feb3977c30dc83a6355e17e4392a"
+    },
+    {
+      "file": "search/page-0006.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCS8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzExNjM%3D",
+      "retrieved_at": "2026-12-15T09:14:55+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 447352,
+      "sha256": "b407ffb03c15d7c564b0f938ba989a6c91fe8d2e74a57a490eaed477efb5d98a"
+    },
+    {
+      "file": "search/page-0007.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzIwMQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:57+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 572532,
+      "sha256": "d9290cc9ac4b467df72290bd2c1f88dce9ee9ec4973b808fe7d438618517f951"
+    },
+    {
+      "file": "search/page-0008.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzM3OQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:58+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 512048,
+      "sha256": "10a2ac8a61336467b6144bccd9830c34e15a324f404615c8c9cc184a525b1d98"
+    },
+    {
+      "file": "search/page-0009.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzU1NQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:14:59+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 459830,
+      "sha256": "b04bd5ec31bf97c0e1f008ec6640f445a0c04e770338134afe7f3fed4d2e98b2"
+    },
+    {
+      "file": "search/page-0010.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzY4MQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:01+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 357881,
+      "sha256": "b13029f76170ef7b21a23d99b4be550835b0c63935879fb9648b0df7c30740de"
+    },
+    {
+      "file": "search/page-0011.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzc5MA%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:02+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 293759,
+      "sha256": "01ce9cc54a986a38abdddc43c9e8594ffb453a8be754d5cde37d6a1ac50b0869"
+    },
+    {
+      "file": "search/page-0012.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRDQXHUo578iQM%2FCC8yMDU4NjA3L2NkbV9yZWZfY29sbGVjdGlvbl9BRUZBX2lkXzg5NQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:04+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 492079,
+      "sha256": "7f0297c8638b099d14fa42129aef53258337ba07c6965bd54c8469bfce7aa13b"
+    },
+    {
+      "file": "search/page-0013.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDFfbXNfMDMyX2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:05+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 349479,
+      "sha256": "23ef1a0460f38c8130774ab9af0bf99ac06209b8df30f94319f2580ee53a56e9"
+    },
+    {
+      "file": "search/page-0014.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDFfbXNfMTc0",
+      "retrieved_at": "2026-12-15T09:15:06+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 366925,
+      "sha256": "52104b869ac0a6a46c4918a9d062051bf63308133ecd84f35478ebab0ba81e75"
+    },
+    {
+      "file": "search/page-0015.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDJfbXNfMDg3XzA4OA%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:08+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 357922,
+      "sha256": "0188645e54165da8aec9706e421a7154e5bdf4dbddb0468a09c49d2ae69bc30d"
+    },
+    {
+      "file": "search/page-0016.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBS82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDVfZHJhXzAzMQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:09+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 347621,
+      "sha256": "a9cf3db01aa07209599ea765042c690cf9971471eab405fd6b0e2ff88a9a98b5"
+    },
+    {
+      "file": "search/page-0017.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDdfbXNfMDYx",
+      "retrieved_at": "2026-12-15T09:15:11+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 365366,
+      "sha256": "daa0ce2dd81ba7bff1f0f3f6b7ac9f5f3eec802ebdabbdfcf4a5c10827b82f6c"
+    },
+    {
+      "file": "search/page-0018.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDdfbXNfMTc5X2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:12+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 402388,
+      "sha256": "4a619dae2f1ac0f4a49a841511038a047882198900b523144b6ed8103fbdb225"
+    },
+    {
+      "file": "search/page-0019.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMTFfbXNfMDA4",
+      "retrieved_at": "2026-12-15T09:15:13+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 454960,
+      "sha256": "26b65ac0bc1aa0540e3a2c2a4b4a5ee567b9ca80aac324fc4866a08bcb3645f1"
+    },
+    {
+      "file": "search/page-0020.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMThfcGhnXzQzX2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:15+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 527968,
+      "sha256": "8ac6b84c8f0b18fe8e8892f55cc7cf430289989ed6a848130091ff2d2c45db80"
+    },
+    {
+      "file": "search/page-0021.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBy82NjUvX3Byb3ZpZGVkQ0hPX01IQ19LTUNfMDJfbXNfMTBfanBn",
+      "retrieved_at": "2026-12-15T09:15:16+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 623649,
+      "sha256": "80eea13defa48c50c0df736a2e0e1487c92ca3c7be7f627c57a397e4476ee919"
+    },
+    {
+      "file": "search/page-0022.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBy82NjUvX3Byb3ZpZGVkQ0hPX01IQ19LTUNfMDRfbXNfNDhfanBn",
+      "retrieved_at": "2026-12-15T09:15:18+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 619563,
+      "sha256": "04592003ed761fb816580d4f00af08cbd886aaf1a99fc32b33f6eda9becc7e6c"
+    },
+    {
+      "file": "search/page-0023.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FBy82NjUvX3Byb3ZpZGVkQ0hPX01IQ19LTUNfMDdfbXNfMzlfanBn",
+      "retrieved_at": "2026-12-15T09:15:19+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 614754,
+      "sha256": "2925cc33664dd3e740afc1af5650b5d58e75807e4b45c57c33785585b1252b87"
+    },
+    {
+      "file": "search/page-0024.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FCi82NjUvX3Byb3ZpZGVkQ0hPX01IQ19LTUNfMThfcGhnXzAxXzNfanBn",
+      "retrieved_at": "2026-12-15T09:15:21+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 575644,
+      "sha256": "9aeccc816f66a875d03a0a0045d4e65d499bfca6c8c048091d772b2bb5b36875"
+    },
+    {
+      "file": "search/page-0025.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19LTUNfMjNfbWFwXzMzX2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:22+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 448632,
+      "sha256": "de5268f9d2be7743678da3da4cdbd40ae1c1f67fddfc9e9c8a2cd3f14d88bffa"
+    },
+    {
+      "file": "search/page-0026.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRCQXyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19LTUNfMjNfbWFwXzEyX2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:23+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 328350,
+      "sha256": "7f6c3163d7fd0b0abb443698a1b0dfbeabb57a8d82e3b42de3010e23c6ab501c"
+    },
+    {
+      "file": "search/page-0027.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRBQnyy5YSxgQM%2FBS82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMDVfZHJhXzEwNQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:25+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 371020,
+      "sha256": "0c58528722cf778c4f84742a8e0a96f1747ca6c23a4facb0b54437d8a83b378d"
+    },
+    {
+      "file": "search/page-0028.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRBQnyy5YSxgQM%2FCC82NjUvX3Byb3ZpZGVkQ0hPX01IQ19FTUNfMTlfcGhnXzI2X2pwZw%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:26+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 428718,
+      "sha256": "1b2f8e1785b5d54e0c20d11d8cd77219fd00e9f524a769b67cd611d87e86aea2"
+    },
+    {
+      "file": "search/page-0029.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoRBQnyy5YSxgQM%2FBS82NjUvX3Byb3ZpZGVkQ0hPX01IQ19wb3NpdGlvbl9jMTQ4NQ%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:28+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 116349,
+      "sha256": "fe2f4abffeffe20ee291895fdc6e3166dbdd35322bf29f0eae7116612bb30be6"
+    },
+    {
+      "file": "search/page-0030.json",
+      "url": "https://api.europeana.eu/record/v2/search.json?query=%2A&qf=COUNTRY%3Aturkey&rows=100&profile=rich&cursor=AoQGAAAAAEJ8suWEsYEDPwQvNjY1L19wcm92aWRlZENIT19NSENfcG9zaXRpb25fYzU4NA%3D%3D",
+      "retrieved_at": "2026-12-15T09:15:29+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 102,
+      "sha256": "6a708792d89ef47041eac976a92480d134190a61408fe943c57e68c8880923c4"
+    }
+  ],
+  "total_results": 2931
+}
