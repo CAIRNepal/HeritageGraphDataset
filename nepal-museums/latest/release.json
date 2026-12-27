@@ -1,0 +1,33 @@
+{
+ "version": "v1.0.0",
+ "datePublished": "2026-12-27",
+ "release": "../releases/v1.0.0/",
+ "metadata": "../releases/v1.0.0/metadata.json",
+ "checksums": "../releases/v1.0.0/checksums.sha256",
+ "graphs": {
+  "met": {
+   "n-quads": "../releases/v1.0.0/graphs/met.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/met.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/met",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cleveland": {
+   "n-quads": "../releases/v1.0.0/graphs/cleveland.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/cleveland.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/cleveland",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "aic": {
+   "n-quads": "../releases/v1.0.0/graphs/aic.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/aic.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/aic",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "smithsonian-nmnh": {
+   "n-quads": "../releases/v1.0.0/graphs/smithsonian-nmnh.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/smithsonian-nmnh.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/smithsonian-nmnh",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ }
+}

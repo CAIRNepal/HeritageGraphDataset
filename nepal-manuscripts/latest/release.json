@@ -1,0 +1,15 @@
+{
+ "version": "v1.0.0",
+ "datePublished": "2026-12-27",
+ "release": "../releases/v1.0.0/",
+ "metadata": "../releases/v1.0.0/metadata.json",
+ "checksums": "../releases/v1.0.0/checksums.sha256",
+ "graphs": {
+  "ngmcp": {
+   "n-quads": "../releases/v1.0.0/graphs/ngmcp.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/ngmcp.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/ngmcp",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ }
+}

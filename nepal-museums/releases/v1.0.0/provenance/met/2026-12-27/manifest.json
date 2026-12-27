@@ -1,0 +1,21 @@
+{
+ "source": {
+  "id": "met",
+  "kind": "file",
+  "license": {
+   "name": "CC0 1.0"
+  }
+ },
+ "finished_at": "2026-12-26T20:29:02+00:00",
+ "files": [
+  {
+   "file": "MetObjects.csv",
+   "url": "https://github.com/metmuseum/openaccess/raw/master/MetObjects.csv",
+   "retrieved_at": "2026-12-26T20:29:02+00:00",
+   "http_status": 200,
+   "bytes": 341503313,
+   "sha256": "80a36c9f1ee744fcfa243f2a5ba01fdadad9e1525800e4496015650df1a65189",
+   "note": "341 MB, not kept; the 288 rows naming Nepal are in met_nepal_from_csv.csv"
+  }
+ ]
+}

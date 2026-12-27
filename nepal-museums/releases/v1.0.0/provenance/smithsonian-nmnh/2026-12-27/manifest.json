@@ -1,0 +1,21 @@
+{
+ "source": {
+  "id": "smithsonian-nmnh",
+  "kind": "file",
+  "license": {
+   "name": "CC0 1.0"
+  }
+ },
+ "finished_at": "2026-12-27T04:45:00+00:00",
+ "files": [
+  {
+   "file": "objects.csv",
+   "url": "https://raw.githubusercontent.com/prazg/Nepal_Heritage_Catalogue/02ff89b96dbd5681bdbe6f50265885bb3e852476/data/objects.csv",
+   "retrieved_at": "2026-12-27T04:45:00+00:00",
+   "http_status": 200,
+   "bytes": 4196892,
+   "sha256": "61fd4e2653cacb49b1119a5eb4e9fd403242fda9ce94eb4696d688e4d7cf7b93",
+   "note": "taken from a git clone at this commit; time of the clone"
+  }
+ ]
+}

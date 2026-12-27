@@ -16,6 +16,10 @@ the pipeline that builds it, and the checks that measure its conformance.
 > ontology 2.0.0), is in [`turkey/`](turkey/README.md), with its own releases, licences per graph and provenance
 > manifests. Everything else in this README is about the Nepal graph.
 
+> **Nepal, more sources.** Two datasets mapped to ontology 2.0.0 have their own releases in the same layout:
+> [`nepal-manuscripts/`](nepal-manuscripts/README.md) (15,832 catalogue entries for manuscripts, University of Hamburg) and
+> [`nepal-museums/`](nepal-museums/README.md) (843 objects in four museums). They are not part of the Nepal graph described below.
+
 ---
 
 ## Contents
