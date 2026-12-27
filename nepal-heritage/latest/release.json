@@ -166,6 +166,138 @@
    "turtle": "../releases/v1.0.0/graphs/crossref-works.ttl.gz",
    "namedGraph": "https://w3id.org/heritagegraph/imported/np/crossref-works",
    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "bibliography": {
+   "n-quads": "../releases/v1.0.0/graphs/bibliography.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/bibliography.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/bibliography",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "rindfleisch": {
+   "n-quads": "../releases/v1.0.0/graphs/rindfleisch.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/rindfleisch.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/rindfleisch",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "heidelberg-share-alike": {
+   "n-quads": "../releases/v1.0.0/graphs/heidelberg-share-alike.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/heidelberg-share-alike.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/heidelberg-share-alike",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "heidelberg-citations": {
+   "n-quads": "../releases/v1.0.0/graphs/heidelberg-citations.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/heidelberg-citations.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/heidelberg-citations",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "documenta-nepalica": {
+   "n-quads": "../releases/v1.0.0/graphs/documenta-nepalica.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/documenta-nepalica.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/documenta-nepalica",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "cited-regmi": {
+   "n-quads": "../releases/v1.0.0/graphs/cited-regmi.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/cited-regmi.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/cited-regmi",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "cited-open-books": {
+   "n-quads": "../releases/v1.0.0/graphs/cited-open-books.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/cited-open-books.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/cited-open-books",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "old-books": {
+   "n-quads": "../releases/v1.0.0/graphs/old-books.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/old-books.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/old-books",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "zenodo": {
+   "n-quads": "../releases/v1.0.0/graphs/zenodo.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/zenodo.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/zenodo",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "osm": {
+   "n-quads": "../releases/v1.0.0/graphs/osm.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/osm.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/osm",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "nlh-osm": {
+   "n-quads": "../releases/v1.0.0/graphs/nlh-osm.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/nlh-osm.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-osm",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "wlm": {
+   "n-quads": "../releases/v1.0.0/graphs/wlm.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/wlm.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/wlm",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nlh-monument-lists": {
+   "n-quads": "../releases/v1.0.0/graphs/nlh-monument-lists.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/nlh-monument-lists.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-monument-lists",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "guthi-sansthan": {
+   "n-quads": "../releases/v1.0.0/graphs/guthi-sansthan.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/guthi-sansthan.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/guthi-sansthan",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "nlh-wikidata": {
+   "n-quads": "../releases/v1.0.0/graphs/nlh-wikidata.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/nlh-wikidata.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-wikidata",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "nlh-unesco": {
+   "n-quads": "../releases/v1.0.0/graphs/nlh-unesco.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/nlh-unesco.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-unesco",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0/igo/"
+  },
+  "nlh": {
+   "n-quads": "../releases/v1.0.0/graphs/nlh.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/nlh.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh",
+   "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "wikipedia-links": {
+   "n-quads": "../releases/v1.0.0/graphs/wikipedia-links.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/wikipedia-links.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/wikipedia-links",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "commons-inscription-photos": {
+   "n-quads": "../releases/v1.0.0/graphs/commons-inscription-photos.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/commons-inscription-photos.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/commons-inscription-photos",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "newar-manuscript-scans": {
+   "n-quads": "../releases/v1.0.0/graphs/newar-manuscript-scans.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/newar-manuscript-scans.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/newar-manuscript-scans",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "commons-categories-wikipedia": {
+   "n-quads": "../releases/v1.0.0/graphs/commons-categories-wikipedia.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/commons-categories-wikipedia.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/commons-categories-wikipedia",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "commons-categories-osm": {
+   "n-quads": "../releases/v1.0.0/graphs/commons-categories-osm.nq.gz",
+   "turtle": "../releases/v1.0.0/graphs/commons-categories-osm.ttl.gz",
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/commons-categories-osm",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/"
   }
  }
 }

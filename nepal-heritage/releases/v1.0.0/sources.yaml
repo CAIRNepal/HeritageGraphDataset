@@ -83,3 +83,69 @@ sources:
   - id: crossref-works
     title: "Works registered with Crossref"
     license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: bibliography
+    title: "Bibliography of studies on Nepal's heritage"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: rindfleisch
+    title: "Deeds and documents, Heidelberg University Library catalogue"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: heidelberg-share-alike
+    title: "Heidelberg publications under a share-alike licence"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: heidelberg-citations
+    title: "Heidelberg publications, citations"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: documenta-nepalica
+    title: "Documenta Nepalica, Heidelberg Academy of Sciences and Humanities"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: cited-regmi
+    title: "Documents cited in the Regmi Research Series"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: cited-open-books
+    title: "Documents cited in open-access books of Heidelberg University Publishing"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: old-books
+    title: "Books on Nepal printed before 1929"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: zenodo
+    title: "Deposits on Zenodo"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: osm
+    title: "OpenStreetMap, places of worship"
+    license: {name: "ODbL 1.0, © OpenStreetMap contributors", url: "https://opendatacommons.org/licenses/odbl/1-0/"}
+  - id: nlh-osm
+    title: "OpenStreetMap, water places and historic places, collected by Nepal Living Heritage"
+    license: {name: "ODbL 1.0, © OpenStreetMap contributors", url: "https://opendatacommons.org/licenses/odbl/1-0/"}
+  - id: wlm
+    title: "Lists of monuments in Nepal, English Wikipedia"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: nlh-monument-lists
+    title: "Kinds given to entries of the monument lists, Nepal Living Heritage"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: guthi-sansthan
+    title: "List of guthis of the Guthi Sansthan, Newar Wikipedia"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: nlh-wikidata
+    title: "Wikidata, collected by Nepal Living Heritage"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: nlh-unesco
+    title: "UNESCO World Heritage Centre open data"
+    license: {name: "CC BY-SA 3.0 IGO", url: "https://creativecommons.org/licenses/by-sa/3.0/igo/"}
+  - id: nlh
+    title: "Curated tables of Nepal Living Heritage"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: wikipedia-links
+    title: "Wikipedia articles about recorded places"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: commons-inscription-photos
+    title: "Photographs of inscriptions, Wikimedia Commons; licence and author on each record"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: newar-manuscript-scans
+    title: "Scans of Newar manuscripts, Wikimedia Commons"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: commons-categories-wikipedia
+    title: "Wikimedia Commons categories, through Wikipedia"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: commons-categories-osm
+    title: "Wikimedia Commons categories, through OpenStreetMap"
+    license: {name: "ODbL 1.0, © OpenStreetMap contributors", url: "https://opendatacommons.org/licenses/odbl/1-0/"}

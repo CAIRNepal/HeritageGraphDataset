@@ -1,14 +1,16 @@
 # HeritageGraph Nepal Heritage
 
-Nepal's living heritage, inscriptions, archives, museum objects and references, mapped to the [HeritageGraph ontology](https://w3id.org/heritagegraph/) 2.0.0 (CIDOC-CRM). Release **v1.0.0**: 27 named graphs, 45,587 quads. The layout is that of [`turkey/`](../turkey/README.md).
+Nepal's living heritage, places, inscriptions, archives, museum objects and references, mapped to the [HeritageGraph ontology](https://w3id.org/heritagegraph/) 2.0.0 (CIDOC-CRM). Release **v1.0.0**: 49 named graphs, 314,326 quads. The layout is that of [`turkey/`](../turkey/README.md).
 
 | Group | Graphs | Content | Quads |
 |---|---|---|---|
 | Living heritage | 8 | 847 sourced statements | 18,940 |
 | Inscriptions and archives | 6 | 522 sourced statements and 613 records | 20,034 |
 | Museum objects | 8 | 118 records | 4,430 |
-| References | 5 | 109 records | 2,183 |
-| **Total** | **27** | | **45,587** |
+| References | 14 | 5,021 records | 109,675 |
+| Places and monuments | 9 | 10,958 records | 160,406 |
+| Photographs and scans | 4 | 29 photographs, 7 scans, 11 category links | 841 |
+| **Total** | **49** | | **314,326** |
 
 Graph names: `https://w3id.org/heritagegraph/imported/np/<graph>`. The files are `releases/v1.0.0/graphs/<graph>.nq.gz` (N-Quads) and `.ttl.gz` (Turtle).
 
@@ -60,8 +62,40 @@ Each graph has one licence, so share-alike data (CC BY-SA, ODbL) can be used or 
 | `nepjol-other` | Articles in Nepal Journals Online with an open licence | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 295 |
 | `open-articles` | Open-access articles | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 237 |
 | `open-books` | Open-access book | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 46 |
-| `newar-wikisource` | Newar Wikisource | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1,163 |
+| `newar-wikisource` | Newar Wikisource | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 1,145 |
 | `crossref-works` | Works registered with Crossref | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 442 |
+| `bibliography` | Bibliography of studies on Nepal's heritage | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 56,156 |
+| `rindfleisch` | Deeds and documents, Heidelberg University Library catalogue | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 26,507 |
+| `heidelberg-share-alike` | Heidelberg publications under a share-alike licence | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 9,224 |
+| `heidelberg-citations` | Heidelberg publications, citations | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 4,300 |
+| `documenta-nepalica` | Documenta Nepalica, Heidelberg Academy of Sciences and Humanities | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 4,979 |
+| `cited-regmi` | Documents cited in the Regmi Research Series | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 2,614 |
+| `cited-open-books` | Documents cited in open-access books of Heidelberg University Publishing | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 2,040 |
+| `old-books` | Books on Nepal printed before 1929 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 912 |
+| `zenodo` | Deposits on Zenodo | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 778 |
+
+### Places and monuments
+
+| Graph | Source | Licence | Quads |
+|---|---|---|---|
+| `osm` | OpenStreetMap, places of worship | [ODbL 1.0, © OpenStreetMap contributors](https://opendatacommons.org/licenses/odbl/1-0/) | 122,520 |
+| `nlh-osm` | OpenStreetMap, water places and historic places, collected by Nepal Living Heritage | [ODbL 1.0, © OpenStreetMap contributors](https://opendatacommons.org/licenses/odbl/1-0/) | 9,466 |
+| `wlm` | Lists of monuments in Nepal, English Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 13,603 |
+| `nlh-monument-lists` | Kinds given to entries of the monument lists, Nepal Living Heritage | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 7,967 |
+| `guthi-sansthan` | List of guthis of the Guthi Sansthan, Newar Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 2,877 |
+| `nlh-wikidata` | Wikidata, collected by Nepal Living Heritage | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 2,317 |
+| `nlh-unesco` | UNESCO World Heritage Centre open data | [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/) | 89 |
+| `nlh` | Curated tables of Nepal Living Heritage | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 1,256 |
+| `wikipedia-links` | Wikipedia articles about recorded places | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 311 |
+
+### Photographs and scans
+
+| Graph | Source | Licence | Quads |
+|---|---|---|---|
+| `commons-inscription-photos` | Photographs of inscriptions, Wikimedia Commons; licence and author on each record | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 617 |
+| `newar-manuscript-scans` | Scans of Newar manuscripts, Wikimedia Commons | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 166 |
+| `commons-categories-wikipedia` | Wikimedia Commons categories, through Wikipedia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | 38 |
+| `commons-categories-osm` | Wikimedia Commons categories, through OpenStreetMap | [ODbL 1.0, © OpenStreetMap contributors](https://opendatacommons.org/licenses/odbl/1-0/) | 20 |
 
 ## Mapping pipeline
 
@@ -83,9 +117,12 @@ kept side by side. After the build, an independent review compares samples with 
 
 ## Left out
 
-- Sources whose holders have not given permission, among them the National Archives, the National Library, NepJOL records without an open licence, the Law Commission, the British Library, Internet Archive items and Supreme Court judgments.
+- Documents about children.
+- Sources whose holders have not given permission, among them the National Archives, the National Library, NepJOL records without an open licence, the Law Commission, the British Library, Internet Archive items, full editions of documents that name private people, and Supreme Court judgments.
 - Names of private people. Managers, priests, donors and holders in deeds of the 18th century and later are "name withheld", with their office.
 - Rows with low confidence, or known only from a search summary.
+- Family shrines, small or unguarded shrines, statues, caves and archaeological sites, to protect them. The lists they come from are public, so a comparison can show that an entry is missing.
+- Places without a name.
 
 ## Validation
 

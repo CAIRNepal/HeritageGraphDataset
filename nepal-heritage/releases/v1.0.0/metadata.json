@@ -4,7 +4,7 @@
  "name": "HeritageGraph Nepal Heritage",
  "identifier": "https://w3id.org/heritagegraph/dataset/nepal-heritage/v1.0.0",
  "version": "v1.0.0",
- "description": "Nepal's living heritage, inscriptions, archives, museum objects and references, mapped to the HeritageGraph ontology 2.0.0 (CIDOC-CRM).",
+ "description": "Nepal's living heritage, places, inscriptions, archives, museum objects and references, mapped to the HeritageGraph ontology 2.0.0 (CIDOC-CRM).",
  "publisher": {
   "@type": "Organization",
   "name": "CAIR-Nepal (Center for Artificial Intelligence Research Nepal)",
@@ -14,9 +14,9 @@
  "datePublished": "2026-12-27",
  "conformsTo": "https://w3id.org/heritagegraph/ontology/2.0.0",
  "statistics": {
-  "quads": 45587,
-  "distinctTriples": 45222,
-  "graphs": 27
+  "quads": 314326,
+  "distinctTriples": 313093,
+  "graphs": 49
  },
  "distribution": [
   {
@@ -510,7 +510,7 @@
    "namedGraph": "https://w3id.org/heritagegraph/imported/np/newar-wikisource",
    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
    "licenseName": "CC BY-SA 4.0",
-   "quads": 1163,
+   "quads": 1145,
    "description": "Newar Wikisource"
   },
   {
@@ -531,6 +531,424 @@
    "licenseName": "CC BY 4.0",
    "quads": 442,
    "description": "Works registered with Crossref"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "bibliography",
+   "contentUrl": "graphs/bibliography.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/bibliography.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/bibliography",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 56156,
+   "description": "Bibliography of studies on Nepal's heritage"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "rindfleisch",
+   "contentUrl": "graphs/rindfleisch.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/rindfleisch.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/rindfleisch",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 26507,
+   "description": "Deeds and documents, Heidelberg University Library catalogue"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "heidelberg-share-alike",
+   "contentUrl": "graphs/heidelberg-share-alike.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/heidelberg-share-alike.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/heidelberg-share-alike",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 9224,
+   "description": "Heidelberg publications under a share-alike licence"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "heidelberg-citations",
+   "contentUrl": "graphs/heidelberg-citations.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/heidelberg-citations.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/heidelberg-citations",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 4300,
+   "description": "Heidelberg publications, citations"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "documenta-nepalica",
+   "contentUrl": "graphs/documenta-nepalica.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/documenta-nepalica.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/documenta-nepalica",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 4979,
+   "description": "Documenta Nepalica, Heidelberg Academy of Sciences and Humanities"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "cited-regmi",
+   "contentUrl": "graphs/cited-regmi.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/cited-regmi.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/cited-regmi",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 2614,
+   "description": "Documents cited in the Regmi Research Series"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "cited-open-books",
+   "contentUrl": "graphs/cited-open-books.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/cited-open-books.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/cited-open-books",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 2040,
+   "description": "Documents cited in open-access books of Heidelberg University Publishing"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "old-books",
+   "contentUrl": "graphs/old-books.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/old-books.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/old-books",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 912,
+   "description": "Books on Nepal printed before 1929"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "zenodo",
+   "contentUrl": "graphs/zenodo.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/zenodo.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/zenodo",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 778,
+   "description": "Deposits on Zenodo"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "osm",
+   "contentUrl": "graphs/osm.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/osm.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/osm",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "licenseName": "ODbL 1.0, © OpenStreetMap contributors",
+   "quads": 122520,
+   "description": "OpenStreetMap, places of worship"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "nlh-osm",
+   "contentUrl": "graphs/nlh-osm.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/nlh-osm.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-osm",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "licenseName": "ODbL 1.0, © OpenStreetMap contributors",
+   "quads": 9466,
+   "description": "OpenStreetMap, water places and historic places, collected by Nepal Living Heritage"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "wlm",
+   "contentUrl": "graphs/wlm.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/wlm.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/wlm",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 13603,
+   "description": "Lists of monuments in Nepal, English Wikipedia"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "nlh-monument-lists",
+   "contentUrl": "graphs/nlh-monument-lists.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/nlh-monument-lists.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-monument-lists",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 7967,
+   "description": "Kinds given to entries of the monument lists, Nepal Living Heritage"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "guthi-sansthan",
+   "contentUrl": "graphs/guthi-sansthan.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/guthi-sansthan.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/guthi-sansthan",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 2877,
+   "description": "List of guthis of the Guthi Sansthan, Newar Wikipedia"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "nlh-wikidata",
+   "contentUrl": "graphs/nlh-wikidata.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/nlh-wikidata.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-wikidata",
+   "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "licenseName": "CC0 1.0",
+   "quads": 2317,
+   "description": "Wikidata, collected by Nepal Living Heritage"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "nlh-unesco",
+   "contentUrl": "graphs/nlh-unesco.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/nlh-unesco.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh-unesco",
+   "license": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+   "licenseName": "CC BY-SA 3.0 IGO",
+   "quads": 89,
+   "description": "UNESCO World Heritage Centre open data"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "nlh",
+   "contentUrl": "graphs/nlh.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/nlh.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/nlh",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 1256,
+   "description": "Curated tables of Nepal Living Heritage"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "wikipedia-links",
+   "contentUrl": "graphs/wikipedia-links.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/wikipedia-links.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/wikipedia-links",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 311,
+   "description": "Wikipedia articles about recorded places"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "commons-inscription-photos",
+   "contentUrl": "graphs/commons-inscription-photos.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/commons-inscription-photos.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/commons-inscription-photos",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 617,
+   "description": "Photographs of inscriptions, Wikimedia Commons; licence and author on each record"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "newar-manuscript-scans",
+   "contentUrl": "graphs/newar-manuscript-scans.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/newar-manuscript-scans.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/newar-manuscript-scans",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 166,
+   "description": "Scans of Newar manuscripts, Wikimedia Commons"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "commons-categories-wikipedia",
+   "contentUrl": "graphs/commons-categories-wikipedia.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/commons-categories-wikipedia.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/commons-categories-wikipedia",
+   "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "licenseName": "CC BY-SA 4.0",
+   "quads": 38,
+   "description": "Wikimedia Commons categories, through Wikipedia"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "commons-categories-osm",
+   "contentUrl": "graphs/commons-categories-osm.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/commons-categories-osm.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/commons-categories-osm",
+   "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "licenseName": "ODbL 1.0, © OpenStreetMap contributors",
+   "quads": 20,
+   "description": "Wikimedia Commons categories, through OpenStreetMap"
   }
  ]
 }

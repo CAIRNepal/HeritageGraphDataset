@@ -19,7 +19,7 @@ the pipeline that builds it, and the checks that measure its conformance.
 > **Nepal, more sources.** Three datasets mapped to ontology 2.0.0 have their own releases in the same layout:
 > [`nepal-manuscripts/`](nepal-manuscripts/README.md) (15,832 catalogue entries for manuscripts, University of Hamburg),
 > [`nepal-museums/`](nepal-museums/README.md) (843 objects in four museums) and
-> [`nepal-heritage/`](nepal-heritage/README.md) (living heritage, inscriptions, archives and references, one graph per source). They are not part of the Nepal graph described below.
+> [`nepal-heritage/`](nepal-heritage/README.md) (living heritage, places, inscriptions, archives and references, one graph per source). They are not part of the Nepal graph described below.
 
 ---
 
