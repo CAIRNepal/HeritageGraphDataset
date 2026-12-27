@@ -13,7 +13,7 @@
  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
  "licenseNote": "CC0 1.0, as the four sources.",
  "datePublished": "2026-12-27",
- "dateModified": "2026-12-27T05:40:22Z",
+ "dateModified": "2026-12-27T06:21:28Z",
  "inLanguage": [
   "en"
  ],
@@ -34,23 +34,23 @@
  "conformsTo": "https://w3id.org/heritagegraph/ontology/2.0.0",
  "releaseNotes": "First release.",
  "statistics": {
-  "quads": 26856,
+  "quads": 26013,
   "records": 843,
   "graphs": {
    "met": {
-    "quads": 10253,
+    "quads": 9989,
     "records": 264
    },
    "cleveland": {
-    "quads": 3043,
+    "quads": 2962,
     "records": 81
    },
    "aic": {
-    "quads": 2933,
+    "quads": 2855,
     "records": 78
    },
    "smithsonian-nmnh": {
-    "quads": 10627,
+    "quads": 10207,
     "records": 420
    }
   }
@@ -78,7 +78,7 @@
    "namedGraph": "https://w3id.org/heritagegraph/imported/np/met",
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "licenseName": "CC BY 4.0",
-   "quads": 10253,
+   "quads": 9989,
    "records": 264,
    "description": "Metropolitan Museum of Art Open Access, objects from Nepal",
    "isBasedOn": [
@@ -102,7 +102,7 @@
    "namedGraph": "https://w3id.org/heritagegraph/imported/np/cleveland",
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "licenseName": "CC BY 4.0",
-   "quads": 3043,
+   "quads": 2962,
    "records": 81,
    "description": "Cleveland Museum of Art, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)",
    "isBasedOn": [
@@ -126,7 +126,7 @@
    "namedGraph": "https://w3id.org/heritagegraph/imported/np/aic",
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "licenseName": "CC BY 4.0",
-   "quads": 2933,
+   "quads": 2855,
    "records": 78,
    "description": "Art Institute of Chicago, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)",
    "isBasedOn": [
@@ -150,7 +150,7 @@
    "namedGraph": "https://w3id.org/heritagegraph/imported/np/smithsonian-nmnh",
    "license": "https://creativecommons.org/licenses/by/4.0/",
    "licenseName": "CC BY 4.0",
-   "quads": 10627,
+   "quads": 10207,
    "records": 420,
    "description": "Smithsonian National Museum of Natural History, Anthropology, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)",
    "isBasedOn": [

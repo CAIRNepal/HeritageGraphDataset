@@ -1,7 +1,7 @@
 # HeritageGraph Nepal Museum Objects
 
 Objects from Nepal in four museums in the United States, mapped to the [HeritageGraph ontology](https://w3id.org/heritagegraph/)
-2.0.0 (CIDOC-CRM). Release **v1.0.0**: 843 records, 26,856 quads. The layout and conventions are those of
+2.0.0 (CIDOC-CRM). Release **v1.0.0**: 843 records, 26,013 quads. The layout and conventions are those of
 [`turkey/`](../turkey/README.md).
 
 | Graph | Museum | Records |
@@ -32,6 +32,7 @@ museums' open data by the [Nepal Heritage Catalogue](https://github.com/prazg/Ne
 - 378 pages and covers of one Cleveland manuscript (1938.301), which is a single record here.
 - 22 natural specimens, 20 modern photographs or prints, 9 objects whose link to Nepal is only a mention in the notes, and 9 from elsewhere.
 - 6 objects at the Art Institute of Chicago with a recorded return claim, until it is decided how to describe the claims.
+- The museums' credit lines, which often name private donors. Each museum's page gives them.
 
 ## Validation
 
