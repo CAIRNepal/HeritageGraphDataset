@@ -1,0 +1,151 @@
+namespaces:
+  data: https://w3id.org/heritagegraph/
+  graphs: https://w3id.org/heritagegraph/imported/np/
+sources:
+  - id: kumari
+    title: "Kumari tenures and offices, from published studies and newspaper reports"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: guthi
+    title: "Guthis and their duties, from published studies and newspaper reports"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: guthi-cases
+    title: "Guthi cases, from Documenta Nepalica editions (Heidelberg Academy of Sciences and Humanities) and the Regmi Research Series"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: guthi-groups
+    title: "Source rows that describe several guthis together"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: guthi-law
+    title: "Timeline of guthi law, from published laws and studies"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: endowments
+    title: "Endowments described in the Regmi Research Series"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: festivals
+    title: "Festivals, roles and dated events, from published studies and newspaper reports"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: syncretism
+    title: "Shared or disputed worship, from published studies"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: inscriptions
+    title: "Inscriptions, from openly licensed tables"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: inscriptions-by-sa
+    title: "Inscriptions, from share-alike sources"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: siddham-epidoc
+    title: "Siddham project, inscriptions of Nepal (ed. D. Balogh), Zenodo"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: nepal-inscriptions-index
+    title: "Nepal inscriptions index by A. Bollard and S. Biondo, Zenodo"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: inscription-books
+    title: "References to books of inscriptions"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: smithsonian-archives
+    title: "Film, photograph and sound collections, Smithsonian Institution"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: rijksmuseum
+    title: "Rijksmuseum"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: mia
+    title: "Minneapolis Institute of Art"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: joconde
+    title: "French museums, Joconde database, Ministère de la Culture"
+    license: {name: "Licence Ouverte 2.0 (Etalab)", url: "https://www.etalab.gouv.fr/licence-ouverte-open-licence"}
+  - id: wikidata-museums
+    title: "Museum objects described in Wikidata"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: smithsonian-nmaa
+    title: "Smithsonian National Museum of Asian Art"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: smithsonian-nmaa-archives
+    title: "Archives of the National Museum of Asian Art"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: smithsonian-hsfa
+    title: "Smithsonian Human Studies Film Archives"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: smithsonian-folklife
+    title: "Ralph Rinzler Folklife Archives"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: nepjol-other
+    title: "Articles in Nepal Journals Online with an open licence"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: open-articles
+    title: "Open-access articles"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: open-books
+    title: "Open-access book"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: newar-wikisource
+    title: "Newar Wikisource"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: crossref-works
+    title: "Works registered with Crossref"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: bibliography
+    title: "Bibliography of studies on Nepal's heritage"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: rindfleisch
+    title: "Deeds and documents, Heidelberg University Library catalogue"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: heidelberg-share-alike
+    title: "Heidelberg publications under a share-alike licence"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: heidelberg-citations
+    title: "Heidelberg publications, citations"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: documenta-nepalica
+    title: "Documenta Nepalica, Heidelberg Academy of Sciences and Humanities"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: cited-regmi
+    title: "Documents cited in the Regmi Research Series"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: cited-open-books
+    title: "Documents cited in open-access books of Heidelberg University Publishing"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: old-books
+    title: "Books on Nepal printed before 1929"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: zenodo
+    title: "Deposits on Zenodo"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: osm
+    title: "OpenStreetMap, places of worship"
+    license: {name: "ODbL 1.0, © OpenStreetMap contributors", url: "https://opendatacommons.org/licenses/odbl/1-0/"}
+  - id: nlh-osm
+    title: "OpenStreetMap, water places and historic places, collected by Nepal Living Heritage"
+    license: {name: "ODbL 1.0, © OpenStreetMap contributors", url: "https://opendatacommons.org/licenses/odbl/1-0/"}
+  - id: wlm
+    title: "Lists of monuments in Nepal, English Wikipedia"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: nlh-monument-lists
+    title: "Kinds given to entries of the monument lists, Nepal Living Heritage"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: guthi-sansthan
+    title: "List of guthis of the Guthi Sansthan, Newar Wikipedia"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: nlh-wikidata
+    title: "Wikidata, collected by Nepal Living Heritage"
+    license: {name: "CC0 1.0", url: "https://creativecommons.org/publicdomain/zero/1.0/"}
+  - id: nlh-unesco
+    title: "UNESCO World Heritage Centre open data"
+    license: {name: "CC BY-SA 3.0 IGO", url: "https://creativecommons.org/licenses/by-sa/3.0/igo/"}
+  - id: nlh
+    title: "Curated tables of Nepal Living Heritage"
+    license: {name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/"}
+  - id: wikipedia-links
+    title: "Wikipedia articles about recorded places"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: commons-inscription-photos
+    title: "Photographs of inscriptions, Wikimedia Commons; licence and author on each record"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: newar-manuscript-scans
+    title: "Scans of Newar manuscripts, Wikimedia Commons"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: commons-categories-wikipedia
+    title: "Wikimedia Commons categories, through Wikipedia"
+    license: {name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/"}
+  - id: commons-categories-osm
+    title: "Wikimedia Commons categories, through OpenStreetMap"
+    license: {name: "ODbL 1.0, © OpenStreetMap contributors", url: "https://opendatacommons.org/licenses/odbl/1-0/"}

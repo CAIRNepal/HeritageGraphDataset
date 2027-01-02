@@ -1,0 +1,51 @@
+# Sources of the HeritageGraph Nepal manuscripts and Nepal museum objects datasets. Same format as the Türkiye sources.yaml.
+namespaces:
+  data: https://w3id.org/heritagegraph/np/                 # records, places, sources: <data><source>/<local-id>
+  graphs: https://w3id.org/heritagegraph/imported/np/      # named graphs: <graphs><source>
+
+release:
+  license:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+
+sources:
+  - id: ngmcp
+    title: Descriptive Catalogue of the Nepalese-German Manuscript Cataloguing Project (NGMCP), archived wiki pages
+    publisher: University of Hamburg
+    kind: file
+    landing: https://doi.org/10.25592/uhhfdm.22318
+    license:
+      name: CC BY 4.0
+      url: https://creativecommons.org/licenses/by/4.0/
+  - id: met
+    title: Metropolitan Museum of Art Open Access, objects from Nepal
+    publisher: The Metropolitan Museum of Art
+    kind: file
+    landing: https://github.com/metmuseum/openaccess
+    license:
+      name: CC0 1.0
+      url: https://creativecommons.org/publicdomain/zero/1.0/
+  - id: cleveland
+    title: Cleveland Museum of Art, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)
+    publisher: Nepal Heritage Catalogue
+    kind: file
+    landing: https://github.com/prazg/Nepal_Heritage_Catalogue
+    license:
+      name: CC0 1.0
+      url: https://creativecommons.org/publicdomain/zero/1.0/
+  - id: aic
+    title: Art Institute of Chicago, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)
+    publisher: Nepal Heritage Catalogue
+    kind: file
+    landing: https://github.com/prazg/Nepal_Heritage_Catalogue
+    license:
+      name: CC0 1.0
+      url: https://creativecommons.org/publicdomain/zero/1.0/
+  - id: smithsonian-nmnh
+    title: Smithsonian National Museum of Natural History, Anthropology, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)
+    publisher: Nepal Heritage Catalogue
+    kind: file
+    landing: https://github.com/prazg/Nepal_Heritage_Catalogue
+    license:
+      name: CC0 1.0
+      url: https://creativecommons.org/publicdomain/zero/1.0/

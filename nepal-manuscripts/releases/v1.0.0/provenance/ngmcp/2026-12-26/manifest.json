@@ -1,0 +1,22 @@
+{
+  "source": {
+    "id": "ngmcp",
+    "title": "Descriptive Catalogue of the Nepalese-German Manuscript Cataloguing Project (NGMCP), archived wiki pages",
+    "publisher": "University of Hamburg",
+    "kind": "file",
+    "landing": "https://doi.org/10.25592/uhhfdm.22318",
+    "license": {"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"}
+  },
+  "finished_at": "2026-12-26T20:12:24+00:00",
+  "files": [
+    {
+      "file": "ngmcp.zip",
+      "url": "https://www.fdr.uni-hamburg.de/record/22318/files/ngmcp.zip?download=1",
+      "retrieved_at": "2026-12-26T20:12:24+00:00",
+      "http_status": 200,
+      "bytes": 53445168,
+      "sha256": "714ee2418ee8ef9931185b1bd8728c905e901f9216a6bc7970233f524f6e1693",
+      "note": "HTML pages of the project's wiki, one per catalogue entry; read by scripts/extract.py"
+    }
+  ]
+}

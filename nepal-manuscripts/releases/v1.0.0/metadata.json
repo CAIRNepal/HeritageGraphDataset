@@ -1,0 +1,81 @@
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "HeritageGraph Nepal Manuscripts",
+ "identifier": "https://w3id.org/heritagegraph/dataset/nepal-manuscripts/v1.0.0",
+ "version": "v1.0.0",
+ "description": "Manuscripts of Nepal described in the catalogue of the Nepalese-German Manuscript Cataloguing Project (NGMCP, University of Hamburg, doi:10.25592/uhhfdm.22318), mapped to the CAIR-Nepal HeritageGraph ontology 2.0.0 (CIDOC-CRM). One record per catalogue entry; every record cites its entry with the microfilm reel number, and the harvested file with its URL, SHA-256, retrieval time, publisher and licence.",
+ "publisher": {
+  "@type": "Organization",
+  "name": "CAIR-Nepal (Center for Artificial Intelligence Research Nepal)",
+  "url": "https://cairnepal.org"
+ },
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "licenseNote": "CC BY 4.0, as the source. Attribution: NGMCP, University of Hamburg.",
+ "datePublished": "2026-12-27",
+ "dateModified": "2026-12-27T05:40:22Z",
+ "inLanguage": [
+  "en",
+  "sa"
+ ],
+ "keywords": [
+  "Cultural Heritage",
+  "Nepal",
+  "Knowledge Graph",
+  "Linked Open Data",
+  "CIDOC-CRM",
+  "HeritageGraph",
+  "Manuscripts",
+  "NGMCP",
+  "NGMPP"
+ ],
+ "spatialCoverage": {
+  "@type": "Place",
+  "name": "Nepal",
+  "sameAs": "http://www.wikidata.org/entity/Q837"
+ },
+ "conformsTo": "https://w3id.org/heritagegraph/ontology/2.0.0",
+ "releaseNotes": "First release.",
+ "statistics": {
+  "quads": 709989,
+  "records": 15832,
+  "graphs": {
+   "ngmcp": {
+    "quads": 709989,
+    "records": 15832
+   }
+  }
+ },
+ "namespaces": {
+  "data": "https://w3id.org/heritagegraph/np/",
+  "graphs": "https://w3id.org/heritagegraph/imported/np/",
+  "hg": "https://w3id.org/heritagegraph/",
+  "crm": "http://www.cidoc-crm.org/cidoc-crm/"
+ },
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "name": "ngmcp",
+   "contentUrl": "graphs/ngmcp.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/ngmcp.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/ngmcp",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 709989,
+   "records": 15832,
+   "description": "Descriptive Catalogue of the Nepalese-German Manuscript Cataloguing Project (NGMCP), archived wiki pages",
+   "isBasedOn": [
+    "https://doi.org/10.25592/uhhfdm.22318"
+   ],
+   "sourceLicense": "CC BY 4.0"
+  }
+ ]
+}

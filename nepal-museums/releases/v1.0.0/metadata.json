@@ -1,0 +1,162 @@
+{
+ "@context": "https://schema.org",
+ "@type": "Dataset",
+ "name": "HeritageGraph Nepal Museum Objects",
+ "identifier": "https://w3id.org/heritagegraph/dataset/nepal-museums/v1.0.0",
+ "version": "v1.0.0",
+ "description": "Objects from Nepal in four museums in the United States that publish their catalogue data under CC0, mapped to the CAIR-Nepal HeritageGraph ontology 2.0.0 (CIDOC-CRM). One named graph per museum; every record cites the museum's own page and the harvested file.",
+ "publisher": {
+  "@type": "Organization",
+  "name": "CAIR-Nepal (Center for Artificial Intelligence Research Nepal)",
+  "url": "https://cairnepal.org"
+ },
+ "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "licenseNote": "CC0 1.0, as the four sources.",
+ "datePublished": "2026-12-27",
+ "dateModified": "2026-12-27T06:21:28Z",
+ "inLanguage": [
+  "en"
+ ],
+ "keywords": [
+  "Cultural Heritage",
+  "Nepal",
+  "Knowledge Graph",
+  "Linked Open Data",
+  "CIDOC-CRM",
+  "HeritageGraph",
+  "Museum objects"
+ ],
+ "spatialCoverage": {
+  "@type": "Place",
+  "name": "Nepal",
+  "sameAs": "http://www.wikidata.org/entity/Q837"
+ },
+ "conformsTo": "https://w3id.org/heritagegraph/ontology/2.0.0",
+ "releaseNotes": "First release.",
+ "statistics": {
+  "quads": 26013,
+  "records": 843,
+  "graphs": {
+   "met": {
+    "quads": 9989,
+    "records": 264
+   },
+   "cleveland": {
+    "quads": 2962,
+    "records": 81
+   },
+   "aic": {
+    "quads": 2855,
+    "records": 78
+   },
+   "smithsonian-nmnh": {
+    "quads": 10207,
+    "records": 420
+   }
+  }
+ },
+ "namespaces": {
+  "data": "https://w3id.org/heritagegraph/np/",
+  "graphs": "https://w3id.org/heritagegraph/imported/np/",
+  "hg": "https://w3id.org/heritagegraph/",
+  "crm": "http://www.cidoc-crm.org/cidoc-crm/"
+ },
+ "distribution": [
+  {
+   "@type": "DataDownload",
+   "name": "met",
+   "contentUrl": "graphs/met.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/met.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/met",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 9989,
+   "records": 264,
+   "description": "Metropolitan Museum of Art Open Access, objects from Nepal",
+   "isBasedOn": [
+    "https://github.com/metmuseum/openaccess"
+   ],
+   "sourceLicense": "CC0 1.0"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "cleveland",
+   "contentUrl": "graphs/cleveland.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/cleveland.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/cleveland",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 2962,
+   "records": 81,
+   "description": "Cleveland Museum of Art, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)",
+   "isBasedOn": [
+    "https://github.com/prazg/Nepal_Heritage_Catalogue"
+   ],
+   "sourceLicense": "CC0 1.0"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "aic",
+   "contentUrl": "graphs/aic.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/aic.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/aic",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 2855,
+   "records": 78,
+   "description": "Art Institute of Chicago, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)",
+   "isBasedOn": [
+    "https://github.com/prazg/Nepal_Heritage_Catalogue"
+   ],
+   "sourceLicense": "CC0 1.0"
+  },
+  {
+   "@type": "DataDownload",
+   "name": "smithsonian-nmnh",
+   "contentUrl": "graphs/smithsonian-nmnh.nq.gz",
+   "encodingFormat": "application/n-quads",
+   "compression": "gzip",
+   "alternateFormats": [
+    {
+     "contentUrl": "graphs/smithsonian-nmnh.ttl.gz",
+     "encodingFormat": "text/turtle",
+     "compression": "gzip"
+    }
+   ],
+   "namedGraph": "https://w3id.org/heritagegraph/imported/np/smithsonian-nmnh",
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseName": "CC BY 4.0",
+   "quads": 10207,
+   "records": 420,
+   "description": "Smithsonian National Museum of Natural History, Anthropology, objects from Nepal (museum open data as collected by the Nepal Heritage Catalogue)",
+   "isBasedOn": [
+    "https://github.com/prazg/Nepal_Heritage_Catalogue"
+   ],
+   "sourceLicense": "CC0 1.0"
+  }
+ ]
+}
